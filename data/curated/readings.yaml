@@ -1,0 +1,327 @@
+# Primary sources, line-aligned against a plain modern English rendering.
+#
+# `original` and `english` are parallel lists and must be the same length --
+# build_readings.py refuses to emit a passage where they are not. One entry per
+# line of verse, or per clause of prose, so the reader can lay them side by side.
+#
+# On translations: the English here is a deliberately plain rendering made for
+# this project (CC BY 4.0, see LICENSE-CONTENT), not a quotation of a published
+# one. It aims at what the Greek or Latin actually says, not at being poetry.
+# `standard` names the public-domain translation to reach for next, and `perseus`
+# is the canonical URN so the text can be checked against Perseus/Scaife.
+#
+# The ancient texts themselves are public domain everywhere. These are
+# hand-entered from standard editions; scripts/fetch_sources.py can pull the
+# canonical text from Perseus to diff against (see README "Sources").
+
+meta:
+  translation_note: >-
+    Plain modern rendering by this project, line-for-line with the original
+    where the syntax allows it. Where Greek or Latin word order cannot survive
+    the move into English, the line break is kept and the wrenching is not.
+
+passages:
+  - id: iliad-1-1
+    title: The opening of the Iliad
+    author: Homer
+    work: Iliad 1.1-7
+    language: greek
+    date: -750
+    perseus: "urn:cts:greekLit:tlg0012.tlg001:1.1-1.7"
+    standard: "A. T. Murray (1924), Loeb; Samuel Butler (1898), prose."
+    headnote: >-
+      European literature begins with a complaint about a personnel dispute. Not
+      the war, not Troy, not Helen -- the anger of one officer at his commander,
+      and the casualties it causes on his own side. Homer announces in the first
+      word what the poem is about, and it is not heroism.
+    original:
+      - "μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος"
+      - "οὐλομένην, ἣ μυρί' Ἀχαιοῖς ἄλγε' ἔθηκε,"
+      - "πολλὰς δ' ἰφθίμους ψυχὰς Ἄϊδι προΐαψεν"
+      - "ἡρώων, αὐτοὺς δὲ ἑλώρια τεῦχε κύνεσσιν"
+      - "οἰωνοῖσί τε πᾶσι, Διὸς δ' ἐτελείετο βουλή,"
+      - "ἐξ οὗ δὴ τὰ πρῶτα διαστήτην ἐρίσαντε"
+      - "Ἀτρεΐδης τε ἄναξ ἀνδρῶν καὶ δῖος Ἀχιλλεύς."
+    english:
+      - "Sing, goddess, the rage of Achilles son of Peleus --"
+      - "the ruinous rage, that put uncounted pain on the Greeks"
+      - "and flung down to Hades many strong souls"
+      - "of heroes, and made their bodies carrion for the dogs"
+      - "and for all the birds; and the will of Zeus was being done --"
+      - "from the moment those two first stood apart in quarrel,"
+      - "Atreus' son, lord of men, and brilliant Achilles."
+    notes:
+      - line: 1
+        text: >-
+          "μῆνιν" is the first word of European literature. It is not ordinary
+          anger (ὀργή) but the standing, formal wrath usually attributed to gods.
+          Applying it to a man is the poem's first shock.
+      - line: 5
+        text: >-
+          "Διὸς δ' ἐτελείετο βουλή" -- the will of Zeus was being accomplished.
+          The imperfect tense matters: it is not a plan announced and then
+          executed, but something already under way through the whole disaster.
+    legacy:
+      - ["μῆνιν", "menis", "Survives in English only as a technical term in classics -- but the idea of a hero undone by his own wrath is the through-line from Achilles to every antihero since."]
+      - ["ψυχάς", "psyche", "psychology, psychiatry, psychedelic. In Homer it means the breath that leaves a dying body, not a mind."]
+      - ["ἡρώων", "heros", "hero. In Homer a class of men, not a moral category."]
+
+  - id: apology-38a
+    title: The unexamined life
+    author: Plato
+    work: Apology 38a
+    language: greek
+    date: -399
+    perseus: "urn:cts:greekLit:tlg0059.tlg002:38a"
+    standard: "Benjamin Jowett (1871); Harold North Fowler (1914), Loeb."
+    headnote: >-
+      Socrates has been convicted and is proposing his own sentence. The jury
+      would probably have accepted exile. He explains why he will not ask for
+      it, and in doing so writes the sentence that has been on more university
+      crests than any other.
+    original:
+      - "ὁ δὲ ἀνεξέταστος βίος οὐ βιωτὸς ἀνθρώπῳ."
+    english:
+      - "A life without examination is not a life a human being can live."
+    notes:
+      - line: 1
+        text: >-
+          The usual English -- "the unexamined life is not worth living" --
+          imports a judgement about worth that the Greek does not make.
+          "οὐ βιωτός" is closer to *unliveable*: not a life beneath your dignity
+          but a life that fails to be one. Said by a man declining to save
+          himself by promising to stop asking questions.
+    legacy:
+      - ["ἐξετάζω", "exetazo", "to examine, scrutinise, cross-question -- the same activity that got him killed."]
+      - ["βίος", "bios", "biology, biography, antibiotic. Greek has two words for life: bios, the shape a life takes, and zoe, the fact of being alive. He is talking about bios."]
+
+  - id: thucydides-1-22
+    title: A possession for all time
+    author: Thucydides
+    work: History of the Peloponnesian War 1.22
+    language: greek
+    date: -420
+    perseus: "urn:cts:greekLit:tlg0003.tlg001:1.22.4"
+    standard: "Richard Crawley (1874); Charles Forster Smith (1919), Loeb."
+    headnote: >-
+      Thucydides explains his method, and takes a swipe at Herodotus while he is
+      at it. He is not writing to entertain a festival crowd. He expects human
+      nature to produce this war again, and he is writing for the people it
+      happens to next.
+    original:
+      - "κτῆμά τε ἐς αἰεὶ μᾶλλον ἢ ἀγώνισμα ἐς τὸ παραχρῆμα ἀκούειν ξύγκειται."
+    english:
+      - "It is put together as a possession for all time rather than as a performance piece for immediate hearing."
+    notes:
+      - line: 1
+        text: >-
+          "ἀγώνισμα" is a competition entry -- what you recite at a festival to
+          win a prize. Herodotus is said to have done exactly that. Thucydides
+          is drawing a line between journalism and analysis, in the first
+          generation that had either.
+    legacy:
+      - ["ἀγώνισμα", "agonisma", "agony, antagonist, protagonist. The root is the contest, not the pain."]
+      - ["κτῆμα", "ktema", "A possession -- something acquired and held. Compare the modern sense of an archive."]
+
+  - id: caesar-bg-1-1
+    title: All Gaul is divided into three parts
+    author: Julius Caesar
+    work: De bello Gallico 1.1
+    language: latin
+    date: -51
+    perseus: "urn:cts:latinLit:phi0448.phi001:1.1"
+    standard: "W. A. McDevitte and W. S. Bohn (1869); H. J. Edwards (1917), Loeb."
+    headnote: >-
+      The most-read first sentence in Latin, because it is where schoolchildren
+      have started for four centuries. Worth noticing what it is doing: a serving
+      general, writing dispatches home during a war of conquest, in the third
+      person, sounding like a geographer. The flat neutral tone is the propaganda.
+    original:
+      - "Gallia est omnis divisa in partes tres,"
+      - "quarum unam incolunt Belgae, aliam Aquitani,"
+      - "tertiam qui ipsorum lingua Celtae, nostra Galli appellantur."
+      - "Hi omnes lingua, institutis, legibus inter se differunt."
+    english:
+      - "Gaul as a whole is divided into three parts,"
+      - "one of which the Belgae inhabit, another the Aquitani,"
+      - "and the third those who in their own language are called Celts, in ours Gauls."
+      - "All these differ from one another in language, customs and laws."
+    notes:
+      - line: 1
+        text: >-
+          "Gallia est omnis" -- the word order puts *omnis* after the verb for
+          emphasis: Gaul *taken as a whole*. Caesar is asserting that a place
+          which had never been one thing is one thing, which is convenient for a
+          man about to conquer all of it.
+      - line: 4
+        text: >-
+          Naming the differences sets up the strategy for the next seven years:
+          the parts can be dealt with separately.
+    legacy:
+      - ["divisa", "dividere", "divide, division, individual (literally: not divisible)."]
+      - ["lingua", "lingua", "language, linguistics, bilingual. The Latin word is also the physical tongue."]
+      - ["institutis", "institutum", "institution, constitute. Literally the things set up and standing."]
+
+  - id: catullus-5
+    title: Let us live and let us love
+    author: Catullus
+    work: Carmen 5
+    language: latin
+    date: -60
+    perseus: "urn:cts:latinLit:phi0472.phi001:5"
+    standard: "F. W. Cornish (1913), Loeb; Richard Burton (1894)."
+    headnote: >-
+      Roughly the first poem in Europe that sounds like a person talking to
+      another person. There are no gods in it and no heroes. There is one
+      argument -- the sun comes back and we do not -- and a way of dealing with
+      that which involves counting kisses until the count is useless.
+    original:
+      - "Vivamus, mea Lesbia, atque amemus,"
+      - "rumoresque senum severiorum"
+      - "omnes unius aestimemus assis!"
+      - "soles occidere et redire possunt:"
+      - "nobis cum semel occidit brevis lux,"
+      - "nox est perpetua una dormienda."
+      - "da mi basia mille, deinde centum,"
+      - "dein mille altera, dein secunda centum,"
+      - "deinde usque altera mille, deinde centum."
+      - "dein, cum milia multa fecerimus,"
+      - "conturbabimus illa, ne sciamus,"
+      - "aut ne quis malus invidere possit,"
+      - "cum tantum sciat esse basiorum."
+    english:
+      - "Let us live, my Lesbia, and let us love,"
+      - "and the mutterings of rather severe old men --"
+      - "let us value the lot of them at a single penny."
+      - "Suns can set and come back again:"
+      - "for us, once our brief light has set,"
+      - "there is one endless night to be slept through."
+      - "Give me a thousand kisses, then a hundred,"
+      - "then another thousand, then a second hundred,"
+      - "then yet another thousand, then a hundred."
+      - "Then, when we have made many thousands,"
+      - "we will jumble the accounts, so as not to know,"
+      - "and so no one with a grudge can put the evil eye on us"
+      - "once he knows how many kisses there were."
+    notes:
+      - line: 3
+        text: >-
+          "unius assis" -- an *as* was the smallest Roman coin. This is the
+          accountant's vocabulary, used dismissively, and it sets up the joke:
+          the whole poem is about arithmetic.
+      - line: 11
+        text: >-
+          "conturbabimus" is a bookkeeping term for throwing the ledger into
+          confusion -- what a bankrupt does to his accounts. Love as deliberate
+          fraud against the auditors.
+      - line: 12
+        text: >-
+          Roman fear of the evil eye was literal, and it worked by counting:
+          name a number and you expose it. The lovers' defence is to make the
+          total unknowable.
+    legacy:
+      - ["vivamus", "vivere", "vivid, survive, revive, vivacious."]
+      - ["aestimemus", "aestimare", "estimate, esteem. To put a price on something."]
+      - ["invidere", "invidere", "envy, invidious. Literally to look *against* -- the evil eye is built into the word."]
+
+  - id: horace-1-11
+    title: Carpe diem
+    author: Horace
+    work: Odes 1.11
+    language: latin
+    date: -23
+    perseus: "urn:cts:latinLit:phi0893.phi001:1.11"
+    standard: "John Conington (1863); C. E. Bennett (1914), Loeb."
+    headnote: >-
+      The most misquoted two words in Latin. It is not "seize the day" in the
+      sense of conquering it -- *carpere* is what you do to fruit: pick it, while
+      it is ripe, because it will not keep. The poem is addressed to someone
+      paying an astrologer to tell her how long she has.
+    original:
+      - "Tu ne quaesieris, scire nefas, quem mihi, quem tibi"
+      - "finem di dederint, Leuconoe, nec Babylonios"
+      - "temptaris numeros. ut melius, quidquid erit, pati."
+      - "seu pluris hiemes seu tribuit Iuppiter ultimam,"
+      - "quae nunc oppositis debilitat pumicibus mare"
+      - "Tyrrhenum: sapias, vina liques et spatio brevi"
+      - "spem longam reseces. dum loquimur, fugerit invida"
+      - "aetas: carpe diem, quam minimum credula postero."
+    english:
+      - "Don't ask -- it is forbidden knowledge -- what end the gods have given"
+      - "to me, what end to you, Leuconoe; and don't try"
+      - "Babylonian numbers. How much better to take whatever comes,"
+      - "whether Jupiter has allotted you more winters or this is the last,"
+      - "the one that now wears out the Tyrrhenian sea"
+      - "against the rocks that face it. Be wise: strain the wine, and to a short span"
+      - "cut back long hope. While we are talking, envious time"
+      - "will already have fled: pick the day, trusting as little as possible to tomorrow."
+    notes:
+      - line: 2
+        text: >-
+          "Babylonios numeros" -- astrology, which Romans associated with
+          Chaldean practitioners and which was genuinely a paid profession.
+          Horace's target is not superstition in general but the specific urge to
+          know your own end date.
+      - line: 6
+        text: >-
+          "vina liques" -- strain the wine. A small, immediate, physical task,
+          set directly against the cosmic question in line 1. The whole poem's
+          argument is in that contrast.
+      - line: 8
+        text: >-
+          "carpe" is agricultural: to pluck or crop. The day is ripe and will
+          rot. "Seize" imports a violence that is not in the Latin.
+    legacy:
+      - ["carpe", "carpere", "excerpt (something plucked out), carpet (originally plucked wool)."]
+      - ["spem", "spes", "despair (literally: down from hope), desperate."]
+      - ["aetas", "aetas", "age, eternal, coeval."]
+
+  - id: aeneid-1-1
+    title: Arms and the man
+    author: Virgil
+    work: Aeneid 1.1-7
+    language: latin
+    date: -25
+    perseus: "urn:cts:latinLit:phi0690.phi003:1.1-1.7"
+    standard: "John Dryden (1697); H. Rushton Fairclough (1916), Loeb."
+    headnote: >-
+      Written under Augustus, for a regime that needed a founding myth older than
+      the civil wars it had just won. Virgil gives it one -- and then spends
+      twelve books quietly undermining it, letting the defeated get the best
+      lines and ending on an act of rage rather than a settlement.
+    original:
+      - "Arma virumque cano, Troiae qui primus ab oris"
+      - "Italiam fato profugus Laviniaque venit"
+      - "litora, multum ille et terris iactatus et alto"
+      - "vi superum, saevae memorem Iunonis ob iram,"
+      - "multa quoque et bello passus, dum conderet urbem"
+      - "inferretque deos Latio, genus unde Latinum"
+      - "Albanique patres atque altae moenia Romae."
+    english:
+      - "Arms I sing, and the man who first from the shores of Troy,"
+      - "an exile by fate, came to Italy and the Lavinian"
+      - "coasts -- much battered, he, on land and on the deep"
+      - "by the violence of the gods above, for unforgetting Juno's savage anger,"
+      - "and suffering much in war as well, until he could found a city"
+      - "and bring his gods into Latium: from which came the Latin race,"
+      - "the Alban fathers, and the walls of high Rome."
+    notes:
+      - line: 1
+        text: >-
+          "Arma virumque" announces both Homeric poems at once -- the Iliad
+          (arms) and the Odyssey (the man) -- and claims to do both jobs in one.
+          The first word of the Iliad was rage; here it is weapons.
+      - line: 4
+        text: >-
+          "memorem ... iram" -- anger that remembers. The epic's engine is a
+          goddess who will not let a grievance go, which is a pointed thing to
+          write just after a century of Roman civil war.
+      - line: 7
+        text: >-
+          The sentence takes seven lines to arrive at Rome, and arrives at its
+          *walls*. Everything in the poem is going to be about what it costs to
+          build them.
+    legacy:
+      - ["arma", "arma", "army, armistice, alarm (Italian all'arme, to arms)."]
+      - ["profugus", "profugus", "refugee, fugitive. Rome's founder is, in the first two lines, a displaced person."]
+      - ["conderet", "condere", "To found, and also to hide or store away. The same verb builds a city and buries a body."]

@@ -1,0 +1,42 @@
+# Secrets (none are needed to build the site; this is the workspace baseline).
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Third-party source data: fetched by scripts/fetch_sources.py, never committed.
+# Each source carries its own license -- see README "Sources".
+data/raw/
+
+# Generated view data: rebuilt by `make data` from data/curated/ + data/raw/.
+web/data/
+
+# Generated essay output.
+web/essays/
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+
+# Derived data: nothing here uses a database, but derived artifacts are data.
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,63 @@
+# Build, test, then publish.
+#
+# web/data/ and web/essays/ are gitignored: they are regenerated from
+# data/curated/ and essays/ on every build. A plain Pages deploy would therefore
+# ship a site with no content, so the build has to run here. That also makes this
+# the gate -- build_timeline.py, build_readings.py and build_lessons.py refuse to
+# emit when a curated file says something that cannot be true (a year 0, a note
+# on a line that does not exist, a question with two right answers), so a bad
+# commit fails the deploy instead of publishing.
+
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14'
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Build
+        run: python scripts/build_all.py
+
+      - name: Test
+        run: python -m unittest discover -s tests -t . -q
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: web
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

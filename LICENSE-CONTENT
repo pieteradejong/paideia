@@ -1,0 +1,24 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Pieter de Jong
+
+The editorial content of this repository -- the curated chronology, lesson
+text and questions, reading notes and headnotes in data/curated/, and the
+essays in essays/ -- is licensed under a Creative Commons Attribution 4.0
+International License.
+
+You are free to share and adapt this material for any purpose, including
+commercially, provided you give appropriate credit, link to the license, and
+indicate if changes were made.
+
+    https://creativecommons.org/licenses/by/4.0/
+
+This license does NOT cover:
+
+  - the code (see LICENSE, MIT);
+  - the ancient texts themselves, which are in the public domain everywhere;
+  - the public-domain English translations quoted alongside them, which are
+    also in the public domain -- each is attributed to its translator and
+    edition in data/curated/readings.yaml;
+  - third-party datasets fetched into data/raw/, which carry the licenses
+    named in README "Sources".

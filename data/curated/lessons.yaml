@@ -1,0 +1,749 @@
+# Course tracks. Each track is an ordered list of lessons; each lesson is a short
+# reading plus checked questions. Progress lives in the reader's browser
+# (localStorage) -- there is no account, no server and no telemetry.
+#
+# Question types the engine understands:
+#   choice  - one correct option out of several; every option carries a `why`
+#   order   - arrange items into the correct sequence
+#
+# Every question must have an explanation. A quiz that only tells you you were
+# wrong is a worse teacher than no quiz.
+
+meta:
+  storage_key: paideia.progress.v1
+
+tracks:
+  - id: foundations
+    title: Foundations
+    blurb: >-
+      What the classical world actually was, why two small societies on the
+      Mediterranean still set the terms of Western argument, and how any of it
+      survived to reach you.
+    lessons:
+      - id: why-classics
+        title: Why these people still set the terms
+        minutes: 8
+        reading: |
+          Start with the size of the thing. Classical Athens at its height had
+          perhaps 250,000 people in the whole of Attica, of whom maybe 30,000
+          were voting citizens -- adult, male, free, of Athenian parentage. The
+          entire golden age of Greek tragedy, philosophy, history and democracy
+          was produced by a population smaller than a mid-sized modern town, in
+          under two centuries, in a place with no printing, no glass windows and
+          no reliable way to stop a toothache.
+
+          That disproportion is the first thing to hold on to. The classical
+          world is not important because it was big or advanced. Han China was
+          bigger. Persia was richer. The Maya had better mathematics of a certain
+          kind. The classical world matters because a particular set of arguments
+          started there, in a form that could be written down and transmitted,
+          and because the societies that later dominated the globe happened to
+          inherit those arguments and treat them as founding documents.
+
+          Some of what started there:
+
+          - **That politics is something you argue about in public, out loud,
+            with rules.** Not that it is done well -- Athens executed Socrates
+            and Rome killed the Gracchi -- but that the *form* is a debate among
+            citizens rather than a decree from a palace.
+          - **That the world can be explained without appealing to gods.**
+            Thales said everything is water. He was wrong. The move that mattered
+            was answering "why does it rain" with a mechanism instead of a myth.
+          - **That an account of the past should cite its evidence.** Herodotus
+            names his informants and tells you when he disbelieves them.
+            Thucydides sets out his method and warns you about speeches.
+          - **That how you live is a technical question with a studiable
+            answer.** Not "obey", but "what is the good life, and can it be
+            taught?" -- a question Greek philosophy assumed had a real answer
+            and Roman philosophy turned into a practice.
+
+          None of these was invented from nothing, and none was unique to the
+          Mediterranean. What was unusual was the combination, the writing-down,
+          and the sheer survival rate of the documents.
+
+          Which brings the second thing to hold on to: **almost everything is
+          lost**. Of Sophocles' roughly 120 plays, seven survive. Of Aeschylus'
+          eighty or ninety, seven. Sappho wrote nine books; one complete poem
+          remains. Livy wrote 142 books of Roman history and we have 35. What
+          you are reading when you read "the classics" is not the classical
+          world's literature. It is the small fraction that a monastery or a
+          Byzantine schoolroom happened to keep recopying, because it was on a
+          syllabus, or because a single manuscript survived in a single library.
+
+          This matters for how you should read. You are looking at a survivor
+          sample, curated by later people with their own priorities, and the
+          gaps are not random. Technical writing survives worse than literary
+          writing. Women's writing survives worse than men's. Anything a
+          Christian copyist found useless survives worst of all.
+
+          So the honest posture is neither reverence nor dismissal. These were
+          people arguing, often badly, inside societies built on slavery and the
+          exclusion of most of their own populations, and the arguments were
+          good enough that we are still having them. Both halves of that
+          sentence are load-bearing.
+        questions:
+          - id: q1
+            type: choice
+            prompt: "What is the best reason the classical world is worth studying, on the argument above?"
+            options:
+              - text: "It was the most technologically advanced society of its era."
+                correct: false
+                why: "It was not. Contemporary Han China was larger and in several respects more advanced, and the reading says so explicitly."
+              - text: "A particular set of arguments started there in a transmissible form, and the societies that later dominated the globe inherited them as founding documents."
+                correct: true
+                why: "This is the reading's actual claim -- an argument about transmission and inheritance, not about superiority."
+              - text: "Its people were more intelligent than their contemporaries."
+                correct: false
+                why: "Nothing in the reading claims this, and the emphasis on a tiny population is meant to make the opposite point: ordinary numbers of people, unusual arguments."
+              - text: "It produced the largest body of surviving literature in the ancient world."
+                correct: false
+                why: "The reading stresses the opposite -- the survival rate is catastrophically low, and what survives is a curated fraction."
+          - id: q2
+            type: choice
+            prompt: "Roughly how many of Sophocles' plays survive?"
+            options:
+              - text: "About half of them."
+                correct: false
+                why: "Far fewer. The ratio is the point of the example."
+              - text: "Seven, out of roughly 120."
+                correct: true
+                why: "Seven complete plays out of about 120 -- under six percent, from the most celebrated dramatist of the age."
+              - text: "All of them; he was too famous to lose."
+                correct: false
+                why: "Fame was no protection. Survival depended on being copied, which depended on being taught."
+              - text: "None; we know him only from quotations."
+                correct: false
+                why: "That is the situation for Sappho and most of the pre-Socratics, not for Sophocles."
+          - id: q3
+            type: choice
+            prompt: "The reading says the gaps in what survives are \"not random\". What does that imply for a reader?"
+            options:
+              - text: "That the surviving texts are the best ones, since quality determined survival."
+                correct: false
+                why: "Survival tracked usefulness to later copyists -- above all, being on a syllabus -- not quality."
+              - text: "That the sample is biased toward what later, mostly Christian, copyists found worth recopying, so absences are evidence about the copyists as much as about antiquity."
+                correct: true
+                why: "Exactly. Technical writing, women's writing, and anything a monastic library found useless fared worst, which shapes the picture we inherit."
+              - text: "That nothing reliable can be said about the classical world."
+                correct: false
+                why: "Too strong. Knowing a sample is biased lets you correct for it; it does not make inference impossible."
+              - text: "That texts were destroyed deliberately in a single catastrophic event."
+                correct: false
+                why: "Loss was overwhelmingly attrition -- papyrus rots, copies are not made -- not one famous fire."
+          - id: q4
+            type: choice
+            prompt: "Thales said that everything is water. Why does the reading treat this as important?"
+            options:
+              - text: "Because it was a correct early theory of matter."
+                correct: false
+                why: "It is plainly wrong, and the reading says so in the same breath."
+              - text: "Because it answers a question about nature with a mechanism rather than a myth -- the move mattered, not the answer."
+                correct: true
+                why: "The shift from \"which god is angry\" to \"what is this made of\" is the durable part."
+              - text: "Because it shows Greek philosophy was religious at its root."
+                correct: false
+                why: "The example is used to illustrate the move away from divine explanation."
+              - text: "Because Thales proved it experimentally."
+                correct: false
+                why: "There is no experiment here, and that is one of the real limits of early Greek natural philosophy."
+          - id: q5
+            type: choice
+            prompt: "The reading rejects both reverence and dismissal. What is the position it recommends instead?"
+            options:
+              - text: "Judge these societies only by the standards of their own time."
+                correct: false
+                why: "That is a third position, and not the one offered; the reading names the slavery and exclusion directly rather than bracketing them."
+              - text: "Hold both facts at once -- these were deeply unjust societies, and the arguments they produced were good enough that we are still having them."
+                correct: true
+                why: "The closing line makes both halves load-bearing on purpose."
+              - text: "Separate the philosophy from the politics and study only the philosophy."
+                correct: false
+                why: "The politics is a large part of what is being transmitted, including the parts we are still arguing with."
+              - text: "Treat the texts as authoritative because they are old."
+                correct: false
+                why: "That is the reverence the reading explicitly rejects."
+
+      - id: the-polis
+        title: The polis, or politics invented as an argument
+        minutes: 9
+        reading: |
+          A *polis* is usually translated "city-state", which is accurate and
+          useless. The useful definition is Aristotle's: a polis is a community
+          of citizens large enough to be self-sufficient and small enough that
+          the citizens can know one another's characters. The size constraint is
+          not incidental. It is the whole design.
+
+          There were something like a thousand of these around the Mediterranean
+          and Black Sea by the fifth century BC, and they varied enormously.
+          Sparta was a militarised oligarchy with two kings. Corinth was a
+          trading power. Athens, after Cleisthenes' reforms of 508 BC, was
+          something genuinely new: a state where policy was made by an assembly
+          any citizen could attend and address, where most offices were filled
+          **by lottery**, and where juries ran into the hundreds.
+
+          Take the lottery seriously, because it is the part modern readers skip.
+          The Athenians thought election was an *aristocratic* mechanism -- it
+          reliably selects the rich, the well-known and the good-looking -- and
+          that the democratic mechanism was the lot, because it gives every
+          citizen an equal chance of governing and makes vote-buying pointless.
+          Roughly a thousand offices a year were allocated this way. Only the
+          jobs where incompetence would get people killed, mainly the
+          generalships, were elected. If a modern reader finds this alarming,
+          that reaction is worth examining: we have inherited the Athenian word
+          and the Roman mechanism.
+
+          Cleisthenes' reform itself is a beautiful piece of political
+          engineering. The old Athenian tribes were kinship groups, which meant
+          politics ran through aristocratic families. He abolished them and built
+          ten artificial tribes, each assembled from three *trittyes* drawn from
+          three different regions -- coast, city and inland. Every tribe was
+          therefore a cross-section of Attica that could not be controlled by one
+          clan or one district. Citizenship was redefined by which *deme* --
+          roughly, parish -- you lived in, and your deme name replaced your
+          father's name in official use. He changed what a citizen *was* by
+          changing the paperwork.
+
+          What the Greeks discovered, and it was a discovery, is that public
+          argument under rules produces decisions with a quality that private
+          command does not, and that this holds even when the crowd is often
+          wrong. Athens made catastrophic decisions -- the Sicilian expedition,
+          the execution of Socrates, the death sentence on the entire male
+          population of Mytilene, which it reversed the next day by sending a
+          second ship to chase the first. That reversal is as important as the
+          original vote: a system that can be argued out of a decision is doing
+          something a decree cannot.
+
+          The costs were enormous and were paid by people who had no say. Athens
+          at its height held perhaps 80,000–100,000 slaves. Women could not vote,
+          own significant property or appear in court on their own behalf.
+          Resident foreigners -- *metics*, including some of the richest people
+          in the city -- paid tax and served in the army but never voted. The
+          silver that funded the fleet was dug by slaves at Laurion under
+          conditions that killed them. Every account of Athenian democracy that
+          does not carry those numbers is an advertisement rather than a history.
+
+          The polis system ended at Chaeronea in 338 BC, when Philip of Macedon
+          beat a combined Greek army and made the independent city-state
+          militarily obsolete. The institutions went on operating for centuries
+          under Macedonian and then Roman supervision -- but as local government,
+          not as sovereignty. The idea outlasted the thing by two thousand years.
+        questions:
+          - id: q1
+            type: choice
+            prompt: "Why did the Athenians fill most offices by lottery rather than election?"
+            options:
+              - text: "Because they lacked a reliable method for counting votes."
+                correct: false
+                why: "They voted constantly, in the assembly and in enormous juries. Counting was not the obstacle."
+              - text: "Because they considered election an aristocratic mechanism that selects the rich and well-known, while the lot gives every citizen an equal chance and makes vote-buying pointless."
+                correct: true
+                why: "This is the classical argument, and it is why generalships -- where incompetence kills -- were the exception and were elected."
+              - text: "Because offices were ceremonial and it did not matter who held them."
+                correct: false
+                why: "Roughly a thousand real administrative posts a year were allocated by lot."
+              - text: "Because religion required decisions to be left to the gods."
+                correct: false
+                why: "Sortition had religious colouring, but the reading gives a political rationale, not a theological one."
+          - id: q2
+            type: choice
+            prompt: "What did Cleisthenes actually change in 508 BC?"
+            options:
+              - text: "He replaced kinship-based tribes with ten artificial tribes, each drawn from three separate regions, and redefined citizenship by place of residence."
+                correct: true
+                why: "The cross-regional design meant no tribe could be captured by a single clan or district -- political engineering through administrative structure."
+              - text: "He gave women and resident foreigners the vote."
+                correct: false
+                why: "Neither group ever voted in Athens. The reform widened participation among adult male citizens only."
+              - text: "He abolished slavery in Attica."
+                correct: false
+                why: "Athenian slavery grew during and after the democratic period."
+              - text: "He wrote the first Athenian law code."
+                correct: false
+                why: "That is Draco, roughly a century earlier, and Solon after him."
+          - id: q3
+            type: choice
+            prompt: "The reading calls the Mytilene reversal as important as the original vote. Why?"
+            options:
+              - text: "Because it proves the assembly was usually merciful."
+                correct: false
+                why: "It had voted for mass execution the day before. Mercy is not the lesson."
+              - text: "Because a system that can be argued out of a decision is doing something a decree cannot."
+                correct: true
+                why: "The capacity for public reversal under argument is the structural feature, independent of whether any given decision was good."
+              - text: "Because it shows the assembly was easily manipulated."
+                correct: false
+                why: "That reading is available, but it is not the point the passage draws."
+              - text: "Because the second ship arrived too late, demonstrating the system's failure."
+                correct: false
+                why: "It arrived in time. The point stands either way, but the fact is the fact."
+          - id: q4
+            type: choice
+            prompt: "Aristotle's definition constrains a polis by size. What is the constraint doing?"
+            options:
+              - text: "Limiting it to a size where citizens can know one another's characters, which is what makes judgement by the whole body possible."
+                correct: true
+                why: "Self-sufficiency sets the lower bound and mutual acquaintance the upper. The face-to-face scale is the design, not an accident of ancient demography."
+              - text: "Ensuring the city could be defended by a single wall."
+                correct: false
+                why: "Defensibility mattered practically but is not the definitional constraint given."
+              - text: "Keeping the population small enough to be fed from the surrounding land."
+                correct: false
+                why: "Self-sufficiency is the other half of the definition, but the upper bound is social, not agricultural -- and Athens in fact imported most of its grain."
+              - text: "Matching the size of a Spartan army."
+                correct: false
+                why: "Not related."
+          - id: q5
+            type: choice
+            prompt: "What ended the polis as a sovereign form?"
+            options:
+              - text: "The Peloponnesian War."
+                correct: false
+                why: "It exhausted Athens and shifted the balance among the cities, but they remained sovereign for another sixty years."
+              - text: "Chaeronea in 338 BC, where Philip of Macedon made the independent city-state militarily obsolete."
+                correct: true
+                why: "The institutions survived for centuries afterward as local government under Macedonian and then Roman supervision."
+              - text: "The Roman conquest of Greece in 146 BC."
+                correct: false
+                why: "That confirmed a subordination already a century and a half old."
+              - text: "The plague of Athens."
+                correct: false
+                why: "Devastating -- it killed perhaps a quarter of the population, including Pericles -- but the democracy outlived it by generations."
+
+      - id: rome-republic
+        title: Rome, the republic that ate the Mediterranean
+        minutes: 9
+        reading: |
+          The Roman Republic had no written constitution, no separation of powers
+          in the modern sense, no police force, no public prosecutors and no
+          standing bureaucracy worth the name. It conquered the entire
+          Mediterranean basin and then tore itself apart, and both of those facts
+          come from the same design.
+
+          The design, roughly: two consuls, elected annually, each able to veto
+          the other, holding supreme military and civil authority for exactly one
+          year and then becoming private citizens again. A senate of several
+          hundred ex-magistrates with no formal legislative power but immense
+          practical authority -- it controlled finance and foreign policy by
+          custom, not by statute. Popular assemblies that actually passed the
+          laws and elected the magistrates, voting in blocs weighted so that the
+          wealthy blocs voted first and often decided the matter before the poor
+          voted at all. And ten tribunes of the plebs, personally sacrosanct, any
+          one of whom could stop any public act in the city by saying no.
+
+          Polybius, a Greek hostage who spent years in Rome trying to explain to
+          Greeks how this worked, gave the analysis that stuck: Rome was strong
+          because it was *mixed*. The consuls were the monarchic element, the
+          senate the aristocratic, the assemblies the democratic, and each
+          checked the others. Greek political theory held that every simple
+          constitution decays -- monarchy into tyranny, aristocracy into
+          oligarchy, democracy into mob rule -- and that a mixture might not.
+          Eighteen centuries later this analysis, via Machiavelli and
+          Montesquieu, is sitting in the American constitutional debates almost
+          unchanged. Read Federalist 63 and you are reading Polybius.
+
+          What made it work was not the paperwork but a dense set of unwritten
+          norms: the *cursus honorum* fixing the order and minimum ages of
+          offices; *mos maiorum*, the custom of the ancestors, as the real
+          constitution; and the near-absolute convention that you do not bring an
+          army into Italy. Rome was governed by precedent and shame.
+
+          Which is exactly why it broke. Conquest produced things the system had
+          no procedure for. Provinces needed governing for years, so commands
+          were extended -- and a general with a multi-year command and a loyal
+          army becomes a power centre the annual magistracies cannot check.
+          Conquest ruined the smallholders who had been the army's recruiting
+          base, concentrating land into enormous slave-worked estates. When the
+          Gracchi tried to redistribute land through the tribunate, they were
+          killed in the street -- first Tiberius in 133, then Gaius in 121 -- and
+          political murder entered normal Roman practice. Marius then opened the
+          legions to men with no property, whose only stake was their general's
+          promise of land on discharge. From that point the army's loyalty ran to
+          commanders rather than to the state.
+
+          Sulla marched on Rome in 88 BC. Caesar crossed the Rubicon in 49. The
+          Rubicon mattered because crossing it with an army was, by that
+          unwritten convention, already the act of war -- there was no statute to
+          break, which is the point. A constitution made of norms has nothing to
+          fall back on once someone is willing to ignore the norms and has the
+          soldiers to make it stick.
+
+          Augustus ended the civil wars by keeping every republican form and
+          removing every republican check. He held consulships, or did not, as
+          convenient; he took *tribunicia potestas* without being a tribune; he
+          governed the provinces where the armies were. He called himself
+          *princeps*, first citizen. The senate still met. Elections continued
+          for decades. Tacitus, writing a century later, was blunt about what had
+          happened: the forms were preserved and the substance was gone.
+        questions:
+          - id: q1
+            type: choice
+            prompt: "What was Polybius' explanation of Roman stability, and why does it still matter?"
+            options:
+              - text: "That Rome was a mixed constitution -- monarchic consuls, aristocratic senate, democratic assemblies checking each other -- an analysis that reaches the American founders via Machiavelli and Montesquieu."
+                correct: true
+                why: "Greek theory held that every simple constitution decays into its corrupt form; a mixture might not. That argument is sitting, barely altered, in the Federalist papers."
+              - text: "That Rome had the best-drafted written constitution in the ancient world."
+                correct: false
+                why: "It had no written constitution at all, which is central to how it later failed."
+              - text: "That Roman religion guaranteed civic obedience."
+                correct: false
+                why: "Religion mattered in public life, but this is not Polybius' structural argument."
+              - text: "That Rome's professional bureaucracy outlasted individual leaders."
+                correct: false
+                why: "The Republic had almost no standing bureaucracy. Administration ran on annual magistrates and personal households."
+          - id: q2
+            type: choice
+            prompt: "Why does the reading say that conquest destabilised the Republic?"
+            options:
+              - text: "Because the conquered peoples rebelled continuously."
+                correct: false
+                why: "Revolts happened, but the destabilising mechanism described is internal."
+              - text: "Because provinces required multi-year commands, which created generals with loyal armies that annual magistracies could not check, while conquest simultaneously ruined the smallholders who had been the army's recruiting base."
+                correct: true
+                why: "Both halves matter: a new power centre appears, and the class that anchored the old system disappears."
+              - text: "Because the wealth of empire made Romans too comfortable to fight."
+                correct: false
+                why: "A favourite ancient moralising explanation, but not the structural one given here."
+              - text: "Because the senate refused to admit new members from Italy."
+                correct: false
+                why: "Enfranchisement of Italy was a real crisis -- the Social War -- but not the mechanism described."
+          - id: q3
+            type: choice
+            prompt: "What made crossing the Rubicon significant?"
+            options:
+              - text: "It violated a specific statute carrying the death penalty."
+                correct: false
+                why: "There was no such statute, and its absence is the reading's point."
+              - text: "It broke an unwritten but near-absolute convention against bringing an army into Italy -- and a constitution made of norms has nothing to fall back on once someone ignores them with soldiers behind him."
+                correct: true
+                why: "Rome was governed by precedent and shame, which works exactly until it does not."
+              - text: "The river marked the boundary of Roman territory."
+                correct: false
+                why: "It marked the boundary of Italy proper against the province of Cisalpine Gaul -- both were Roman."
+              - text: "It was the first time a Roman army had ever entered Italy."
+                correct: false
+                why: "Sulla had marched on Rome itself forty years earlier, which is precisely the precedent Caesar relied on."
+          - id: q4
+            type: choice
+            prompt: "How did Augustus resolve the crisis?"
+            options:
+              - text: "By restoring the Republic's checks and stepping back from power."
+                correct: false
+                why: "He claimed to restore the Republic. He kept the provinces with the armies in them."
+              - text: "By abolishing the senate and declaring himself king."
+                correct: false
+                why: "The senate continued to meet, and *rex* was the one title no Roman politician could survive claiming."
+              - text: "By preserving every republican form while removing every republican check -- holding tribunician power without being a tribune, governing the armed provinces, and calling himself merely first citizen."
+                correct: true
+                why: "Tacitus' verdict a century later: the forms preserved, the substance gone."
+              - text: "By writing Rome's first constitution."
+                correct: false
+                why: "No written constitution was produced. Codification of Roman *law* comes much later, under Justinian."
+          - id: q5
+            type: choice
+            prompt: "What were the tribunes of the plebs able to do?"
+            options:
+              - text: "Command armies in the field."
+                correct: false
+                why: "Military command belonged to consuls, praetors and promagistrates."
+              - text: "Any one of them could block any public act in the city, and their persons were sacrosanct."
+                correct: true
+                why: "An individual veto over the whole machinery of state -- which is what made the tribunate the instrument the Gracchi reached for, and why killing them was such a rupture."
+              - text: "Appoint senators."
+                correct: false
+                why: "That was the censors' role."
+              - text: "Try capital cases alone."
+                correct: false
+                why: "Capital jurisdiction lay with assemblies and later with standing courts."
+
+      - id: transmission
+        title: How any of it reached you
+        minutes: 8
+        reading: |
+          There is no unbroken line. Between Virgil writing the Aeneid and you
+          being able to read it lies a chain of physical copying events, each of
+          which could have failed, and for most ancient books did.
+
+          The chain runs roughly like this. Ancient books were papyrus scrolls,
+          which last a century or two outside the dry conditions of Egypt. From
+          roughly the second to fourth century AD the codex -- the bound book we
+          still use -- replaced the scroll, and this was a filter: anything not
+          judged worth transferring to the new format at that moment was
+          effectively condemned. Christians adopted the codex early and
+          enthusiastically, which is one reason the transition coincides with a
+          change in what got preserved.
+
+          Then the split. In the Greek east, the empire never fell; Byzantine
+          schools kept teaching Greek literature continuously, and a
+          ninth-century burst of copying in minuscule script produced the
+          ancestors of most surviving Greek manuscripts. In the Latin west,
+          preservation narrowed to monasteries. Cassiodorus set his monks to
+          copying in the sixth century; Irish and then Carolingian scriptoria
+          continued it. The Carolingian revival under Charlemagne is the single
+          biggest reason Latin literature survives: most classical Latin texts we
+          have descend from a Carolingian copy, often from one single copy.
+
+          Meanwhile a third route ran through Arabic. Greek scientific and
+          philosophical works -- Aristotle, Galen, Ptolemy, Euclid -- were
+          translated into Syriac and then Arabic in Baghdad from the eighth
+          century, studied and extended by scholars like al-Farabi, Ibn Sina and
+          Ibn Rushd, and translated into Latin in twelfth-century Spain and
+          Sicily. Western Europe got much of Aristotle back in Latin *from
+          Arabic*, with Arabic commentary attached. The scientific classical
+          inheritance took a detour through Islamic civilisation and came back
+          enlarged.
+
+          Then the Italian humanists went hunting. Petrarch found Cicero's
+          letters to Atticus in Verona in 1345 and was scandalised by how
+          political and petty the great philosopher turned out to be in private.
+          Poggio Bracciolini, on a break from the Council of Constance, pulled
+          Lucretius, Quintilian and others out of German and Swiss monastery
+          cupboards between 1414 and 1417. Lucretius survives because of a single
+          manuscript Poggio found and had copied.
+
+          And then printing removed the bottleneck permanently. Aldus Manutius in
+          Venice from 1495 printed the Greek classics in small, affordable octavo
+          editions in a new italic type -- the paperback, essentially -- and a
+          text that had hung on a handful of fragile copies was suddenly
+          unkillable.
+
+          Three consequences worth carrying away.
+
+          First, **the canon is an artefact of the chain**, not a verdict on
+          quality. What is taught was copied; what was copied was taught. The
+          loop is circular and it ran for fifteen hundred years.
+
+          Second, **textual criticism is a real discipline with real results**.
+          When editors print a classical text they are reconstructing an original
+          from descendant copies that disagree, using genealogy of errors. The
+          apparatus at the foot of a scholarly page is the argument. Those square
+          brackets and daggers mean something.
+
+          Third, **the recoveries are not over**. The Herculaneum scrolls,
+          carbonised by Vesuvius in AD 79, are being read by X-ray tomography and
+          machine learning -- in 2023 a hidden word in an unopened scroll was
+          recovered for the first time. There is a library there, still mostly
+          unexcavated. Some of what was lost is simply waiting.
+        questions:
+          - id: q1
+            type: choice
+            prompt: "Why does the shift from scroll to codex matter for what survives?"
+            options:
+              - text: "Codices were cheaper, so more books were produced overall."
+                correct: false
+                why: "Cost is not the mechanism described."
+              - text: "It acted as a filter -- anything not judged worth transferring to the new format at that moment was effectively condemned."
+                correct: true
+                why: "Format transitions are selection events. The same logic applies to every media migration since."
+              - text: "Papyrus was no longer available after the third century."
+                correct: false
+                why: "Papyrus production continued for centuries after the codex took over."
+              - text: "Codices could not hold Greek text."
+                correct: false
+                why: "Greek codices are abundant; it is how most Greek literature reaches us."
+          - id: q2
+            type: choice
+            prompt: "What is the significance of the Arabic transmission route?"
+            options:
+              - text: "It preserved Latin poetry that the monasteries lost."
+                correct: false
+                why: "The Arabic route carried Greek science and philosophy, not Latin verse."
+              - text: "Greek scientific and philosophical works were translated into Arabic, studied and extended, then translated into Latin in Spain and Sicily -- so western Europe recovered much of Aristotle from Arabic, with commentary attached."
+                correct: true
+                why: "The inheritance came back enlarged rather than merely intact, which is why Ibn Rushd appears in medieval Latin philosophy as \"the Commentator\"."
+              - text: "It was a minor route of no lasting consequence."
+                correct: false
+                why: "Much of the twelfth-century Latin recovery of Aristotle runs through it."
+              - text: "Arabic scholars only copied texts without reading them."
+                correct: false
+                why: "They studied and extended them; al-Farabi, Ibn Sina and Ibn Rushd are named for that reason."
+          - id: q3
+            type: choice
+            prompt: "The reading calls the canon \"an artefact of the chain\". What does that mean?"
+            options:
+              - text: "That the surviving texts were selected by a committee at some point."
+                correct: false
+                why: "No committee. The selection was distributed across centuries of copying decisions."
+              - text: "That what got taught was copied and what got copied was taught -- a circular loop running fifteen hundred years, so the canon reflects transmission rather than a verdict on quality."
+                correct: true
+                why: "The circularity is the point, and it is why absence from the canon is weak evidence about merit."
+              - text: "That the canon is arbitrary and no text in it is better than any other."
+                correct: false
+                why: "Too strong. The claim is about what selection tracked, not that all judgement is worthless."
+              - text: "That modern scholars invented the canon in the nineteenth century."
+                correct: false
+                why: "Nineteenth-century classicism shaped the syllabus, but the transmission chain long predates it."
+          - id: q4
+            type: choice
+            prompt: "Why is the Carolingian period singled out for Latin literature?"
+            options:
+              - text: "Because Charlemagne personally wrote commentaries on the classics."
+                correct: false
+                why: "He was a patron of the revival; he was not himself a fluent writer of Latin."
+              - text: "Because most classical Latin texts we have descend from a Carolingian copy -- often from one single copy."
+                correct: true
+                why: "A concentrated burst of monastic copying became the bottleneck through which Latin literature passed."
+              - text: "Because it was when Latin ceased to be spoken."
+                correct: false
+                why: "A different and much slower story, and not the reason given."
+              - text: "Because printing was invented then."
+                correct: false
+                why: "Printing in Europe is mid-fifteenth century, six hundred years later."
+          - id: q5
+            type: choice
+            prompt: "What does the Herculaneum example illustrate?"
+            options:
+              - text: "That ancient texts are permanently lost once damaged."
+                correct: false
+                why: "The opposite -- carbonised scrolls are now being read without unrolling them."
+              - text: "That the recoveries are not over; X-ray tomography and machine learning are reading unopened scrolls, and much of the library is still unexcavated."
+                correct: true
+                why: "The corpus of surviving antiquity is still, slowly, growing."
+              - text: "That Vesuvius destroyed the largest library of antiquity."
+                correct: false
+                why: "It buried and thereby preserved one. Alexandria's losses were attrition, not one eruption."
+              - text: "That only Latin texts survive at Herculaneum."
+                correct: false
+                why: "The identified material is largely Greek philosophical writing, much of it Epicurean."
+
+  - id: rhetoric
+    title: Rhetoric
+    blurb: >-
+      The classical system for analysing persuasion -- still the most practical
+      thing the ancient world hands a modern reader, and the reason you can name
+      what an advertisement is doing to you.
+    lessons:
+      - id: three-appeals
+        title: Ethos, pathos, logos
+        minutes: 7
+        reading: |
+          Aristotle's *Rhetoric* is a technical manual. It treats persuasion as
+          something with parts that can be named, taught and audited. The core
+          claim is that there are exactly three ways to persuade through a
+          speech, and that a competent analyst can say which one is being used at
+          any moment.
+
+          **Ethos** is persuasion through the speaker's character as the audience
+          perceives it *during the speech*. Aristotle is precise about this: it is
+          not your prior reputation, it is what the speech itself makes the
+          audience believe about your judgement, your virtue and your goodwill
+          toward them. A doctor's credentials are context; the way a doctor talks
+          to a frightened patient is ethos.
+
+          **Pathos** is persuasion by putting the audience into a particular
+          emotional state, because people judge differently when angry than when
+          calm. Aristotle then does something unexpected: he devotes several
+          chapters to a systematic psychology of the emotions -- what anger is,
+          who feels it, toward whom, in what circumstances it can be produced and
+          dissolved. It is the earliest surviving analytic account of emotion in
+          European writing, and it exists because a rhetorician needed it as a
+          tool.
+
+          **Logos** is persuasion through the argument itself. In rhetoric this
+          works by *enthymeme* -- a syllogism with a premise left out, for the
+          audience to supply. "He is a citizen, so he cannot be tortured" leaves
+          the general rule unstated. Aristotle's insight is that the missing
+          premise does more work than a stated one would, because an audience
+          that completes your argument has agreed with it. Every effective slogan
+          is an enthymeme.
+
+          Two things to keep straight.
+
+          First, the appeals are **not ranked**. The persistent modern reading
+          that logos is the honest one and pathos is manipulation is not
+          Aristotle's. He thought a speech that fails to move an audience has
+          simply failed, and that correctly fitting emotion to circumstance is
+          part of judging well.
+
+          Second, rhetoric is explicitly **neutral about ends**. Aristotle
+          defines it as the faculty of observing, in any given case, the
+          available means of persuasion. It is an analytic capacity, like
+          medicine: the same knowledge that heals can poison. His defence of
+          teaching it is that if you cannot see the means of persuasion, you
+          cannot see them being used on you either.
+
+          That last argument is why this lesson is in a course for a modern
+          audience. The ancient world produced a working vocabulary for what
+          advertising, political messaging and algorithmic feeds are doing, and
+          it produced it 2,400 years before any of them existed.
+        questions:
+          - id: q1
+            type: choice
+            prompt: "In Aristotle's sense, what counts as ethos?"
+            options:
+              - text: "The speaker's reputation before the speech begins."
+                correct: false
+                why: "Aristotle is explicit that prior reputation is context; ethos is produced by the speech itself."
+              - text: "What the speech itself makes the audience believe about the speaker's judgement, virtue and goodwill."
+                correct: true
+                why: "Character as constructed in the act of speaking -- which is why a stranger can establish ethos and a famous person can destroy theirs in a sentence."
+              - text: "The moral quality of the speaker's private life."
+                correct: false
+                why: "Relevant to ethics, not to the rhetorical category."
+              - text: "The formal credentials of the speaker."
+                correct: false
+                why: "Credentials are the doctor's diploma; ethos is how the doctor talks to the patient."
+          - id: q2
+            type: choice
+            prompt: "What is an enthymeme, and why is it effective?"
+            options:
+              - text: "An emotional appeal disguised as an argument."
+                correct: false
+                why: "That confuses logos with pathos; an enthymeme is a logical structure."
+              - text: "A syllogism with a premise left out for the audience to supply -- effective because an audience that completes your argument has thereby agreed with it."
+                correct: true
+                why: "The gap does the persuading. It is why slogans work and why spelling an argument out completely can weaken it."
+              - text: "A formal proof with all premises stated explicitly."
+                correct: false
+                why: "That is a full syllogism, the demonstrative form, not the rhetorical one."
+              - text: "A rhetorical question."
+                correct: false
+                why: "Related in spirit, but not the definition."
+          - id: q3
+            type: choice
+            prompt: "What does the reading say about ranking the three appeals?"
+            options:
+              - text: "Logos is the honest appeal and pathos is manipulation."
+                correct: false
+                why: "This is the persistent modern misreading the lesson corrects."
+              - text: "They are not ranked -- a speech that fails to move an audience has failed, and fitting emotion to circumstance is part of judging well."
+                correct: true
+                why: "Aristotle treats emotional response as part of practical judgement rather than an obstacle to it."
+              - text: "Ethos is the most important because character precedes argument."
+                correct: false
+                why: "Aristotle calls ethos powerful, but the lesson's point is that no fixed ranking is given."
+              - text: "The ranking varies by audience but pathos is always lowest."
+                correct: false
+                why: "No such ordering is offered."
+          - id: q4
+            type: choice
+            prompt: "How does Aristotle defend teaching rhetoric, given it can serve any end?"
+            options:
+              - text: "By arguing that only virtuous people should be taught it."
+                correct: false
+                why: "He does not restrict the audience for the art in this way."
+              - text: "By arguing that if you cannot see the available means of persuasion, you cannot see them being used on you either."
+                correct: true
+                why: "The analytic capacity is symmetrical -- it is simultaneously a tool for speaking and a defence against being spoken to."
+              - text: "By denying that rhetoric can be used for bad ends."
+                correct: false
+                why: "He concedes the point directly; the medicine analogy is his."
+              - text: "By arguing that rhetoric is purely ornamental."
+                correct: false
+                why: "The whole treatise is about efficacy, not ornament."
+          - id: q5
+            type: choice
+            prompt: "Why does the Rhetoric contain a systematic psychology of the emotions?"
+            options:
+              - text: "Because Aristotle wrote it as a work of psychology and it was later misclassified."
+                correct: false
+                why: "It is a rhetorical manual throughout; the psychology is instrumental to it."
+              - text: "Because a speaker producing pathos needs to know what each emotion is, who feels it, toward whom, and how it can be raised and dissolved -- so the analysis exists as a tool."
+                correct: true
+                why: "It is the earliest surviving analytic account of emotion in European writing, and it exists because a practitioner needed it."
+              - text: "Because Greek medicine required it."
+                correct: false
+                why: "Humoral medicine is a separate tradition."
+              - text: "Because emotions were considered a kind of argument."
+                correct: false
+                why: "Pathos and logos are distinguished precisely because they are different routes."

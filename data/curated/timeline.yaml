@@ -1,0 +1,237 @@
+# The classical world on one axis, 1250 BC - AD 529.
+#
+# Years are integers; negative is BC. There is no year 0, so -1 is 1 BC and 1 is
+# AD 1 -- build_timeline.py enforces that no entry uses 0.
+#
+# `certainty` is the honest variable here, and the timeline colours by it:
+#   attested      - fixed by documents, inscriptions, or astronomy
+#   conventional  - the date scholarship agrees to use, on indirect evidence
+#   traditional   - a date antiquity handed down, probably constructed
+#   disputed      - specialists actively disagree
+#
+# Every person's dates are floruit-to-death or birth-to-death as noted in `note`.
+
+meta:
+  title: The classical world
+  range: [-1250, 600]
+
+eras:
+  - id: bronze-collapse
+    label: Bronze Age collapse
+    start: -1200
+    end: -1150
+    certainty: conventional
+    note: >-
+      Within two generations the Mycenaean palaces, the Hittite empire and the
+      Levantine trade cities all fail. Writing stops in Greece for four hundred
+      years. Everything called "classical" is built on this rubble.
+
+  - id: dark-age
+    label: Greek Dark Age
+    start: -1150
+    end: -800
+    certainty: conventional
+    note: No Greek writing survives from these centuries; the Linear B script is lost entirely.
+
+  - id: archaic
+    label: Archaic Greece
+    start: -800
+    end: -480
+    certainty: conventional
+    note: >-
+      The alphabet arrives from Phoenicia, the polis takes shape, colonies ring
+      the Mediterranean and Black Sea, and Homer is written down.
+
+  - id: classical-greece
+    label: Classical Greece
+    start: -480
+    end: -323
+    certainty: conventional
+    note: >-
+      From the repulse of Persia to the death of Alexander. Roughly 150 years
+      that produced tragedy, history, philosophy and democracy.
+
+  - id: hellenistic
+    label: Hellenistic age
+    start: -323
+    end: -31
+    certainty: attested
+    note: >-
+      Alexander's successors rule from Macedonia to the Indus. Greek becomes the
+      common language of the eastern Mediterranean and stays that way for a
+      thousand years.
+
+  - id: roman-kingdom
+    label: Roman kingdom
+    start: -753
+    end: -509
+    certainty: traditional
+    note: Seven kings, all of them legendary in whole or part. The dates are Varro's, not evidence.
+
+  - id: roman-republic
+    label: Roman Republic
+    start: -509
+    end: -27
+    certainty: conventional
+    note: >-
+      An aristocratic republic with an elected executive and no written
+      constitution. It conquered the Mediterranean and could not govern it.
+
+  - id: principate
+    label: Principate
+    start: -27
+    end: 284
+    certainty: attested
+    note: >-
+      Augustus keeps every republican form and holds all the power. The fiction
+      lasts three centuries.
+
+  - id: dominate
+    label: Dominate
+    start: 284
+    end: 476
+    certainty: attested
+    note: >-
+      Diocletian drops the fiction. The emperor is openly a monarch, the empire
+      is split for administration, and the capital moves east.
+
+  - id: late-antiquity
+    label: Late antiquity
+    start: 300
+    end: 600
+    certainty: conventional
+    note: >-
+      Not a fall but a handover: the classical inheritance is absorbed by
+      Christianity in the west and continues unbroken in Byzantium.
+
+people:
+  # -- Archaic --
+  - {id: homer,       name: Homer,              lane: literature, start: -750, end: -700, certainty: disputed,     note: "If he existed at all; the dates are for the fixing of the poems."}
+  - {id: hesiod,      name: Hesiod,             lane: literature, start: -730, end: -690, certainty: disputed,     note: "Floruit. The first Greek poet to speak in his own voice."}
+  - {id: sappho,      name: Sappho,             lane: literature, start: -630, end: -570, certainty: conventional, note: "Of nine books of poems, one complete poem survives."}
+  - {id: solon,       name: Solon,              lane: politics,   start: -638, end: -558, certainty: traditional,  note: "Cancelled Athenian debt-slavery and wrote the reforms in verse."}
+  - {id: thales,      name: Thales of Miletus,  lane: philosophy, start: -624, end: -546, certainty: traditional,  note: "First to explain the world without invoking gods. Everything is water."}
+  - {id: pythagoras,  name: Pythagoras,         lane: philosophy, start: -570, end: -495, certainty: traditional,  note: "Mathematics as a religion. Almost nothing about him is securely known."}
+  - {id: heraclitus,  name: Heraclitus,         lane: philosophy, start: -535, end: -475, certainty: conventional, note: "Survives in about 130 fragments, most of them deliberately obscure."}
+  - {id: cleisthenes, name: Cleisthenes,        lane: politics,   start: -570, end: -508, certainty: conventional, note: "Rebuilt Athenian citizenship around ten artificial tribes. Democracy's engineer."}
+
+  # -- Classical Greece --
+  - {id: aeschylus,   name: Aeschylus,          lane: literature, start: -525, end: -456, certainty: conventional, note: "Fought at Marathon; his epitaph mentions the battle and not the plays."}
+  - {id: pindar,      name: Pindar,             lane: literature, start: -518, end: -438, certainty: conventional, note: "Victory odes for athletes, in the most difficult Greek ever written."}
+  - {id: sophocles,   name: Sophocles,          lane: literature, start: -497, end: -406, certainty: conventional, note: "Wrote about 120 plays; seven survive."}
+  - {id: herodotus,   name: Herodotus,          lane: history,    start: -484, end: -425, certainty: conventional, note: "Invented history as an inquiry (historia) rather than a chronicle."}
+  - {id: euripides,   name: Euripides,          lane: literature, start: -480, end: -406, certainty: conventional, note: "Nineteen plays survive, more than the other two tragedians combined."}
+  - {id: socrates,    name: Socrates,           lane: philosophy, start: -470, end: -399, certainty: attested,     note: "Wrote nothing. Known only through Plato, Xenophon and a hostile comedy."}
+  - {id: thucydides,  name: Thucydides,         lane: history,    start: -460, end: -400, certainty: conventional, note: "A failed general who wrote the war he lost, and invented political analysis doing it."}
+  - {id: hippocrates, name: Hippocrates,        lane: science,    start: -460, end: -370, certainty: traditional,  note: "The Hippocratic corpus is by many hands over two centuries."}
+  - {id: aristophanes,name: Aristophanes,       lane: literature, start: -446, end: -386, certainty: conventional, note: "Put living Athenians on stage by name, including Socrates."}
+  - {id: xenophon,    name: Xenophon,           lane: history,    start: -430, end: -354, certainty: conventional, note: "Soldier, memoirist, and the other witness to Socrates."}
+  - {id: plato,       name: Plato,              lane: philosophy, start: -428, end: -348, certainty: conventional, note: "Founded the Academy, which ran for nine hundred years."}
+  - {id: demosthenes, name: Demosthenes,        lane: politics,   start: -384, end: -322, certainty: conventional, note: "Spent his career warning Athens about Philip of Macedon. He was right."}
+  - {id: aristotle,   name: Aristotle,          lane: philosophy, start: -384, end: -322, certainty: conventional, note: "Tutored Alexander; catalogued everything from constitutions to cuttlefish."}
+  - {id: alexander,   name: Alexander III,      lane: politics,   start: -356, end: -323, certainty: attested,     note: "Took the Persian empire in eleven years and died at thirty-two."}
+
+  # -- Hellenistic --
+  - {id: epicurus,    name: Epicurus,           lane: philosophy, start: -341, end: -270, certainty: conventional, note: "Taught that pleasure is the absence of pain, and admitted women and slaves to the school."}
+  - {id: zeno-citium, name: Zeno of Citium,     lane: philosophy, start: -334, end: -262, certainty: conventional, note: "Founded Stoicism by lecturing in a painted porch -- the stoa that named it."}
+  - {id: euclid,      name: Euclid,             lane: science,    start: -325, end: -265, certainty: disputed,     note: "Floruit. The Elements was a standard textbook for twenty-two centuries."}
+  - {id: archimedes,  name: Archimedes,         lane: science,    start: -287, end: -212, certainty: conventional, note: "Killed by a Roman soldier at the sack of Syracuse."}
+  - {id: eratosthenes,name: Eratosthenes,       lane: science,    start: -276, end: -194, certainty: conventional, note: "Measured the circumference of the earth with shadows, to within a few percent."}
+  - {id: polybius,    name: Polybius,           lane: history,    start: -200, end: -118, certainty: conventional, note: "A Greek hostage in Rome who explained Rome to Greeks -- and mixed government to everyone after."}
+
+  # -- Roman Republic --
+  - {id: plautus,     name: Plautus,            lane: literature, start: -254, end: -184, certainty: conventional, note: "Latin comedy adapted from Greek originals; the ancestor of the sitcom."}
+  - {id: cato-elder,  name: Cato the Elder,     lane: politics,   start: -234, end: -149, certainty: attested,     note: "Ended every speech demanding the destruction of Carthage. Eventually got it."}
+  - {id: gracchi,     name: The Gracchi,        lane: politics,   start: -133, end: -121, certainty: attested,     note: "Tiberius and Gaius; land reform by tribune. Both were killed in the street."}
+  - {id: cicero,      name: Cicero,             lane: politics,   start: -106, end: -43,  certainty: attested,     note: "Consul, orator, philosopher. More of his writing survives than any other ancient Roman."}
+  - {id: caesar,      name: Julius Caesar,      lane: politics,   start: -100, end: -44,  certainty: attested,     note: "Conquered Gaul, won the civil war, and was killed for being about to win the peace."}
+  - {id: lucretius,   name: Lucretius,          lane: literature, start: -99,  end: -55,  certainty: disputed,     note: "Put Epicurean atomic physics into hexameter verse."}
+  - {id: catullus,    name: Catullus,           lane: literature, start: -84,  end: -54,  certainty: conventional, note: "116 poems, ranging from the tenderest Latin love lyric to outright obscenity."}
+  - {id: sallust,     name: Sallust,            lane: history,    start: -86,  end: -35,  certainty: conventional, note: "Wrote the republic's decline from inside it, having helped."}
+  - {id: virgil,      name: Virgil,             lane: literature, start: -70,  end: -19,  certainty: attested,     note: "Asked on his deathbed that the unfinished Aeneid be burned. Augustus refused."}
+  - {id: horace,      name: Horace,             lane: literature, start: -65,  end: -8,   certainty: attested,     note: "Fought on the losing side at Philippi, then wrote the Augustan age's best lyric."}
+  - {id: livy,        name: Livy,               lane: history,    start: -59,  end: 17,   certainty: conventional, note: "142 books from the founding of Rome; 35 survive."}
+  - {id: augustus,    name: Augustus,           lane: politics,   start: -63,  end: 14,   certainty: attested,     note: "Ruled 44 years and never held a title that admitted it."}
+  - {id: ovid,        name: Ovid,               lane: literature, start: -43,  end: 17,   certainty: attested,     note: "Exiled to the Black Sea by Augustus for 'a poem and a mistake'."}
+
+  # -- Empire --
+  - {id: seneca,      name: Seneca the Younger, lane: philosophy, start: -4,   end: 65,   certainty: attested,     note: "Nero's tutor, then his minister, then ordered by him to kill himself."}
+  - {id: pliny-elder, name: Pliny the Elder,    lane: science,    start: 23,   end: 79,   certainty: attested,     note: "Wrote a 37-book encyclopaedia; died sailing toward Vesuvius to look at it."}
+  - {id: quintilian,  name: Quintilian,         lane: literature, start: 35,   end: 100,  certainty: conventional, note: "Rome's first state-paid professor of rhetoric; wrote the ancient world's education manual."}
+  - {id: plutarch,    name: Plutarch,           lane: history,    start: 46,   end: 120,  certainty: conventional, note: "Paired Greek and Roman lives. Shakespeare read him in translation and lifted whole speeches."}
+  - {id: tacitus,     name: Tacitus,            lane: history,    start: 56,   end: 120,  certainty: conventional, note: "The most quotable historian in Latin, and the least forgiving."}
+  - {id: epictetus,   name: Epictetus,          lane: philosophy, start: 50,   end: 135,  certainty: conventional, note: "Born a slave in Phrygia; taught that only judgement is ever in our power."}
+  - {id: juvenal,     name: Juvenal,            lane: literature, start: 55,   end: 130,  certainty: disputed,     note: "Gave us 'bread and circuses' and 'who watches the watchmen'."}
+  - {id: ptolemy,     name: Ptolemy,            lane: science,    start: 100,  end: 170,  certainty: conventional, note: "His earth-centred model predicted the planets well enough to last 1,400 years."}
+  - {id: galen,       name: Galen,              lane: science,    start: 129,  end: 216,  certainty: conventional, note: "Physician to gladiators, then to Marcus Aurelius. Medicine's authority until the Renaissance."}
+  - {id: marcus,      name: Marcus Aurelius,    lane: philosophy, start: 121,  end: 180,  certainty: attested,     note: "Wrote the Meditations to himself, on campaign, with no intention of publishing."}
+  - {id: plotinus,    name: Plotinus,           lane: philosophy, start: 204,  end: 270,  certainty: conventional, note: "Recast Plato as mysticism; the bridge from pagan philosophy to Christian theology."}
+  - {id: constantine, name: Constantine I,      lane: politics,   start: 272,  end: 337,  certainty: attested,     note: "Legalised Christianity, refounded Byzantium as his capital, was baptised on his deathbed."}
+  - {id: augustine,   name: Augustine,          lane: philosophy, start: 354,  end: 430,  certainty: attested,     note: "A professor of rhetoric who turned the classical inheritance into Christian doctrine."}
+  - {id: hypatia,     name: Hypatia,            lane: science,    start: 355,  end: 415,  certainty: conventional, note: "Mathematician and head of the Alexandrian Neoplatonists; murdered by a Christian mob."}
+  - {id: boethius,    name: Boethius,           lane: philosophy, start: 477,  end: 524,  certainty: conventional, note: "Wrote the Consolation of Philosophy awaiting execution. The last Roman."}
+  - {id: justinian,   name: Justinian I,        lane: politics,   start: 482,  end: 565,  certainty: attested,     note: "Codified Roman law into the form that Europe would rediscover and adopt."}
+
+events:
+  - {id: troy,        label: "Traditional date of the fall of Troy",       start: -1184, lane: war,      certainty: traditional, note: "Eratosthenes' calculation. There is a destruction layer at Hisarlik; whether it is this one is another matter."}
+  - {id: olympiad-1,  label: "First Olympiad",                             start: -776,  lane: society,  certainty: traditional, note: "The Greeks later counted years from here, which is why the date is so tidy."}
+  - {id: rome-found,  label: "Traditional founding of Rome",               start: -753,  lane: society,  certainty: traditional, note: "Varro's date. Archaeology shows continuous settlement well before it."}
+  - {id: alphabet,    label: "Greek alphabet adapted from Phoenician",     start: -800,  end: -750, lane: society, certainty: conventional, note: "The Greeks added vowels -- the first script that could record any utterance."}
+  - {id: republic,    label: "Expulsion of the kings; Roman Republic",     start: -509,  lane: politics, certainty: traditional, note: "The date is suspiciously close to the fall of the Athenian tyranny two years later."}
+  - {id: cleisthenic, label: "Cleisthenes' democratic reforms at Athens",  start: -508,  lane: politics, certainty: conventional, note: "Citizenship detached from kinship and attached to place of residence."}
+  - {id: marathon,    label: "Marathon",                                   start: -490,  lane: war,      certainty: attested,    note: "Athens defeats a Persian landing force without Spartan help, and never stops mentioning it."}
+  - {id: salamis,     label: "Thermopylae and Salamis",                    start: -480,  lane: war,      certainty: attested,    note: "The straits negate Persian numbers. Greece survives as Greece."}
+  - {id: delian,      label: "Delian League becomes the Athenian empire",  start: -478,  end: -454, lane: politics, certainty: conventional, note: "An alliance against Persia whose treasury moves to Athens and stops leaving."}
+  - {id: parthenon,   label: "Parthenon built",                            start: -447,  end: -432, lane: society,  certainty: attested,    note: "Paid for out of the allies' tribute, a fact Athens' critics never let go."}
+  - {id: pelopwar,    label: "Peloponnesian War",                          start: -431,  end: -404, lane: war,      certainty: attested,    note: "Twenty-seven years. Athens loses its empire, its fleet and its confidence."}
+  - {id: plague,      label: "Plague of Athens",                           start: -430,  end: -426, lane: society,  certainty: attested,    note: "Kills perhaps a quarter of the population, including Pericles. Thucydides caught it and recovered."}
+  - {id: socrates-tr, label: "Trial and execution of Socrates",            start: -399,  lane: politics, certainty: attested,    note: "A democracy, five years after losing a war, votes to kill its most famous critic."}
+  - {id: chaeronea,   label: "Chaeronea: Philip II ends Greek independence", start: -338, lane: war,     certainty: attested,    note: "Alexander, aged eighteen, commands the cavalry wing."}
+  - {id: alex-camp,   label: "Alexander's campaign to the Indus",          start: -334,  end: -324, lane: war,      certainty: attested,    note: "Persia, Egypt, Bactria, the Punjab. His army refuses to go further and he turns back."}
+  - {id: library,     label: "Library of Alexandria founded",              start: -295,  lane: society,  certainty: conventional, note: "A state-funded research institute. It did not burn down in one dramatic night."}
+  - {id: punic1,      label: "First Punic War",                            start: -264,  end: -241, lane: war,      certainty: attested,    note: "Rome, with no navy, builds one and beats the leading sea power."}
+  - {id: punic2,      label: "Second Punic War: Hannibal in Italy",        start: -218,  end: -201, lane: war,      certainty: attested,    note: "Sixteen years of an undefeated enemy inside Italy. Rome wins by refusing to lose."}
+  - {id: punic3,      label: "Carthage destroyed",                         start: -146,  lane: war,      certainty: attested,    note: "Corinth is levelled the same year. Rome now has no rival in the Mediterranean."}
+  - {id: gracchi-ev,  label: "The Gracchan crisis",                        start: -133,  end: -121, lane: politics, certainty: attested,    note: "Political murder returns to Roman public life and never really leaves."}
+  - {id: social-war,  label: "Social War; citizenship extended to Italy",  start: -91,   end: -87,  lane: politics, certainty: attested,    note: "Rome's allies fight a war to become Romans, and win by losing."}
+  - {id: sulla,       label: "Sulla marches on Rome; first proscriptions", start: -88,   end: -81,  lane: politics, certainty: attested,    note: "A Roman army takes the city of Rome. The precedent is the point."}
+  - {id: rubicon,     label: "Caesar crosses the Rubicon",                 start: -49,   lane: politics, certainty: attested,    note: "Bringing an army into Italy proper was treason by definition."}
+  - {id: ides,        label: "Ides of March",                              start: -44,   lane: politics, certainty: attested,    note: "Sixty senators kill Caesar to save the republic and destroy it instead."}
+  - {id: actium,      label: "Actium",                                     start: -31,   lane: war,      certainty: attested,    note: "Octavian's fleet beats Antony and Cleopatra. Egypt becomes imperial property."}
+  - {id: augustan,    label: "Augustan settlement",                        start: -27,   lane: politics, certainty: attested,    note: "The senate 'restores the republic' by handing one man the provinces with the armies in them."}
+  - {id: vesuvius,    label: "Vesuvius buries Pompeii and Herculaneum",    start: 79,    lane: society,  certainty: attested,    note: "A catastrophe that preserved more daily Roman life than all the literature put together."}
+  - {id: apex,        label: "Empire at greatest extent under Trajan",     start: 117,   lane: politics, certainty: attested,    note: "Five million square kilometres, and his successor immediately gives some back."}
+  - {id: antonine,    label: "Antonine plague",                            start: 165,   end: 180,  lane: society,  certainty: attested,    note: "Probably smallpox, carried back from the east. Marcus Aurelius dies in its second wave."}
+  - {id: caracalla,   label: "Citizenship extended to all free provincials", start: 212,  lane: politics, certainty: attested,    note: "The Antonine Constitution. What it meant to be Roman had been changing for centuries; now it was official."}
+  - {id: crisis3,     label: "Crisis of the third century",                start: 235,   end: 284,  lane: politics, certainty: attested,    note: "Fifty years, roughly twenty-six emperors, plague, invasion and a currency that collapses."}
+  - {id: diocletian,  label: "Diocletian's tetrarchy",                     start: 284,   end: 305,  lane: politics, certainty: attested,    note: "The empire is saved by being reorganised into something much less like a republic."}
+  - {id: milan,       label: "Edict of Milan legalises Christianity",      start: 313,   lane: society,  certainty: attested,    note: "Toleration, not establishment -- that comes later, under Theodosius."}
+  - {id: constantinople, label: "Constantinople dedicated",                start: 330,   lane: politics, certainty: attested,    note: "The centre of gravity moves east, and stays there for eleven centuries."}
+  - {id: theodosius,  label: "Christianity becomes the state religion",    start: 380,   lane: society,  certainty: attested,    note: "The Edict of Thessalonica. Pagan sacrifice is banned within a decade."}
+  - {id: sack410,     label: "Alaric's Goths sack Rome",                   start: 410,   lane: war,      certainty: attested,    note: "Militarily minor, psychologically enormous. Augustine writes The City of God in reply."}
+  - {id: fall476,     label: "Romulus Augustulus deposed in the west",     start: 476,   lane: politics, certainty: attested,    note: "Nobody at the time thought the Roman empire had ended -- it was still running from Constantinople."}
+  - {id: academy529,  label: "Justinian closes the Athenian schools",      start: 529,   lane: society,  certainty: disputed,    note: "A convenient end-date for antiquity. How complete the closure was is argued about."}
+  - {id: corpus,      label: "Corpus Juris Civilis compiled",              start: 529,   end: 534,  lane: politics, certainty: attested,    note: "Roman law written down in the form that Europe would adopt a thousand years later."}
+
+works:
+  - {id: iliad,       title: Iliad,                       author: homer,      composed: [-750, -700], lane: literature, certainty: disputed,     note: "Fifty-one days of a ten-year war, and the first work of European literature."}
+  - {id: odyssey,     title: Odyssey,                     author: homer,      composed: [-720, -670], lane: literature, certainty: disputed,     note: "The oldest story in Europe about wanting to go home."}
+  - {id: theogony,    title: Theogony,                    author: hesiod,     composed: [-730, -700], lane: literature, certainty: disputed,     note: "The Greek gods systematised into a family tree."}
+  - {id: histories-h, title: Histories,                   author: herodotus,  composed: [-440, -425], lane: history,    certainty: conventional, note: "Why the Greeks and Persians fought, plus everything else he found out on the way."}
+  - {id: pelop,       title: History of the Peloponnesian War, author: thucydides, composed: [-431, -400], lane: history, certainty: conventional, note: "Written to be useful to anyone who wants to understand what will happen again."}
+  - {id: plato-republic, title: Republic,                    author: plato,      composed: [-380, -375], lane: philosophy, certainty: conventional, note: "What is justice? Answered by building a city in words and finding out."}
+  - {id: ethics,      title: Nicomachean Ethics,          author: aristotle,  composed: [-340, -330], lane: philosophy, certainty: conventional, note: "Virtue as a skill you acquire by practice, not a rule you obey."}
+  - {id: politics,    title: Politics,                    author: aristotle,  composed: [-335, -323], lane: philosophy, certainty: conventional, note: "Based on a lost survey of 158 actual constitutions."}
+  - {id: elements,    title: Elements,                    author: euclid,     composed: [-300, -290], lane: science,    certainty: disputed,     note: "Definitions, postulates, proofs. The format of every mathematics book since."}
+  - {id: derer,       title: De rerum natura,             author: lucretius,  composed: [-60, -55],   lane: literature, certainty: conventional, note: "Atoms, void and no afterlife, in six books of hexameter."}
+  - {id: aeneid,      title: Aeneid,                      author: virgil,     composed: [-29, -19],   lane: literature, certainty: attested,     note: "A national epic for a regime, that keeps sympathising with the losing side."}
+  - {id: meta,        title: Metamorphoses,               author: ovid,       composed: [2, 8],       lane: literature, certainty: conventional, note: "250 myths chained into one poem. The source most later artists actually read."}
+  - {id: ab-urbe,     title: Ab urbe condita,             author: livy,       composed: [-27, 9],     lane: history,    certainty: conventional, note: "Rome's own myth of itself, told at length and with a straight face."}
+  - {id: annals,      title: Annals,                      author: tacitus,    composed: [110, 120],   lane: history,    certainty: conventional, note: "Tiberius to Nero, in prose designed to make you distrust power."}
+  - {id: lives,       title: Parallel Lives,              author: plutarch,   composed: [100, 120],   lane: history,    certainty: conventional, note: "Character, not chronology. The ancient world's most-read book after the Bible."}
+  - {id: discourses,  title: Discourses,                  author: epictetus,  composed: [108, 125],   lane: philosophy, certainty: conventional, note: "Lecture notes taken by a student, which is why they sound spoken."}
+  - {id: meditations, title: Meditations,                 author: marcus,     composed: [170, 180],   lane: philosophy, certainty: conventional, note: "An emperor's private notebook, addressed to nobody."}
+  - {id: almagest,    title: Almagest,                    author: ptolemy,    composed: [145, 155],   lane: science,    certainty: conventional, note: "Wrong about the centre of the universe, right about where the planets would be."}
+  - {id: confessions, title: Confessions,                 author: augustine,  composed: [397, 400],   lane: philosophy, certainty: attested,     note: "The first autobiography that treats an inner life as worth narrating."}
+  - {id: civitate,    title: City of God,                 author: augustine,  composed: [413, 426],   lane: philosophy, certainty: attested,     note: "Written to answer the charge that abandoning the old gods lost Rome."}
+  - {id: consolation, title: Consolation of Philosophy,   author: boethius,   composed: [523, 524],   lane: philosophy, certainty: conventional, note: "Written in prison. Translated into English by Alfred, Chaucer and Elizabeth I."}
