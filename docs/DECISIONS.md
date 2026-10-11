@@ -22,9 +22,10 @@ LICENSE and LICENSE-CONTENT already describe it. Rejected: All Rights Reserved w
 content and public-domain texts, and relicensing later would mean rewriting three files that
 are already right). Rejected: public from the first push (the deploy has not been seen to work
 yet, and private → public is one command).
-**Verified:** 2026-10-11. `git config user.email` → the noreply address. `gate.sh scan-tree`
-and the commit gate: see CHANGELOG `[Unreleased]`. `gh repo view --json visibility` → recorded
-in the same entry once pushed.
+**Verified:** 2026-10-11. `git config user.email` → the noreply address. `gate.sh scan-tree` →
+no findings; the commit gate and the push gate both passed (push log: "remote visibility:
+PRIVATE"). First commit `d425fd4`, 38 files, no generated or ignored path among them
+(`git ls-files` checked). `gh repo view pieteradejong/paideia --json visibility` → `PRIVATE`.
 
 ## 2. CI: SHA-pinned actions, Python 3.14, security workflow; Pages deploy may wait
 **Date:** 2026-10-11
@@ -42,5 +43,11 @@ until the repo is public (the workflow's build-then-deploy shape is the project'
 and should be exercised from the first push). Rejected: making the repo public to get Pages
 working (decision #1). Rejected: staying on 3.12 (a version the project is never run on
 locally).
-**Verified:** 2026-10-11, local half: `make test` → 16 OK on Python 3.14.8; the gate accepts
-the pinned workflow. Remote half (`gh run list` after the first push): NOT YET.
+**Verified:** 2026-10-11. Local: `make test` → 16 OK on Python 3.14.8; the gate accepts the
+pinned workflow. Remote, first push: `security` run → success. `Build and deploy` → failure at
+`actions/configure-pages` ("Get Pages site failed … verify that the repository has Pages
+enabled"); install, build and the 16 tests had passed on Python 3.14 in the same job, and the
+deploy job was skipped. So the pinning and the Python bump are verified. Enabling Pages was
+then tried (`gh api -X POST …/pages -f build_type=workflow`) and refused with HTTP 422: "Your
+current plan does not support GitHub Pages for this repository." The Pages half is therefore
+blocked on visibility, not on a setting. Open in `docs/worklog.md`.

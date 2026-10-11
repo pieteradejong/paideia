@@ -10,7 +10,14 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
   repo (`docs/DECISIONS.md` #1).
 - `.github/workflows/security.yml`: the workspace's reusable security workflow (gitleaks plus
   the gate) on every push and pull request.
-- `docs/DECISIONS.md` and this changelog.
+- `docs/DECISIONS.md`, `docs/worklog.md` and this changelog.
+
+### Known
+
+- The `Build and deploy` workflow fails at `actions/configure-pages`: the GitHub plan does not
+  allow Pages on a private repo (HTTP 422 when enabling it). Build and tests pass before that
+  step. It stays red until the repo is public or the workflow is split (`docs/DECISIONS.md` #2,
+  `docs/worklog.md` 2026-10-11).
 
 ### Changed
 

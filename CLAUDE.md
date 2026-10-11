@@ -13,7 +13,8 @@ no front-end build step.
 
 Private repository. Choices that closed off an alternative are in
 `docs/DECISIONS.md` (append-only, each with a `Verified:` line); behaviour-relevant
-changes go under `[Unreleased]` in `CHANGELOG.md` in the same session.
+changes go under `[Unreleased]` in `CHANGELOG.md` in the same session; each working
+session gets an entry in `docs/worklog.md` (newest first).
 
 ## Commands
 
