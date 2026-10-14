@@ -6,6 +6,11 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ### Added
 
+- `init.sh`, `test.sh` and `run.sh` at the root: `init.sh` creates or reuses `.venv/` with the
+  pinned dependencies; `test.sh` runs every check as named steps (Python and pip check, no tracked
+  `.env`, shell syntax and shellcheck, compile, `make data`, `make test`; `--fetch` adds the
+  dataset download, `--quick` skips the build) and prints a summary; `run.sh` wraps the Makefile
+  targets and `run.sh test` delegates to `test.sh` (dotfiles D35).
 - Repository: first commit of the site, validators, tests and workflows as a private GitHub
   repo (`docs/DECISIONS.md` #1).
 - `.github/workflows/security.yml`: the workspace's reusable security workflow (gitleaks plus
