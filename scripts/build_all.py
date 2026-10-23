@@ -12,7 +12,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STEPS = ["build_timeline.py", "build_readings.py", "build_lessons.py", "build_essays.py"]
+STEPS = ["build_timeline.py", "build_readings.py", "build_lessons.py", "build_language.py",
+         "build_essays.py"]
 
 
 def main() -> int:

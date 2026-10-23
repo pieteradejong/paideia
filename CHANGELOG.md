@@ -4,8 +4,24 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+
+- Dependencies: PyYAML 6.0.3, Jinja2 3.1.6, WeasyPrint 70.0. Markdown 3.7 → 3.10.3, held
+  below 3.11 until that line settles (`docs/DECISIONS.md` #6). The build output is unchanged.
+
 ### Added
 
+- **Language tab** (`language.html`): Classical Latin and Attic Greek in parallel, units 0–1
+  of each. Sounds under two (Latin) or three (Greek) pronunciation systems in IPA; grammar
+  readings with explained questions; paradigm tables; typed drills generated from every table
+  cell; stress and accent questions generated from the vocabulary; spaced review in five
+  Leitner boxes; graded readings that use only words already taught. Greek can be typed with
+  Latin letters (Beta Code marks), and accent mistakes can be forgiven. An adult /
+  young-learner switch changes the pace and shows chants (`docs/DECISIONS.md` #3–#5).
+- `scripts/build_language.py` and its validators: script and NFC checks, principal parts,
+  the Latin penult rule, the Greek accent rules, no word used before it is taught, aligned
+  graded readings. 13 new tests.
+- `docs/language-course.md`: who the course is for, the unit sequence and how to add a unit.
 - `init.sh`, `test.sh` and `run.sh` at the root: `init.sh` creates or reuses `.venv/` with the
   pinned dependencies; `test.sh` runs every check as named steps (Python and pip check, no tracked
   `.env`, shell syntax and shellcheck, compile, `make data`, `make test`; `--fetch` adds the
@@ -24,8 +40,15 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
   step. It stays red until the repo is public or the workflow is split (`docs/DECISIONS.md` #2,
   `docs/worklog.md` 2026-10-11).
 
+### Fixed
+
+- Every page failed to load when the browser blocks storage: `shell.js` read the theme from
+  `localStorage` without a guard. It now carries on without remembering the theme.
+
 ### Changed
 
+- The question checks moved from `build_lessons.py` into `common.check_questions`, shared by
+  Learn and Language; the quiz styles moved from `learn.js` into `site.css`. No visible change.
 - `.github/workflows/pages.yml`: every action pinned to a commit SHA; CI builds and tests on
   Python 3.14 instead of 3.12 (`docs/DECISIONS.md` #2).
 - `.gitignore`: extended to the workspace baseline (secrets, logs, derived data).

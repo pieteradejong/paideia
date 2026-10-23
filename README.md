@@ -1,6 +1,6 @@
 # Paideia
 
-The classical world, for a modern audience — as one static site with four ways in.
+The classical world, for a modern audience — as one static site with five ways in.
 
 *Paideia* (παιδεία) is the Greek word for the formation of a person through
 education: not job training, and not a reading list either. It is what the thing
@@ -12,6 +12,7 @@ in this repository is trying to be.
 |---|---|---|
 | **Timeline** (`timeline.html`) | 1250 BC to AD 600 on one zoomable axis — eras, people, events and the books they wrote, in nine bands. Colour encodes *how firmly the date is actually known*, not category, because "753 BC" and "AD 79" should not look equally solid when one is a Roman antiquarian's back-calculation and the other is fixed by a letter from an eyewitness. | 127 dated entries |
 | **Learn** (`learn.html`) | Lesson tracks: a short reading, then questions where **every option explains itself**, right or wrong. Progress is kept in `localStorage` — no account, no server, no telemetry. | 2 tracks, 5 lessons, 25 questions |
+| **Language** (`language.html`) | Latin and Greek from the sounds up, in parallel: pronunciation under two (Latin) or three (Greek) systems in IPA, grammar readings with explained questions, paradigm tables, typed drills generated from those tables, spaced review in Leitner boxes, and graded readings that use only words already taught. An adult / young-learner switch changes the pace and shows chants. Progress in `localStorage`, as in Learn. Course guide: [`docs/language-course.md`](docs/language-course.md). | 2 Latin + 2 Greek units, 42 words, 5 paradigms, 62 drills |
 | **Read** (`reader.html`) | Greek and Latin beside a plain modern English rendering, line for line, with the commentary moved from the foot of the page into the margin, plus the English words that descend from each passage. | 7 passages, 41 lines |
 | **Essays** (`essays.html`) | Longer arguments. One markdown source each, rendering to this site and to a print PDF. | 1 essay |
 
@@ -24,7 +25,7 @@ draws it. No server, no database, no front-end build step, no framework.
 make init     # .venv + dependencies
 make data     # build web/data/ and web/essays/ from data/curated/ and essays/
 make serve    # http://localhost:8000/
-make test     # 16 contract tests
+make test     # 29 contract tests
 ```
 
 `make help` lists every target.
@@ -123,5 +124,9 @@ Honest list, so nobody has to go looking:
 - **Verifying the passages against Perseus.** See "On the translations" above.
 - **The `order` question type.** `build_lessons.py` accepts it; `learn.js` only
   renders `choice`. Nothing in the curated data uses it yet.
+- **Language units past unit 1.** The engine and both unit 0–1 pairs are in; units 2–6 for each
+  language are planned in `docs/language-course.md`. No audio: see `docs/DECISIONS.md` #4.
+- **The language reference sets.** The full Greek alphabet table and the top 100 Latin words
+  with forms, usage and examples: `docs/language-course.md` § Reference goals.
 - **More content, mostly.** Five lessons and one essay is a skeleton with proof
   that the joints work, not a course.

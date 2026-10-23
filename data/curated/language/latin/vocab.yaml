@@ -1,0 +1,185 @@
+# One entry per lemma, with the unit that first teaches it.
+#
+# Required by part of speech (build_language.py refuses an entry without them):
+#   noun       genitive (written out in full) and gender (m, f, n, c)
+#   verb       parts: the four principal parts; null only with a `gaps` reason
+#   adjective  forms: the dictionary forms (bonus, bona, bonum)
+#
+# Every long vowel carries a macron. The build computes the syllables and the stress
+# from them; `stress_position`, where given, must agree with what it computes.
+# `derivatives` are English words descended from the lemma.
+
+words:
+  # -- unit 1: first declension and sum ----------------------------------------
+  - id: puella
+    lemma: puella
+    pos: noun
+    genitive: puellae
+    gender: f
+    gloss: girl
+    unit: u01
+    derivatives: []
+  - id: femina
+    lemma: fēmina
+    pos: noun
+    genitive: fēminae
+    gender: f
+    gloss: woman
+    unit: u01
+    stress_position: antepenult
+    derivatives: [feminine, female]
+  - id: nauta
+    lemma: nauta
+    pos: noun
+    genitive: nautae
+    gender: m
+    gloss: sailor
+    unit: u01
+    derivatives: [nautical]
+  - id: agricola
+    lemma: agricola
+    pos: noun
+    genitive: agricolae
+    gender: m
+    gloss: farmer
+    unit: u01
+    derivatives: [agriculture]
+  - id: poeta
+    lemma: poēta
+    pos: noun
+    genitive: poētae
+    gender: m
+    gloss: poet
+    unit: u01
+    derivatives: [poet, poetry]
+  - id: aqua
+    lemma: aqua
+    pos: noun
+    genitive: aquae
+    gender: f
+    gloss: water
+    unit: u01
+    derivatives: [aquatic, aquarium, aqueduct]
+  - id: terra
+    lemma: terra
+    pos: noun
+    genitive: terrae
+    gender: f
+    gloss: land, earth
+    unit: u01
+    derivatives: [terrain, territory, terrestrial]
+  - id: via
+    lemma: via
+    pos: noun
+    genitive: viae
+    gender: f
+    gloss: road, way
+    unit: u01
+    derivatives: [via, viaduct, trivial]
+  - id: vita
+    lemma: vīta
+    pos: noun
+    genitive: vītae
+    gender: f
+    gloss: life
+    unit: u01
+    derivatives: [vital, vitamin]
+  - id: patria
+    lemma: patria
+    pos: noun
+    genitive: patriae
+    gender: f
+    gloss: fatherland, homeland
+    unit: u01
+    derivatives: [patriot, expatriate]
+  - id: insula
+    lemma: īnsula
+    pos: noun
+    genitive: īnsulae
+    gender: f
+    gloss: island
+    unit: u01
+    derivatives: [insulate, peninsula, isle]
+  - id: silva
+    lemma: silva
+    pos: noun
+    genitive: silvae
+    gender: f
+    gloss: forest, wood
+    unit: u01
+    derivatives: [sylvan, Pennsylvania]
+  - id: fama
+    lemma: fāma
+    pos: noun
+    genitive: fāmae
+    gender: f
+    gloss: report, reputation
+    unit: u01
+    derivatives: [fame, famous, infamy]
+  - id: casa
+    lemma: casa
+    pos: noun
+    genitive: casae
+    gender: f
+    gloss: cottage, hut
+    unit: u01
+    derivatives: [casino]
+  - id: roma
+    lemma: Rōma
+    pos: noun
+    genitive: Rōmae
+    gender: f
+    gloss: Rome
+    unit: u01
+    derivatives: [romance, Romania]
+  - id: italia
+    lemma: Italia
+    pos: noun
+    genitive: Italiae
+    gender: f
+    gloss: Italy
+    unit: u01
+    derivatives: [italic]
+  - id: sum
+    lemma: sum
+    pos: verb
+    parts: [sum, esse, fuī, futūrus]
+    gloss: be
+    unit: u01
+    derivatives: [essence, future]
+  - id: et
+    lemma: et
+    pos: conjunction
+    gloss: and
+    unit: u01
+    derivatives: [etc. (et cetera)]
+  - id: sed
+    lemma: sed
+    pos: conjunction
+    gloss: but
+    unit: u01
+    derivatives: []
+  - id: non
+    lemma: nōn
+    pos: adverb
+    gloss: not
+    unit: u01
+    derivatives: [nonsense, non-]
+  - id: ubi
+    lemma: ubi
+    pos: adverb
+    gloss: where; when
+    unit: u01
+    derivatives: [ubiquitous]
+  - id: in
+    lemma: in
+    pos: preposition
+    gloss: "with the ablative: in, on; with the accusative: into, onto"
+    unit: u01
+    derivatives: []
+  - id: cum
+    lemma: cum
+    pos: preposition
+    gloss: "with the ablative: with, together with"
+    unit: u01
+    derivatives: []

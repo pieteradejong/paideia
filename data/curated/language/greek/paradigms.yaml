@@ -1,0 +1,69 @@
+# Greek declension and conjugation tables. Same shape as the Latin file: `rows` x `cols`
+# declares the grid, every row has a `rules` note that becomes the explanation of the
+# drills generated from it, and a null cell needs a `defective` reason.
+#
+# Forms are NFC-normalised polytonic Greek, written as a grammar prints them in
+# isolation: acute, not the grave they take when another word follows.
+
+paradigms:
+  - id: article
+    title: The article, 'the'
+    kind: article
+    lemma: ὁ, ἡ, τό
+    gloss: the
+    prompt: "{row}, {col}, of the article"
+    rows: [nominative, genitive, dative, accusative]
+    cols: [masculine singular, feminine singular, neuter singular, masculine plural, feminine plural, neuter plural]
+    forms:
+      nominative: [ὁ, ἡ, τό, οἱ, αἱ, τά]
+      genitive: [τοῦ, τῆς, τοῦ, τῶν, τῶν, τῶν]
+      dative: [τῷ, τῇ, τῷ, τοῖς, ταῖς, τοῖς]
+      accusative: [τόν, τήν, τό, τούς, τάς, τά]
+    rules:
+      nominative: "The subject. ὁ, ἡ, οἱ and αἱ have a rough breathing and no accent; they lean on the next word. Neuter nominative and accusative are always the same."
+      genitive: "'Of'. τοῦ for masculine and neuter, τῆς for feminine; every genitive plural, in every declension, ends in -ων."
+      dative: "'To' or 'for', and the case after ἐν, 'in'. Note the iota subscript in the singular: τῷ, τῇ."
+      accusative: "The direct object, and the case after εἰς, 'into'. τόν, τήν, τό; plural τούς, τάς, τά."
+    chant: "ὁ ἡ τό, τοῦ τῆς τοῦ, τῷ τῇ τῷ, τόν τήν τό; οἱ αἱ τά, τῶν τῶν τῶν, τοῖς ταῖς τοῖς, τούς τάς τά"
+
+  - id: decl1-eta
+    title: First declension in -η
+    kind: noun
+    lemma: τιμή
+    gloss: honour
+    rows: [nominative, genitive, dative, accusative, vocative]
+    cols: [singular, plural]
+    forms:
+      nominative: [τιμή, τιμαί]
+      genitive: [τιμῆς, τιμῶν]
+      dative: [τιμῇ, τιμαῖς]
+      accusative: [τιμήν, τιμάς]
+      vocative: [τιμή, τιμαί]
+    rules:
+      nominative: "The subject. -η in the singular, -αι in the plural."
+      genitive: "'Of'. -ης, plural -ων. A word accented on the last syllable takes the circumflex in the genitive and dative: τιμῆς, τιμῶν."
+      dative: "'To' or 'for', and after ἐν. -ῃ with iota subscript, plural -αις."
+      accusative: "The direct object. -ην, plural -ας."
+      vocative: "Direct address. In the first declension it is the same as the nominative."
+    chant: "-η, -ης, -ῃ, -ην; -αι, -ων, -αις, -ας"
+
+  - id: decl1-alpha
+    title: First declension in -α after ε, ι, ρ
+    kind: noun
+    lemma: χώρα
+    gloss: land, country
+    rows: [nominative, genitive, dative, accusative, vocative]
+    cols: [singular, plural]
+    forms:
+      nominative: [χώρα, χῶραι]
+      genitive: [χώρας, χωρῶν]
+      dative: [χώρᾳ, χώραις]
+      accusative: [χώραν, χώρας]
+      vocative: [χώρα, χῶραι]
+    rules:
+      nominative: "The subject. After ε, ι or ρ Attic keeps the long α where other nouns have η: χώρα, not χώρη. The plural is -αι, and because final -αι counts as short, the long ω before it takes the circumflex: χῶραι."
+      genitive: "'Of'. -ας, plural -ων -- and every first-declension genitive plural is accented -ῶν, whatever the singular does: χωρῶν."
+      dative: "'To' or 'for', and after ἐν. -ᾳ with iota subscript, plural -αις."
+      accusative: "The direct object. -αν, plural -ας. The singular genitive and the plural accusative look the same; the article tells them apart (τῆς χώρας, τὰς χώρας)."
+      vocative: "Direct address. The same as the nominative."
+    chant: "-α, -ας, -ᾳ, -αν; -αι, -ων, -αις, -ας"

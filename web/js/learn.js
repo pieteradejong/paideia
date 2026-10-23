@@ -35,14 +35,6 @@ document.body.insertAdjacentHTML("beforeend", `
 
 document.head.insertAdjacentHTML("beforeend", `<style>
   .tracktitle { font: 600 14px/1.3 var(--serif); color: var(--ink); margin: 0 0 4px; }
-  .trackblurb { font-size: 12px; color: var(--faint); line-height: 1.45; margin: 0 0 10px; }
-  .lessonlink { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px;
-    border-radius: 5px; color: var(--muted); font-size: 13px; }
-  .lessonlink:hover { background: var(--panel-2); color: var(--ink); text-decoration: none; }
-  .lessonlink[aria-current="true"] { background: var(--accent); color: var(--paper); }
-  .lessonlink .tickbox { flex: 0 0 14px; width: 14px; height: 14px; border-radius: 3px;
-    border: 1px solid var(--line); font: 10px/13px var(--sans); text-align: center; }
-  .lessonlink.done .tickbox { background: var(--attested); border-color: var(--attested); color: #fff; }
   .lesson { max-width: 40rem; margin: 0 auto; padding: 42px 22px 110px; }
   .lesson h2 { font: 600 27px/1.2 var(--serif); margin: 0 0 6px; }
   .lesson .meta { font: 500 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase;
@@ -53,23 +45,6 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   .quiz { margin-top: 50px; padding-top: 26px; border-top: 2px solid var(--line); }
   .quiz > h3 { font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
     color: var(--faint); margin: 0 0 22px; }
-  .q { margin: 0 0 34px; }
-  .q .prompt { font: 600 16px/1.5 var(--serif); margin: 0 0 12px; }
-  .opt { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 10px 13px;
-    border: 1px solid var(--line); border-radius: 6px; background: var(--panel);
-    color: var(--ink); font: 14px/1.5 var(--sans); cursor: pointer; }
-  .opt:hover:not(:disabled) { border-color: var(--accent-soft); }
-  .opt:disabled { cursor: default; }
-  .opt.chosen.right { border-color: var(--attested); box-shadow: inset 3px 0 0 var(--attested); }
-  .opt.chosen.wrong { border-color: var(--disputed); box-shadow: inset 3px 0 0 var(--disputed); }
-  .opt.reveal.right { border-color: var(--attested); }
-  .opt .why { display: block; margin-top: 7px; font-size: 13px; color: var(--muted);
-    line-height: 1.5; border-top: 1px dashed var(--line); padding-top: 7px; }
-  .score { margin-top: 30px; padding: 16px 18px; border-radius: 7px; background: var(--panel);
-    border: 1px solid var(--line); font-size: 14px; }
-  .score strong { font: 600 15px var(--serif); }
-  .nextlesson { display: inline-block; margin-top: 12px; }
-  .privacy { margin-top: 26px; font-size: 12px; color: var(--faint); line-height: 1.5; }
 </style>`);
 
 const railEl = document.getElementById("rail");

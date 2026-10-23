@@ -1,0 +1,164 @@
+# How Latin sounded, under the two pronunciations a learner will actually meet.
+#
+# `sounds` maps each system id to [IPA, an English approximation]. build_language.py
+# refuses an entry that leaves a system out, so the table never has a blank column.
+#
+# There are no recordings here: the workspace keeps media out of git. IPA plus a plain
+# English comparison is what most grammars give, and it is enough to start.
+
+systems:
+  - id: classical
+    name: Restored classical
+    blurb: >-
+      The Latin of educated Romans in the first century BC, reconstructed from how they
+      spelled, what their grammarians said, puns, metre, and how Latin words were borrowed
+      into Greek and Germanic. Most university courses use it.
+  - id: ecclesiastical
+    name: Ecclesiastical
+    blurb: >-
+      The Italianate Latin of the Roman Church, used in the liturgy, in choral music and in
+      many classical schools. Neither is wrong; they answer different questions.
+
+letters:
+  - letter: a
+    sounds:
+      classical: ["a", "a in 'aha', short"]
+      ecclesiastical: ["a", "a in 'father'"]
+  - letter: ā
+    sounds:
+      classical: ["aː", "a in 'father', held"]
+      ecclesiastical: ["a", "a in 'father'; length is felt in the rhythm, not heard in the vowel"]
+  - letter: e
+    sounds:
+      classical: ["ɛ", "e in 'pet'"]
+      ecclesiastical: ["ɛ", "e in 'pet'"]
+  - letter: ē
+    sounds:
+      classical: ["eː", "ay in 'they', held, without the glide"]
+      ecclesiastical: ["ɛ", "e in 'pet'"]
+  - letter: i
+    sounds:
+      classical: ["ɪ", "i in 'pit'"]
+      ecclesiastical: ["i", "ee in 'feet', short"]
+  - letter: ī
+    sounds:
+      classical: ["iː", "ee in 'machine'"]
+      ecclesiastical: ["i", "ee in 'feet'"]
+  - letter: o
+    sounds:
+      classical: ["ɔ", "o in British 'pot'"]
+      ecclesiastical: ["ɔ", "o in British 'pot'"]
+  - letter: ō
+    sounds:
+      classical: ["oː", "o in 'note', held, without the glide"]
+      ecclesiastical: ["ɔ", "o in British 'pot', or a little closer"]
+  - letter: u
+    sounds:
+      classical: ["ʊ", "u in 'put'"]
+      ecclesiastical: ["u", "oo in 'food', short"]
+  - letter: ū
+    sounds:
+      classical: ["uː", "oo in 'food'"]
+      ecclesiastical: ["u", "oo in 'food'"]
+  - letter: ae
+    sounds:
+      classical: ["ae̯", "y in 'my'"]
+      ecclesiastical: ["ɛ", "e in 'pet'"]
+  - letter: au
+    sounds:
+      classical: ["au̯", "ow in 'how'"]
+      ecclesiastical: ["au̯", "ow in 'how'"]
+  - letter: oe
+    sounds:
+      classical: ["oe̯", "oy in 'boy'"]
+      ecclesiastical: ["ɛ", "e in 'pet'"]
+  - letter: c
+    sounds:
+      classical: ["k", "k in 'kit', always -- Cicero is KIK-eh-ro"]
+      ecclesiastical: ["tʃ / k", "ch in 'church' before e, i, ae, oe; k everywhere else"]
+  - letter: g
+    sounds:
+      classical: ["ɡ", "g in 'go', always"]
+      ecclesiastical: ["dʒ / ɡ", "j in 'jet' before e, i, ae, oe; g in 'go' everywhere else"]
+  - letter: gn
+    sounds:
+      classical: ["ŋn", "ngn in 'hangnail'"]
+      ecclesiastical: ["ɲ", "ny in 'canyon'"]
+  - letter: h
+    sounds:
+      classical: ["h", "h in 'hat'"]
+      ecclesiastical: ["—", "silent; but mihi and nihil are said MEE-kee and NEE-keel"]
+  - letter: i (consonant)
+    sounds:
+      classical: ["j", "y in 'yes' -- iam is 'yam'"]
+      ecclesiastical: ["j", "y in 'yes'"]
+  - letter: qu
+    sounds:
+      classical: ["kʷ", "qu in 'quick'"]
+      ecclesiastical: ["kʷ", "qu in 'quick'"]
+  - letter: r
+    sounds:
+      classical: ["r", "a tapped or trilled r, as in Spanish or Italian"]
+      ecclesiastical: ["r", "a tapped or trilled r, as in Italian"]
+  - letter: s
+    sounds:
+      classical: ["s", "s in 'sing', never z"]
+      ecclesiastical: ["s", "s in 'sing'; some choirs voice it to z between vowels"]
+  - letter: t
+    sounds:
+      classical: ["t", "t in 'top', always"]
+      ecclesiastical: ["t / ts", "t in 'top'; but ti before a vowel is 'tsee': nātiō is NAH-tsee-oh"]
+  - letter: v
+    sounds:
+      classical: ["w", "w in 'wine' -- vīnum is WEE-num"]
+      ecclesiastical: ["v", "v in 'vine'"]
+  - letter: ph, th, ch
+    sounds:
+      classical: ["pʰ tʰ kʰ", "p, t, k with a puff of breath; they spell Greek borrowings"]
+      ecclesiastical: ["f t k", "f, t and k"]
+
+rules:
+  - title: Long and short vowels
+    text: |
+      Every Latin vowel is either long or short, and the difference is one of **time**:
+      a long vowel is held about twice as long. It can change the word. *malum* is an
+      evil, *mālum* an apple; *liber* is a book, *līber* free.
+
+      Romans did not mark length in ordinary writing. Modern textbooks do, with a
+      **macron**: ā ē ī ō ū. This course marks every long vowel, because you cannot
+      place the stress without knowing them. You may type answers without macrons.
+  - title: Syllables
+    text: |
+      Every syllable has one vowel or diphthong (*ae*, *au*, *oe*). Between two vowels
+      a single consonant starts the next syllable: *fē·mi·na*. Two consonants are
+      split: *puel·la*, *magis·ter*. A stop followed by *l* or *r* usually stays
+      together: *te·ne·brae*.
+
+      A syllable is **heavy** if its vowel is long or a diphthong, or if two
+      consonants follow it (*x* counts as two). Otherwise it is **light**.
+  - title: Where the stress goes
+    text: |
+      The rule needs only the last two syllables, called the **ultima** (last) and the
+      **penult** (next to last); the one before them is the **antepenult**.
+
+      - A word of two syllables is stressed on the first: *NAU·ta*, *RŌ·ma*.
+      - A longer word is stressed on the **penult if it is heavy**: *a·MĪ·cus*,
+        *pu·EL·la*, *ma·GIS·ter*.
+      - Otherwise it is stressed on the **antepenult**: *FĒ·mi·na*, *a·GRI·co·la*.
+
+      That is the whole rule. It never reaches back further than the antepenult, and it
+      never falls on the ultima of a longer word.
+
+# Practice words for the stress drill in unit 0. Not vocabulary: chosen to show every
+# branch of the rule, including the stop-plus-liquid case.
+practice:
+  - fēmina
+  - puella
+  - agricola
+  - amīcus
+  - Rōmānus
+  - dominus
+  - magister
+  - Italia
+  - cōnsilium
+  - tenebrae

@@ -7,6 +7,7 @@ export const TABS = [
   { href: "index.html",    label: "Home" },
   { href: "timeline.html", label: "Timeline" },
   { href: "learn.html",    label: "Learn" },
+  { href: "language.html", label: "Language" },
   { href: "reader.html",   label: "Read" },
   { href: "essays.html",   label: "Essays" },
 ];
@@ -110,11 +111,13 @@ export function shell() {
       <nav class="tabs">${tabs}<button class="theme" type="button" title="Light or dark">◐</button></nav>
     </header>`);
 
-  applyTheme(localStorage.getItem(THEME_KEY));
+  // Storage can be blocked outright (private windows, site data disabled), in which
+  // case even reading it throws; the theme then just isn't remembered.
+  try { applyTheme(localStorage.getItem(THEME_KEY)); } catch { /* storage blocked */ }
   document.querySelector("button.theme").addEventListener("click", () => {
     const dark = getComputedStyle(document.body).backgroundColor.match(/\d+/g)[0] < 100;
     const next = dark ? "light" : "dark";
-    localStorage.setItem(THEME_KEY, next);
+    try { localStorage.setItem(THEME_KEY, next); } catch { /* storage blocked */ }
     applyTheme(next);
   });
 }

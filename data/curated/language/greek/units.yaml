@@ -1,0 +1,251 @@
+# The Greek sequence: Attic Greek of the fifth and fourth centuries BC, toward Plato's
+# Apology and, with a step sideways into Homeric forms, the opening of the Iliad.
+# Same shape as latin/units.yaml; graded readings use only words already taught.
+#
+# Quote every `prompt:`, `text:` and `why:` value -- they are full of colons.
+
+meta:
+  title: Greek
+  blurb: >-
+    Attic Greek from the alphabet up, toward reading Plato and Homer in the original.
+    Every answer explains itself; accents are taught from the first day.
+
+units:
+  - id: u00
+    title: The alphabet, breathings and accents
+    minutes: 30
+    grade: 7
+    sounds: true
+    reading: |
+      The Greek alphabet is the ancestor of the Latin one, and through it of yours, so
+      about half of it will look familiar. The Greeks took their letters from the
+      Phoenicians, probably in the ninth or eighth century BC, and made the crucial
+      change: they used some of the Phoenician consonant signs for **vowels**. Every
+      alphabet that writes vowels as letters descends from that decision.
+
+      The letters to watch are the false friends. **ρ** is *r*, not *p*. **η** is a long
+      *e*, not an *n*. **ν** is *n*, not *v*. **χ** is *kh*, not *x*, and **ω** is a long
+      *o*. Greek also has letters for sounds Latin wrote with two: **θ** *th*, **φ** *ph*,
+      **χ** *kh*, **ψ** *ps*, **ξ** *x*. Sigma has two lower-case forms: **ς** at the end
+      of a word, **σ** everywhere else.
+
+      The marks above the letters were not written by Plato or Sophocles. Classical
+      Athenians wrote in capitals without spaces or accents. The **breathings** and
+      **accents** were added around 200 BC by scholars in Alexandria, among them
+      Aristophanes of Byzantium, to help readers for whom Greek was no longer a native
+      language get the pronunciation right. They are now part of the spelling, and this
+      course teaches them from the start, because an accent can tell two words apart and
+      because learning them later is much harder.
+
+      Three pronunciations are shown under Sounds. **Reconstructed Attic** is our best
+      account of how Athenians spoke, and it is the one this course uses. **Erasmian**
+      is what most classrooms teach. **Modern Greek** shows how far the language has
+      travelled: φ is now *f*, β is *v*, and η, ι, υ, ει and οι have all become *ee*.
+    reading_young: |
+      Greek has its own alphabet, and our alphabet grew out of it. Many letters look
+      familiar, but watch out: **ρ** is *r*, **η** is a long *e*, **ν** is *n*, and **ω**
+      is a long *o*.
+
+      Some letters stand for two English letters: **θ** is *th*, **φ** is *ph*, **χ** is
+      *kh*, and **ψ** is *ps*. The letter **ς** is how sigma is written at the end of a word.
+
+      The little marks over the letters are breathings and accents. A backwards comma,
+      **῾**, means: say *h* first. So ὁ is *ho*.
+    questions:
+      - id: q1
+        type: choice
+        prompt: "What sound does ρ stand for?"
+        options:
+          - text: "r"
+            correct: true
+            why: "ρ is *rho*, the Greek r. It looks like a Latin P because the Latin P comes from the same Phoenician letter by a different route."
+          - text: "p"
+            correct: false
+            why: "The Greek p is π. ρ is the most common false friend in the alphabet: ῥήτωρ is *rhētōr*, 'speaker', not *phētōp*."
+          - text: "b"
+            correct: false
+            why: "The Greek b is β. ρ is r."
+      - id: q2
+        type: choice
+        prompt: "How is φιλοσοφία written in Latin letters?"
+        options:
+          - text: "philosophia"
+            correct: true
+            why: "φ is transliterated *ph*, because in Attic it was a p with a puff of breath -- which is why English still spells *philosophy* with ph."
+          - text: "filosofia"
+            correct: false
+            why: "That is how Italian and Spanish spell the word, following later pronunciation, when φ had become f. Transliteration follows the letters, not the modern sound."
+          - text: "pilosopia"
+            correct: false
+            why: "φ and π are different letters. The breath in φ is what the h in *ph* records."
+      - id: q3
+        type: choice
+        prompt: "What does the mark over ὁ tell you?"
+        options:
+          - text: "It is a rough breathing: the word begins with an h, *ho*."
+            correct: true
+            why: "The rough breathing, shaped like an opening quote mark, is an initial h. English *hour*-glass aside, it is how *hēmera* and *historia* get their h."
+          - text: "It is an accent, telling you to raise your voice."
+            correct: false
+            why: "Accents are the slanted strokes and the wave (´ ` ῀). ὁ has a breathing and, as it happens, no accent at all."
+          - text: "It marks a long vowel."
+            correct: false
+            why: "Greek marks length in the letters themselves (ο short, ω long), not with a mark above them."
+      - id: q4
+        type: choice
+        prompt: "Who added the accents and breathings to Greek writing?"
+        options:
+          - text: "Scholars in Alexandria, around 200 BC."
+            correct: true
+            why: "Aristophanes of Byzantium is traditionally credited. They were reading aids for a Greek-speaking world in which many readers had learned Greek as a second language."
+          - text: "Homer, to record the music of the poems."
+            correct: false
+            why: "The Homeric poems were composed before the alphabet was widely used for literature, and written with no accents for centuries after."
+          - text: "The Athenians of Plato's day; they are on all the inscriptions."
+            correct: false
+            why: "Classical Athenian inscriptions are in capitals with no accents, breathings or spaces between words."
+      - id: q5
+        type: choice
+        prompt: "Which spelling of the word for 'word' is correct?"
+        options:
+          - text: "λόγος"
+            correct: true
+            why: "Final sigma is ς, and the noun carries its acute on the penult. Both are part of the spelling."
+          - text: "λόγοσ"
+            correct: false
+            why: "σ is the form of sigma used inside a word. At the end of a word it is written ς."
+          - text: "λογος"
+            correct: false
+            why: "The letters are right, but the accent is missing, and in Greek the accent is part of how a word is spelled."
+
+  - id: u01
+    title: The article and the first declension
+    minutes: 40
+    grade: 7
+    paradigms: [article, decl1-eta, decl1-alpha]
+    reading: |
+      Like Latin, Greek marks the job a noun does with its **ending**, its **case**. It
+      has five cases: nominative (the subject), genitive (*of*), dative (*to* or *for*,
+      and also *with* and *in*, jobs Latin gives to its ablative), accusative (the object)
+      and vocative (direct address). If you have done the Latin course, the idea is the
+      same and the endings are different.
+
+      Unlike Latin, Greek has a word for **the**: the article, ὁ, ἡ, τό. It declines
+      too, for case, number and gender, and it agrees with its noun: ἡ τιμή, τῆς τιμῆς,
+      τῇ τιμῇ. That makes it the most useful thing in this unit. When a noun's ending is
+      ambiguous, the article in front of it usually is not. Learn the article's table
+      first and by heart.
+
+      The **first declension** is mostly feminine. Attic Greek has two main patterns.
+      Most nouns keep **η** through the singular, like τιμή, *honour*. But after the
+      letters **ε**, **ι** or **ρ**, Attic keeps an older long **α** instead: χώρα,
+      *land*; ἡμέρα, *day*; οἰκία, *house*. A third group, like θάλαττα, *sea*, has a
+      short α in the nominative and switches to η in the genitive and dative singular:
+      θαλάττης, θαλάττῃ. In the plural all three are the same.
+
+      Two accent facts save a great deal of memorising. A noun's accent is
+      **persistent**: it stays where the dictionary form has it unless the rules force
+      it to move. And every first-declension genitive plural has a circumflex on the
+      ending, -ῶν, whatever the rest of the word does. When a word accented on its last
+      syllable is followed by another word, the acute becomes a grave: ἡ ψυχὴ καὶ ἡ
+      φωνή.
+
+      Finally, Greek can leave out *is*. ἡ ψυχὴ ἐν τῇ οἰκίᾳ, word for word "the soul in
+      the house", is a complete sentence: "the soul is in the house". When it is written,
+      'is' is ἐστί(ν), which you will learn properly in unit 4.
+    reading_young: |
+      Greek has a word for **the**: ὁ, ἡ, τό. It changes its ending to match its noun.
+      *the honour* is ἡ τιμή; *of the honour* is τῆς τιμῆς.
+
+      Most nouns in this unit end in **-η** or **-α**. After ε, ι or ρ you get α: ἡ χώρα,
+      the land. Otherwise you usually get η: ἡ ψυχή, the soul.
+
+      Learn the chant for the article: ὁ ἡ τό, τοῦ τῆς τοῦ, τῷ τῇ τῷ, τόν τήν τό.
+
+      Greek often leaves out the word *is*: ἡ ψυχὴ ἐν τῇ οἰκίᾳ means "the soul is in
+      the house".
+    questions:
+      - id: q1
+        type: choice
+        prompt: "Which of the two languages has a word for 'the'?"
+        options:
+          - text: "Greek, but not Latin."
+            correct: true
+            why: "Greek has the article ὁ, ἡ, τό; Latin has none, so *puella* is 'girl', 'a girl' or 'the girl' as the sense requires."
+          - text: "Both of them."
+            correct: false
+            why: "Latin has no article. The Romance languages later built one out of the Latin *ille*, 'that': Italian *il*, French *le*."
+          - text: "Neither of them."
+            correct: false
+            why: "Greek does: ὁ, ἡ, τό, and it is the most frequent word in any Greek text."
+      - id: q2
+        type: choice
+        prompt: "Why is it χώρα, but τιμή?"
+        options:
+          - text: "After ε, ι or ρ, Attic keeps a long α where other words have η."
+            correct: true
+            why: "The ρ in χώρα protects the α. τιμή has no ε, ι or ρ before its ending, so it has η."
+          - text: "χώρα is masculine and τιμή feminine."
+            correct: false
+            why: "Both are feminine; the article is ἡ for each."
+          - text: "There is no reason; each word must be memorised."
+            correct: false
+            why: "There is a rule, and it covers most first-declension nouns: look at the letter before the ending."
+      - id: q3
+        type: choice
+        prompt: "How is the genitive plural of any first-declension noun accented?"
+        options:
+          - text: "With a circumflex on the ending: -ῶν."
+            correct: true
+            why: "χωρῶν, τιμῶν, θαλαττῶν: the first declension contracts an older ending, and the contraction carries the circumflex."
+          - text: "Wherever the nominative singular has its accent."
+            correct: false
+            why: "Usually that is the right instinct, because accents are persistent. The first-declension genitive plural is the one big exception."
+          - text: "It has no accent."
+            correct: false
+            why: "Every form of a noun has an accent; only small words like ὁ and ἐν go without."
+      - id: q4
+        type: choice
+        prompt: "Which case follows ἐν, 'in'?"
+        options:
+          - text: "The dative: ἐν τῇ ἀγορᾷ, 'in the marketplace'."
+            correct: true
+            why: "ἐν always takes the dative. Greek uses the dative for place where, the job Latin gives to the ablative."
+          - text: "The accusative."
+            correct: false
+            why: "Motion into takes εἰς with the accusative. ἐν marks where something is, not where it is going."
+          - text: "The genitive."
+            correct: false
+            why: "'Out of' is ἐκ with the genitive. ἐν takes the dative."
+      - id: q5
+        type: choice
+        prompt: "Why ἡ ψυχὴ καὶ ἡ φωνή, with a grave on ψυχὴ but an acute on φωνή?"
+        options:
+          - text: "An acute on the last syllable becomes a grave when another word follows directly."
+            correct: true
+            why: "ψυχή is followed by καί, so its acute turns grave. φωνή ends the phrase, so it keeps the acute. καί becomes καὶ for the same reason."
+          - text: "The grave marks a short vowel."
+            correct: false
+            why: "Accents mark pitch, not length. The η in ψυχή is long either way."
+          - text: "The two words are accented differently in the dictionary."
+            correct: false
+            why: "Both are accented on the last syllable with an acute in the dictionary. The difference is only their position in the sentence."
+    graded_reading:
+      title: In the marketplace
+      original:
+        - "ποῦ ἐστιν ἡ ἀγορά;"
+        - "ἡ ἀγορὰ ἐν τῇ χώρᾳ οὐκ ἔστιν."
+        - "ἐν δὲ τῇ ἀγορᾷ φωναὶ καὶ γνῶμαι."
+        - "ἐν δὲ τῇ θαλάττῃ νίκη καὶ τιμή."
+        - "ἀλλὰ ποῦ ἡ εἰρήνη;"
+        - "ἡ εἰρήνη ἐν τῇ ψυχῇ."
+      english:
+        - "Where is the marketplace?"
+        - "The marketplace is not in the countryside."
+        - "But in the marketplace there are voices and opinions."
+        - "And on the sea, victory and honour."
+        - "But where is peace?"
+        - "Peace is in the soul."
+      vocab: [pou, ho, agora, en, chora, ou, de, phone, kai, gnome, thalatta, nike, time, alla, eirene, psyche]
+      glossed:
+        - ["ἐστί(ν), ἔστι(ν)", "is (taught in unit 4)"]

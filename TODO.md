@@ -1,0 +1,17 @@
+# TODO
+
+Open items for paideia. Tick, never delete. Decisions are in `docs/DECISIONS.md`; the session
+record is `docs/worklog.md`.
+
+- [ ] 2026-10-20 — Language units 2–4, Latin and Greek in pairs (`docs/language-course.md` § The sequence).
+- [ ] 2026-10-20 — Language units 5–6; Latin readings `leads_to: caesar-bg-1-1`, Greek `leads_to: iliad-1-1`.
+- [ ] 2026-10-20 — Decide whether to add pronunciation recordings hosted outside the repo, and under what license (`docs/DECISIONS.md` #4).
+- [ ] 2026-10-20 — Click through `language.html` in a real browser; the 2026-10-20 check was headless only (`docs/worklog.md` 2026-10-20).
+- [ ] 2026-10-20 — Have a Latin/Greek reader check the u00–u01 content (forms, accents, the reconstructed sounds) against Perseus/Allen.
+- [ ] 2026-10-20 — Push `main` to origin, after Pieter confirms (2 local commits once this session is committed).
+- [ ] 2026-10-21 — Greek alphabet reference: split `letter` into `lower`/`upper`, add `name_en`, validate all 24 letters, render the table (`docs/language-course.md` § Reference goals).
+- [ ] 2026-10-21 — Choose the Latin frequency list for the core 100 and check its license; record it in `docs/DECISIONS.md` (`docs/language-course.md` § Reference goals).
+- [ ] 2026-10-21 — Latin core 100: add `description`, `examples` and `core` with their validation and `BuildRefuses` tests, then write the 100 entries (`docs/language-course.md` § Reference goals).
+- [ ] 2026-10-21 — `test.sh` checks no JavaScript: add `node --check web/js/*.js`, then a headless smoke test that each page loads its JSON with no console errors; Python lint (ruff) to follow.
+- [ ] 2026-10-21 — Move Markdown to the 3.11 line once it has gone two weeks without a patch release; check the WeasyPrint 70 PDF by eye (`docs/DECISIONS.md` #6).
+- [ ] 2026-10-11 — Pages deploy blocked while the repo is private: make it public or split the workflow (`docs/DECISIONS.md` #2).

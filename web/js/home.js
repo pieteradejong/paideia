@@ -3,8 +3,9 @@
 
 import { load, esc } from "./shell.js";
 
-const [timeline, lessons, readings, essays] = await Promise.all(
-  ["timeline.json", "lessons.json", "readings.json", "essays.json"].map(load)
+const [timeline, lessons, readings, essays, latin, greek] = await Promise.all(
+  ["timeline.json", "lessons.json", "readings.json", "essays.json",
+   "language-latin.json", "language-greek.json"].map(load)
 );
 
 const dated = timeline.eras.length + timeline.people.length +
@@ -13,6 +14,7 @@ const questions = lessons.tracks.reduce(
   (sum, t) => sum + t.lessons.reduce((s, l) => s + l.question_count, 0), 0);
 const lessonCount = lessons.tracks.reduce((sum, t) => sum + t.lesson_count, 0);
 const lines = readings.passages.reduce((sum, p) => sum + p.lines, 0);
+const words = Object.keys(latin.vocab).length + Object.keys(greek.vocab).length;
 
 const CARDS = [
   {
@@ -26,6 +28,12 @@ const CARDS = [
     blurb: "Short lessons with questions that explain every option, right or wrong. " +
            "Progress stays in your browser; there is no account and nothing is sent anywhere.",
     count: `${lessonCount} lessons · ${questions} questions`,
+  },
+  {
+    href: "language.html", title: "Language",
+    blurb: "Latin and Greek from the sounds up: grammar with explained answers, the tables, typed " +
+           "drills, spaced review, and graded readings that lead into the Read passages.",
+    count: `${latin.units.length} Latin and ${greek.units.length} Greek units · ${words} words`,
   },
   {
     href: "reader.html", title: "Read",

@@ -1,0 +1,46 @@
+# Declension and conjugation tables. `rows` x `cols` declares the grid; `forms` fills
+# it row by row. Every row has a `rules` note, because build_language.py turns each cell
+# into a "give the form" drill and the note is that drill's explanation.
+#
+# A cell may be null only when `defective` gives the reason for that row.
+
+paradigms:
+  - id: decl1
+    title: First declension
+    kind: noun
+    lemma: puella
+    gloss: girl
+    rows: [nominative, genitive, dative, accusative, ablative, vocative]
+    cols: [singular, plural]
+    forms:
+      nominative: [puella, puellae]
+      genitive: [puellae, puellārum]
+      dative: [puellae, puellīs]
+      accusative: [puellam, puellās]
+      ablative: [puellā, puellīs]
+      vocative: [puella, puellae]
+    rules:
+      nominative: "The subject, and a noun that renames the subject after *est* or *sunt*. First-declension endings: -a, plural -ae."
+      genitive: "'Of': possession and belonging (*the girl's*, *of the girls*). Endings -ae, plural -ārum."
+      dative: "'To' or 'for': the person something is given to, said to, or done for. Endings -ae, plural -īs."
+      accusative: "The direct object, and the case after prepositions of motion towards (*in* meaning 'into', *ad*). Endings -am, plural -ās."
+      ablative: "'By, with, from, in': the case after *in* meaning 'in', and after *cum*, *ā/ab*, *ē/ex* and *dē*. Endings -ā (long), plural -īs."
+      vocative: "Direct address: *O girl!* In the first declension it is the same as the nominative."
+    chant: "-a, -ae, -ae, -am, -ā; -ae, -ārum, -īs, -ās, -īs"
+
+  - id: sum-present
+    title: "sum, 'I am': present tense"
+    kind: verb
+    lemma: sum
+    gloss: be
+    rows: [first, second, third]
+    cols: [singular, plural]
+    forms:
+      first: [sum, sumus]
+      second: [es, estis]
+      third: [est, sunt]
+    rules:
+      first: "First person, the speaker: *I am*, *we are*. -m and -mus mark the first person across most of the Latin verb."
+      second: "Second person, the one spoken to: *you are* (one person), *you are* (more than one). -s and -tis mark the second person."
+      third: "Third person: *he, she, it is* or *there is*; *they are* or *there are*. -t and -nt mark the third person -- the forms you will meet most."
+    chant: "sum, es, est; sumus, estis, sunt"

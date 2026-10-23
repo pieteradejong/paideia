@@ -1,0 +1,152 @@
+# One entry per lemma, with the unit that first teaches it. Same rules as the Latin
+# file, with three Greek differences:
+#   - verbs list six principal parts (null only with a `gaps` reason)
+#   - every lemma carries exactly one accent, checked against the accent rules, unless
+#     it is marked `proclitic` (words like ὁ and ἐν that have none of their own)
+#   - forms are NFC-normalised polytonic Greek
+# `derivatives` are English words descended from the lemma.
+
+words:
+  # -- unit 1: the article and the first declension ------------------------------
+  - id: ho
+    lemma: ὁ
+    pos: article
+    forms: [ὁ, ἡ, τό]
+    proclitic: true
+    gloss: the
+    unit: u01
+    derivatives: []
+  - id: time
+    lemma: τιμή
+    pos: noun
+    genitive: τιμῆς
+    gender: f
+    gloss: honour, price
+    unit: u01
+    derivatives: [timocracy]
+  - id: chora
+    lemma: χώρα
+    pos: noun
+    genitive: χώρας
+    gender: f
+    gloss: land, country, countryside
+    unit: u01
+    derivatives: [chorography]
+  - id: psyche
+    lemma: ψυχή
+    pos: noun
+    genitive: ψυχῆς
+    gender: f
+    gloss: soul, life, breath
+    unit: u01
+    derivatives: [psychology, psychic]
+  - id: agora
+    lemma: ἀγορά
+    pos: noun
+    genitive: ἀγορᾶς
+    gender: f
+    gloss: marketplace, assembly
+    unit: u01
+    derivatives: [agoraphobia]
+  - id: thalatta
+    lemma: θάλαττα
+    pos: noun
+    genitive: θαλάττης
+    gender: f
+    gloss: sea
+    unit: u01
+    derivatives: [thalassic]
+  - id: hemera
+    lemma: ἡμέρα
+    pos: noun
+    genitive: ἡμέρας
+    gender: f
+    gloss: day
+    unit: u01
+    derivatives: [ephemeral]
+  - id: oikia
+    lemma: οἰκία
+    pos: noun
+    genitive: οἰκίας
+    gender: f
+    gloss: house, household
+    unit: u01
+    derivatives: []
+  - id: phone
+    lemma: φωνή
+    pos: noun
+    genitive: φωνῆς
+    gender: f
+    gloss: voice, sound
+    unit: u01
+    derivatives: [phonetics, telephone, symphony]
+  - id: gnome
+    lemma: γνώμη
+    pos: noun
+    genitive: γνώμης
+    gender: f
+    gloss: judgement, opinion
+    unit: u01
+    derivatives: [gnomic]
+  - id: dike
+    lemma: δίκη
+    pos: noun
+    genitive: δίκης
+    gender: f
+    gloss: justice, lawsuit
+    unit: u01
+    derivatives: [theodicy]
+  - id: eirene
+    lemma: εἰρήνη
+    pos: noun
+    genitive: εἰρήνης
+    gender: f
+    gloss: peace
+    unit: u01
+    derivatives: [Irene, irenic]
+  - id: nike
+    lemma: νίκη
+    pos: noun
+    genitive: νίκης
+    gender: f
+    gloss: victory
+    unit: u01
+    derivatives: [Nike, Nicholas]
+  - id: kai
+    lemma: καί
+    pos: conjunction
+    gloss: and; also, even
+    unit: u01
+    derivatives: []
+  - id: de
+    lemma: δέ
+    pos: conjunction
+    gloss: "and, but (postpositive: never first in its clause)"
+    unit: u01
+    derivatives: []
+  - id: alla
+    lemma: ἀλλά
+    pos: conjunction
+    gloss: but
+    unit: u01
+    derivatives: []
+  - id: ou
+    lemma: οὐ
+    pos: adverb
+    proclitic: true
+    gloss: "not (οὐκ before a smooth breathing, οὐχ before a rough one)"
+    unit: u01
+    derivatives: []
+  - id: en
+    lemma: ἐν
+    pos: preposition
+    proclitic: true
+    gloss: "with the dative: in, on, among"
+    unit: u01
+    derivatives: [energy (ἐν + ἔργον)]
+  - id: pou
+    lemma: ποῦ
+    pos: adverb
+    gloss: where?
+    unit: u01
+    derivatives: []

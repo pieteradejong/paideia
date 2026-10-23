@@ -4,6 +4,40 @@ Newest first. One entry per working session: what changed, what was decided, wha
 and what is still open. Decisions are recorded in full in [`DECISIONS.md`](DECISIONS.md); this
 log indexes them. Behaviour-relevant changes also go in [`../CHANGELOG.md`](../CHANGELOG.md).
 
+## 2026-10-20: the Language tab (Latin and Greek), phase 1
+
+### Requests, in order
+
+1. "I want to build a project on classical education. Do we have anything on this?" Answer:
+   this repo and `forparents`. Pieter then narrowed it: education in classical Greek and Latin
+   as languages.
+2. Plan agreed in plan mode: a tab in paideia; adults and children; both languages in
+   parallel; grammar, paradigms with drills, vocabulary with spaced review, graded readings,
+   and phonetics.
+
+State at open: `main` one commit ahead of `origin` (`d46ffed`, init/test/run scripts),
+otherwise clean. Not pushed this session.
+
+### Changes
+
+- Phase 1 of the plan in `docs/language-course.md`: the engine, plus units 0 and 1 of each
+  language (42 words, 5 paradigms, 62 generated drills, 20 grammar questions).
+- `common.check_questions` now holds the question rules for Learn and Language; quiz styles
+  moved to `site.css`.
+- `shell.js` no longer breaks every page when storage is blocked.
+- Decisions #3 (where the course lives), #4 (no audio), #5 (generated drills).
+
+### Verified
+
+- `./test.sh` → all green; `make test` → 29 OK.
+- Headless Chromium (Playwright from another project's `node_modules`, script in the session
+  scratchpad, not committed) → 19 of 19 checks; details in `DECISIONS.md` #3. The Claude in
+  Chrome extension was not connected, so nothing was clicked through in a real browser window.
+
+### Open
+
+In [`../TODO.md`](../TODO.md).
+
 ## 2026-10-11: first commit, private repo, CI brought to the workspace standard
 
 ### Requests, in order

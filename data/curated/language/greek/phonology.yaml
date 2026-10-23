@@ -1,0 +1,277 @@
+# How Ancient Greek sounded, under the three pronunciations a learner will meet.
+#
+# `sounds` maps each system id to [IPA, an English approximation]. build_language.py
+# refuses an entry that leaves a system out. No recordings: media stays out of git.
+# The reconstruction follows the standard account (W. S. Allen, *Vox Graeca*, 1968).
+
+systems:
+  - id: attic
+    name: Reconstructed Attic
+    blurb: >-
+      Athens in the fifth and fourth centuries BC, reconstructed from spelling
+      mistakes in inscriptions, the sounds animals make in comedy, ancient grammarians
+      and transcriptions into other languages. This course writes it.
+  - id: erasmian
+    name: Erasmian
+    blurb: >-
+      The school pronunciation named after Erasmus (1528), used in most English-speaking
+      classrooms. It is close to Attic in most letters but softens the aspirates.
+  - id: modern
+    name: Modern Greek
+    blurb: >-
+      How a Greek speaker today reads the same letters. Shown for comparison: two and a
+      half thousand years of sound change, and why modern Greeks find Erasmian odd.
+
+letters:
+  - letter: α Α
+    name: ἄλφα
+    translit: a
+    sounds:
+      attic: ["a / aː", "a in 'father', short or long"]
+      erasmian: ["a", "a in 'father'"]
+      modern: ["a", "a in 'father'"]
+  - letter: β Β
+    name: βῆτα
+    translit: b
+    sounds:
+      attic: ["b", "b"]
+      erasmian: ["b", "b"]
+      modern: ["v", "v"]
+  - letter: γ Γ
+    name: γάμμα
+    translit: g
+    sounds:
+      attic: ["ɡ", "g in 'go'; before γ, κ, χ, ξ it is ng: ἄγγελος is ANG-ge-los"]
+      erasmian: ["ɡ", "g in 'go'; ng before γ, κ, χ, ξ"]
+      modern: ["ɣ / ʝ", "a soft, throaty g; y as in 'yes' before e and i sounds"]
+  - letter: δ Δ
+    name: δέλτα
+    translit: d
+    sounds:
+      attic: ["d", "d"]
+      erasmian: ["d", "d"]
+      modern: ["ð", "th in 'this'"]
+  - letter: ε Ε
+    name: ἒ ψιλόν
+    translit: e
+    sounds:
+      attic: ["e", "e in 'pet', always short"]
+      erasmian: ["e", "e in 'pet'"]
+      modern: ["e", "e in 'pet'"]
+  - letter: ζ Ζ
+    name: ζῆτα
+    translit: z
+    sounds:
+      attic: ["zd", "zd in 'wisdom'"]
+      erasmian: ["dz", "dz in 'adze'"]
+      modern: ["z", "z"]
+  - letter: η Η
+    name: ἦτα
+    translit: ē
+    sounds:
+      attic: ["ɛː", "e in 'there', held long"]
+      erasmian: ["eː", "ay in 'they'"]
+      modern: ["i", "ee in 'feet'"]
+  - letter: θ Θ
+    name: θῆτα
+    translit: th
+    sounds:
+      attic: ["tʰ", "t with a puff of breath, as in 'top' -- not the th of 'thin'"]
+      erasmian: ["θ", "th in 'thin'"]
+      modern: ["θ", "th in 'thin'"]
+  - letter: ι Ι
+    name: ἰῶτα
+    translit: i
+    sounds:
+      attic: ["i / iː", "i in 'machine', short or long"]
+      erasmian: ["i", "i in 'machine'"]
+      modern: ["i", "ee in 'feet'"]
+  - letter: κ Κ
+    name: κάππα
+    translit: k
+    sounds:
+      attic: ["k", "k without a puff of breath, as in 'skin'"]
+      erasmian: ["k", "k"]
+      modern: ["k / c", "k"]
+  - letter: λ Λ
+    name: λάμβδα
+    translit: l
+    sounds:
+      attic: ["l", "l"]
+      erasmian: ["l", "l"]
+      modern: ["l", "l"]
+  - letter: μ Μ
+    name: μῦ
+    translit: m
+    sounds:
+      attic: ["m", "m"]
+      erasmian: ["m", "m"]
+      modern: ["m", "m"]
+  - letter: ν Ν
+    name: νῦ
+    translit: n
+    sounds:
+      attic: ["n", "n -- it looks like v but is not"]
+      erasmian: ["n", "n"]
+      modern: ["n", "n"]
+  - letter: ξ Ξ
+    name: ξῖ
+    translit: x
+    sounds:
+      attic: ["ks", "x in 'axe'"]
+      erasmian: ["ks", "x in 'axe'"]
+      modern: ["ks", "x in 'axe'"]
+  - letter: ο Ο
+    name: ὂ μικρόν
+    translit: o
+    sounds:
+      attic: ["o", "o in British 'pot', always short"]
+      erasmian: ["o", "o in British 'pot'"]
+      modern: ["o", "o in British 'pot'"]
+  - letter: π Π
+    name: πῖ
+    translit: p
+    sounds:
+      attic: ["p", "p without a puff of breath, as in 'spin'"]
+      erasmian: ["p", "p"]
+      modern: ["p", "p"]
+  - letter: ρ Ρ
+    name: ῥῶ
+    translit: r (rh)
+    sounds:
+      attic: ["r", "a trilled r; at the start of a word, breathed (ῥ, rh)"]
+      erasmian: ["r", "a rolled r"]
+      modern: ["r", "a tapped r"]
+  - letter: σ ς Σ
+    name: σίγμα
+    translit: s
+    sounds:
+      attic: ["s", "s in 'sing'; z before β, γ, δ, μ. Written ς at the end of a word"]
+      erasmian: ["s", "s in 'sing'"]
+      modern: ["s", "s in 'sing'"]
+  - letter: τ Τ
+    name: ταῦ
+    translit: t
+    sounds:
+      attic: ["t", "t without a puff of breath, as in 'stop'"]
+      erasmian: ["t", "t"]
+      modern: ["t", "t"]
+  - letter: υ Υ
+    name: ὖ ψιλόν
+    translit: y (u)
+    sounds:
+      attic: ["y / yː", "French u in 'tu', German ü"]
+      erasmian: ["y", "French u; many classrooms say oo instead"]
+      modern: ["i", "ee in 'feet'"]
+  - letter: φ Φ
+    name: φῖ
+    translit: ph
+    sounds:
+      attic: ["pʰ", "p with a puff of breath, as in 'pot' -- not f"]
+      erasmian: ["f", "f"]
+      modern: ["f", "f"]
+  - letter: χ Χ
+    name: χῖ
+    translit: kh (ch)
+    sounds:
+      attic: ["kʰ", "k with a puff of breath, as in 'cat'"]
+      erasmian: ["x", "ch in Scottish 'loch'"]
+      modern: ["x / ç", "ch in 'loch'; before e and i, like German 'ich'"]
+  - letter: ψ Ψ
+    name: ψῖ
+    translit: ps
+    sounds:
+      attic: ["ps", "ps in 'lapse'"]
+      erasmian: ["ps", "ps in 'lapse'"]
+      modern: ["ps", "ps in 'lapse'"]
+  - letter: ω Ω
+    name: ὦ μέγα
+    translit: ō
+    sounds:
+      attic: ["ɔː", "aw in 'saw', held long"]
+      erasmian: ["ɔː", "aw in 'saw'"]
+      modern: ["o", "o in British 'pot'"]
+  - letter: αι
+    translit: ai
+    sounds:
+      attic: ["ai̯", "y in 'my'"]
+      erasmian: ["ai̯", "y in 'my'"]
+      modern: ["e", "e in 'pet'"]
+  - letter: ει
+    translit: ei
+    sounds:
+      attic: ["eː", "ay in 'they' held, without the glide"]
+      erasmian: ["ei̯", "ay in 'eight'"]
+      modern: ["i", "ee in 'feet'"]
+  - letter: οι
+    translit: oi
+    sounds:
+      attic: ["oi̯", "oy in 'boy'"]
+      erasmian: ["oi̯", "oy in 'boy'"]
+      modern: ["i", "ee in 'feet'"]
+  - letter: ου
+    translit: ou
+    sounds:
+      attic: ["uː", "oo in 'food' (a long close o until the fourth century BC)"]
+      erasmian: ["uː", "oo in 'food'"]
+      modern: ["u", "oo in 'food'"]
+  - letter: αυ
+    translit: au
+    sounds:
+      attic: ["au̯", "ow in 'how'"]
+      erasmian: ["au̯", "ow in 'how'"]
+      modern: ["av / af", "av, or af before a voiceless consonant"]
+  - letter: ευ
+    translit: eu
+    sounds:
+      attic: ["eu̯", "e and oo run together in one syllable"]
+      erasmian: ["eu̯", "e and oo run together"]
+      modern: ["ev / ef", "ev, or ef before a voiceless consonant"]
+
+rules:
+  - title: Breathings
+    text: |
+      Every word that begins with a vowel carries a **breathing** over its first vowel
+      (over the second letter of a diphthong). The **rough breathing** ( ῾ ) is an *h*:
+      ὁ is *ho*, ἡμέρα is *hēmera*, ἱστορία is *historia*. The **smooth breathing**
+      ( ᾿ ) marks the absence of an *h* and is not pronounced: ἀγορά is *agora*. An
+      initial ρ always takes the rough breathing: ῥήτωρ, *rhētōr*, which is where the
+      English *rh* comes from.
+  - title: Iota subscript
+    text: |
+      A small iota written under a long vowel -- ᾳ, ῃ, ῳ -- is the remains of a
+      diphthong that was once pronounced *āi*, *ēi*, *ōi*. By the classical period it
+      had mostly stopped being sounded. It still matters for the grammar: τῇ (dative)
+      and τή are different words.
+  - title: Accents
+    text: |
+      Greek accents marked **pitch**, not stress: the voice rose on the accented
+      syllable. Three marks are used. The **acute** ( ´ ) is a rise; the **circumflex**
+      ( ῀ ) a rise and fall on one long vowel; the **grave** ( ` ) replaces an acute on
+      the last syllable when another word follows directly.
+
+      - The accent stands on one of the last three syllables only.
+      - The circumflex stands on one of the last two, and only on a long vowel or diphthong.
+      - If the last syllable is long, the accent cannot go further back than the penult,
+        and a penult accent must be acute.
+      - A long penult accented before a short ultima takes the circumflex: δῶρον.
+
+      Noun accents are **persistent**: learn the word with its accent, and it stays on
+      the same syllable as far as these rules allow. Verb accents are **recessive**:
+      they go as far back as the rules allow.
+  - title: Punctuation
+    text: |
+      The Greek question mark is ; -- the English semicolon. A raised dot · is a
+      Greek semicolon or colon. Commas and full stops are as in English.
+
+# Practice words for the accent drill in unit 0. Not vocabulary yet: chosen to put the
+# accent on each of the last three syllables and to show all three kinds of rule.
+practice:
+  - ἄνθρωπος
+  - λόγος
+  - θάλαττα
+  - ψυχή
+  - φιλοσοφία
+  - δῶρον
+  - ἀγορά
+  - θεός

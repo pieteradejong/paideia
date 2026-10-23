@@ -1,0 +1,257 @@
+# The Latin sequence. Each unit is a grammar reading with checked questions, the
+# paradigms it introduces, and a graded reading that uses only words already taught
+# (anything else goes in `glossed`). Vocabulary is attached to units in vocab.yaml.
+#
+# `grade` places the unit on the forparents scope and sequence for a child; an adult
+# ignores it. `reading_young` is a shorter version of `reading` for young learners.
+#
+# Quote every `prompt:`, `text:` and `why:` value -- they are full of colons.
+
+meta:
+  title: Latin
+  blurb: >-
+    Classical Latin from the sounds up, toward reading Caesar and Vergil in the
+    original. Every long vowel is marked; every answer explains itself.
+
+units:
+  - id: u00
+    title: Sounds and stress
+    minutes: 20
+    grade: 3
+    sounds: true
+    reading: |
+      Latin is written in the alphabet you already read, which makes it easy to assume
+      you already know how it sounds. You don't, and neither did English schools for
+      four centuries -- they read Latin as if it were English, which is why lawyers
+      still say *VEE-nigh* for *vēnī*.
+
+      The good news is that Latin spelling is close to phonetic. Each letter has one
+      value, or two that depend on a predictable neighbour. Learn the table once and
+      you can read aloud any Latin you meet, including words you have never seen.
+
+      Two pronunciations are in use, and this course shows both. **Restored classical**
+      is the Latin of Cicero's generation, reconstructed from the evidence: Romans
+      wrote Greek *Kikerōn* for Cicero, so his *c* was a *k*; Germanic tribes borrowed
+      *Caesar* as *Kaiser*. **Ecclesiastical** is the Latin of the Church, pronounced as
+      an Italian would, and it is what you will hear sung. Neither is a mistake. If you
+      are reading Caesar, use the first; if you are singing Palestrina, use the second.
+
+      Two things matter more than which system you choose. First, **vowel length**:
+      Latin vowels are long or short, and a long vowel is held for about twice as
+      long. This course marks every long vowel with a macron (ā). Second, **stress**:
+      unlike English, Latin stress is not something you memorise word by word. It
+      follows from the vowel lengths by one rule, set out under Sounds. Learn it now and
+      you will never have to look up how a Latin word is said.
+    reading_young: |
+      Latin uses our alphabet, but some letters sound different. In the Latin of
+      ancient Rome, **c** is always hard like *k*, **g** is always hard like *go*, and
+      **v** sounds like *w*. So *vēnī, vīdī, vīcī* ("I came, I saw, I conquered") is
+      *WAY-nee, WEE-dee, WEE-kee*.
+
+      Some vowels are long. A line over a vowel, called a **macron**, means: hold it
+      longer. *ā* is a long *aah*.
+
+      In church Latin, sung in choirs, *c* before *e* or *i* sounds like *ch*, and *v* is
+      a *v*. Both ways are real Latin. Say the words out loud as you learn them.
+    questions:
+      - id: q1
+        type: choice
+        prompt: "In restored classical pronunciation, how did Cicero say his own name?"
+        options:
+          - text: "KIK-eh-ro"
+            correct: true
+            why: "Classical *c* is always *k*. The Greeks who heard him wrote his name *Kikerōn*, which is about as direct as evidence for a sound gets."
+          - text: "SIS-er-oh"
+            correct: false
+            why: "That is the English school pronunciation, which softens *c* before *e* and *i* the way English does. It tells you about English, not about Rome."
+          - text: "CHEE-cheh-ro"
+            correct: false
+            why: "That is ecclesiastical, the Italianate church pronunciation. It is correct for church Latin, but the Romans of Cicero's day did not say it this way."
+      - id: q2
+        type: choice
+        prompt: "What does a macron (ā) tell you about a vowel?"
+        options:
+          - text: "That it is held for longer."
+            correct: true
+            why: "Length in Latin is time: a long vowel lasts about twice as long as a short one, and it can change the meaning (*malum*, evil; *mālum*, apple)."
+          - text: "That the syllable is stressed."
+            correct: false
+            why: "Length and stress are different things. A long vowel can make its syllable heavy, which affects where the stress goes, but *Rōmānus* has two long vowels and only one stress."
+          - text: "That the vowel is pronounced through the nose."
+            correct: false
+            why: "No; that is a reasonable guess from French or Portuguese spelling, but the macron is a modern teaching mark for length only."
+      - id: q3
+        type: choice
+        prompt: "*fēmina* is stressed on its first syllable, FĒ-mi-na. Why?"
+        options:
+          - text: "Its penult, *mi*, is light, so the stress moves back to the antepenult."
+            correct: true
+            why: "*mi* has a short vowel and only one consonant after it, so it is light. A light penult never takes the stress in a word of three or more syllables."
+          - text: "Latin always stresses the first syllable."
+            correct: false
+            why: "That is true of Czech or Finnish, not Latin. *amīcus* is a·MĪ·cus, with the stress on the second syllable, because its penult is long."
+          - text: "Because the first vowel has a macron."
+            correct: false
+            why: "The macron on *ē* is beside the point: the rule looks only at the penult. *Rōmānus* also has a long first vowel and is stressed on the penult."
+      - id: q4
+        type: choice
+        prompt: "Why is *magister* stressed ma-GIS-ter, when the *i* in *gis* is short?"
+        options:
+          - text: "Two consonants (s, t) follow the vowel, which makes the penult heavy."
+            correct: true
+            why: "A syllable is heavy if its vowel is long *or* if two consonants follow it. *gis* is heavy by position, so it takes the stress."
+          - text: "Words ending in -er are stressed on the penult."
+            correct: false
+            why: "There is no such rule. Latin stress depends only on the weight of the penult; endings matter only by changing the syllable count."
+          - text: "It is an exception to be memorised."
+            correct: false
+            why: "Latin stress has almost no exceptions -- that is the point of learning the rule. *magister* follows it exactly."
+      - id: q5
+        type: choice
+        prompt: "How did Caesar say *vēnī, vīdī, vīcī*?"
+        options:
+          - text: "WAY-nee, WEE-dee, WEE-kee"
+            correct: true
+            why: "Classical *v* is *w*, *c* is *k*, and the long *ē* and *ī* are the vowels of *they* and *machine*."
+          - text: "VAY-nee, VEE-dee, VEE-chee"
+            correct: false
+            why: "That is the ecclesiastical pronunciation -- right in a choir, not in Caesar's mouth, where *v* was *w* and *c* was *k*."
+          - text: "VEE-nigh, VIE-die, VIE-sigh"
+            correct: false
+            why: "This is the old English school pronunciation, which read Latin with English vowel values. It survives in law (*subpoena*, *alibi*) but it is not Latin."
+
+  - id: u01
+    title: The first declension, and sum
+    minutes: 35
+    grade: 3
+    paradigms: [decl1, sum-present]
+    reading: |
+      In English, word order does the grammar. *The dog bit the man* and *The man bit
+      the dog* use the same words; only their order tells you who did what. Latin puts
+      that information in the **endings** of words instead, which is why Latin word
+      order can be so free: the ending of a noun tells you its job in the sentence,
+      wherever it stands.
+
+      The job a noun is doing is called its **case**, and Latin has six: nominative
+      (the subject), genitive (*of*), dative (*to* or *for*), accusative (the object),
+      ablative (*by, with, from, in*) and vocative (direct address). A full set of a
+      noun's case forms, singular and plural, is a **declension**. Latin nouns fall into
+      five declension patterns. This unit teaches the first, which you can recognise
+      by its genitive singular in **-ae**. That is why every noun in the vocabulary is
+      listed with its genitive: *puella, puellae* tells you the pattern.
+
+      Most first-declension nouns are feminine. The exceptions are nouns for jobs that
+      Roman men did -- *nauta* (sailor), *agricola* (farmer), *poēta* (poet) -- which are
+      masculine in meaning, though they decline exactly like *puella*. Gender is a fact
+      about the word, not about its ending.
+
+      Notice that several endings are shared. *puellae* can be genitive singular,
+      dative singular, or nominative plural, and *puellīs* can be dative or ablative
+      plural. Latin readers resolve this the way you resolve *read* (present) and
+      *read* (past) in English: from the rest of the sentence. One mark helps: the
+      ablative singular *puellā* has a long ā, the nominative *puella* a short one.
+
+      You also need a verb. *sum*, "I am", is irregular in every language that has
+      it, and Latin is no exception. Learn its six present forms by heart. With *est*
+      and *sunt* alone you can already make sentences: *Rōma in Italiā est*, "Rome is in
+      Italy". Notice that *in* takes the ablative when it means *in* or *on* (*in
+      Italiā*), and the accusative when it means *into* (*in Italiam*).
+    reading_young: |
+      In English, the order of words tells you who does what. In Latin, the **ending**
+      of a word tells you. Change the ending, change the job.
+
+      *puella* means "girl". *puellae* can mean "of the girl", "to the girl", or "girls".
+      *puellam* is the girl when something happens to her. Learn the chant: **-a, -ae,
+      -ae, -am, -ā; -ae, -ārum, -īs, -ās, -īs**.
+
+      Some words, like *nauta* (sailor) and *agricola* (farmer), have these endings but
+      mean men. That is fine: the ending pattern and the meaning are two different things.
+
+      The verb *sum* means "I am". *est* is "is", and *sunt* is "are".
+    questions:
+      - id: q1
+        type: choice
+        prompt: "Which form of *puella* is the ablative singular?"
+        options:
+          - text: "*puellā*"
+            correct: true
+            why: "The ablative singular ends in a **long** -ā. The macron is the only thing that tells it apart from the nominative on the page."
+          - text: "*puella*"
+            correct: false
+            why: "With a short -a this is the nominative (or vocative) singular, the subject form."
+          - text: "*puellam*"
+            correct: false
+            why: "-am is the accusative singular, the direct object."
+      - id: q2
+        type: choice
+        prompt: "In *fāma poētae*, what is *poētae* doing?"
+        options:
+          - text: "Genitive: 'the poet's fame', 'the fame of the poet'."
+            correct: true
+            why: "-ae can be genitive singular, dative singular or nominative plural. Next to another noun with no verb, 'of the poet' is the reading that makes sense."
+          - text: "Nominative plural: 'fame, poets'."
+            correct: false
+            why: "The form allows it, but two subjects side by side with no verb and no *et* make no sentence. Context rules it out."
+          - text: "Dative: 'fame to the poet'."
+            correct: false
+            why: "The form allows this too, but a dative needs something to be given or said; with no verb, there is nothing for it to attach to."
+      - id: q3
+        type: choice
+        prompt: "*nauta* declines like *puella*, but it is masculine. How can that be?"
+        options:
+          - text: "Gender belongs to the word's meaning and use, not to its declension pattern."
+            correct: true
+            why: "Sailors and farmers in Rome were men, so the words are masculine, and an adjective agreeing with them will be masculine -- though their own endings are first-declension."
+          - text: "It is a mistake that Roman authors made."
+            correct: false
+            why: "It is entirely regular; every Roman author treats *nauta* as masculine."
+          - text: "*nauta* is really a second-declension noun."
+            correct: false
+            why: "The genitive *nautae* shows it is first-declension. Second-declension nouns have a genitive in -ī."
+      - id: q4
+        type: choice
+        prompt: "What is the difference between *in silvā* and *in silvam*?"
+        options:
+          - text: "*in silvā* is 'in the forest'; *in silvam* is 'into the forest'."
+            correct: true
+            why: "*in* takes the ablative for place where, and the accusative for motion into. The case of the noun tells you which."
+          - text: "There is none; both are 'in the forest'."
+            correct: false
+            why: "Latin keeps them apart. A Roman would hear *in silvam* as movement into the forest."
+          - text: "*in silvam* is plural."
+            correct: false
+            why: "-am is singular. The accusative plural would be *silvās*."
+      - id: q5
+        type: choice
+        prompt: "Why *puellae in īnsulā sunt*, and not *est*?"
+        options:
+          - text: "The subject, *puellae*, is plural, so the verb is plural too."
+            correct: true
+            why: "A Latin verb agrees with its subject in number. *puellae* here is nominative plural, 'the girls', so 'are' is *sunt*."
+          - text: "Because *in* is followed by the ablative."
+            correct: false
+            why: "The preposition governs the case of *īnsulā*; it has nothing to do with the number of the verb."
+          - text: "*est* and *sunt* can be used either way."
+            correct: false
+            why: "They cannot: *est* is singular and *sunt* plural."
+    graded_reading:
+      title: Where is everyone?
+      original:
+        - "Rōma in Italiā est."
+        - "Silva in īnsulā est, et casa in silvā est."
+        - "Puella in viā est; fēmina in casā est."
+        - "Ubi est nauta? Nauta in aquā est."
+        - "Agricola nōn in aquā est, sed in terrā."
+        - "Fāma poētae in patriā magna est."
+        - "Ubi sunt puellae? In īnsulā sunt, cum fēminīs."
+      english:
+        - "Rome is in Italy."
+        - "A forest is on the island, and a cottage is in the forest."
+        - "The girl is in the road; the woman is in the cottage."
+        - "Where is the sailor? The sailor is in the water."
+        - "The farmer is not in the water, but on land."
+        - "The poet's fame is great in his homeland."
+        - "Where are the girls? They are on the island, with the women."
+      vocab: [roma, in, italia, sum, silva, insula, et, casa, puella, via, femina, ubi, nauta, aqua, agricola, non, sed, terra, fama, poeta, patria, cum]
+      glossed:
+        - ["magna", "great (an adjective, taught in unit 4)"]

@@ -36,16 +36,20 @@ class BuildProduces(unittest.TestCase):
         cls.lessons = json.loads((DATA / "lessons.json").read_text(encoding="utf-8"))
         cls.readings = json.loads((DATA / "readings.json").read_text(encoding="utf-8"))
         cls.essays = json.loads((DATA / "essays.json").read_text(encoding="utf-8"))
+        cls.language = {
+            lang: json.loads((DATA / f"language-{lang}.json").read_text(encoding="utf-8"))
+            for lang in ("latin", "greek")
+        }
 
     def test_every_page_loads_a_file_the_build_writes(self):
         """Each load("x.json") in web/js has a corresponding built file."""
         wanted = set()
         for source in (WEB / "js").glob("*.js"):
             wanted |= set(re.findall(r'load\(\s*"([^"]+\.json)"', source.read_text(encoding="utf-8")))
-            wanted |= set(re.findall(r'"([a-z]+\.json)"\s*\]\.map\(load\)', source.read_text(encoding="utf-8")))
+            wanted |= set(re.findall(r'"([a-z-]+\.json)"\s*\]\.map\(load\)', source.read_text(encoding="utf-8")))
         # home.js builds its list inline; pick those up too.
         home = (WEB / "js" / "home.js").read_text(encoding="utf-8")
-        wanted |= set(re.findall(r'"([a-z]+\.json)"', home))
+        wanted |= set(re.findall(r'"([a-z-]+\.json)"', home))
         self.assertTrue(wanted, "no JSON loads found -- the regex has drifted")
         for name in sorted(wanted):
             self.assertTrue((DATA / name).exists(), f"web/js loads data/{name}, which the build does not write")
@@ -122,6 +126,52 @@ class BuildProduces(unittest.TestCase):
         for passage in self.readings["passages"]:
             self.assertRegex(passage["perseus"], r"^urn:cts:(greek|latin)Lit:")
 
+    # -- language contract -------------------------------------------------
+    def test_language_storage_key_is_versioned_and_shared(self):
+        keys = {course["meta"]["storage_key"] for course in self.language.values()}
+        self.assertEqual(len(keys), 1, "language.js reads the key from latin.json only")
+        self.assertRegex(keys.pop(), r"\.v\d+$")
+
+    def test_every_generated_drill_explains_itself(self):
+        for lang, course in self.language.items():
+            for unit in course["units"]:
+                for drill in unit["drills"]:
+                    self.assertTrue(drill["answer"].strip(), f"{lang}/{drill['id']}")
+                    self.assertIn(drill["answer"], drill["why"], f"{lang}/{drill['id']}: why must show the form")
+
+    def test_every_language_question_has_one_answer_and_explains_itself(self):
+        for lang, course in self.language.items():
+            sets = [course["phonology"]["practice_drills"]]
+            for unit in course["units"]:
+                sets += [unit["questions"], unit["stress_drills"]]
+            for questions in sets:
+                for question in questions:
+                    self.assertEqual(sum(o["correct"] for o in question["options"]), 1, f"{lang}#{question['id']}")
+                    for option in question["options"]:
+                        self.assertTrue(option["why"].strip(), f"{lang}#{question['id']}")
+
+    def test_unit_references_resolve(self):
+        """language.js looks paradigms and words up by id; a dangling id renders nothing."""
+        for lang, course in self.language.items():
+            for unit in course["units"]:
+                for pid in unit.get("paradigms", []):
+                    self.assertIn(pid, course["paradigms"], f"{lang}/{unit['id']}")
+                for wid in unit["vocab"]:
+                    self.assertIn(wid, course["vocab"], f"{lang}/{unit['id']}")
+                    self.assertIn("headword", course["vocab"][wid])
+
+    def test_latin_words_carry_syllables_and_stress(self):
+        for word in self.language["latin"]["vocab"].values():
+            self.assertEqual("".join(word["syllables"]), word["lemma"])
+            self.assertLess(word["stress"], len(word["syllables"]))
+
+    def test_graded_readings_align(self):
+        for lang, course in self.language.items():
+            for unit in course["units"]:
+                reading = unit.get("graded_reading")
+                if reading:
+                    self.assertEqual(len(reading["original"]), len(reading["english"]), f"{lang}/{unit['id']}")
+
     # -- essays contract ---------------------------------------------------
     def test_every_indexed_essay_was_rendered(self):
         for essay in self.essays["essays"]:
@@ -138,7 +188,9 @@ class BuildProduces(unittest.TestCase):
 class BuildRefuses(unittest.TestCase):
     """The validators are the test suite for the curated files. Prove they bite."""
 
-    def run_build(self, script: str, yaml_text: str) -> subprocess.CompletedProcess:
+    def run_build(self, script: str, yaml_text: str | dict[str, str]) -> subprocess.CompletedProcess:
+        """Run one build step in a copy of the repo with curated files replaced.
+        `yaml_text` is the new text of the step's own file, or {path under data/curated: text}."""
         import shutil
         import tempfile
 
@@ -146,17 +198,26 @@ class BuildRefuses(unittest.TestCase):
             sandbox = Path(tmp) / "paideia"
             shutil.copytree(ROOT, sandbox, ignore=shutil.ignore_patterns(
                 ".git", ".venv", "web", "out", "__pycache__", "data"))
-            (sandbox / "data" / "curated").mkdir(parents=True)
-            for name in ("timeline.yaml", "readings.yaml", "lessons.yaml"):
-                shutil.copy(ROOT / "data" / "curated" / name, sandbox / "data" / "curated" / name)
-            target = {"build_timeline.py": "timeline.yaml",
-                      "build_readings.py": "readings.yaml",
-                      "build_lessons.py": "lessons.yaml"}[script]
-            (sandbox / "data" / "curated" / target).write_text(yaml_text, encoding="utf-8")
+            shutil.copytree(ROOT / "data" / "curated", sandbox / "data" / "curated")
+            if isinstance(yaml_text, str):
+                target = {"build_timeline.py": "timeline.yaml",
+                          "build_readings.py": "readings.yaml",
+                          "build_lessons.py": "lessons.yaml"}[script]
+                yaml_text = {target: yaml_text}
+            for name, text in yaml_text.items():
+                (sandbox / "data" / "curated" / name).write_text(text, encoding="utf-8")
             return subprocess.run(
                 [sys.executable, str(sandbox / "scripts" / script)],
                 capture_output=True, text=True, cwd=sandbox / "scripts",
             )
+
+    def curated(self, name: str) -> str:
+        return (ROOT / "data" / "curated" / name).read_text(encoding="utf-8")
+
+    def refuse_language(self, files: dict[str, str], message: str) -> None:
+        result = self.run_build("build_language.py", files)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn(message, result.stderr)
 
     def test_year_zero_is_rejected(self):
         src = (ROOT / "data" / "curated" / "timeline.yaml").read_text(encoding="utf-8")
@@ -182,6 +243,50 @@ class BuildRefuses(unittest.TestCase):
         result = self.run_build("build_lessons.py", broken)
         self.assertEqual(result.returncode, 1)
         self.assertIn("no explanation", result.stderr)
+
+    # -- language validators ----------------------------------------------
+    LATIN = "language/latin/"
+    GREEK = "language/greek/"
+
+    def test_an_empty_paradigm_cell_is_rejected(self):
+        name = self.LATIN + "paradigms.yaml"
+        broken = self.curated(name).replace("accusative: [puellam, puellās]", "accusative: [puellam, null]", 1)
+        self.refuse_language({name: broken}, "empty cell with no stated reason")
+
+    def test_a_latin_look_alike_letter_is_rejected(self):
+        name = self.LATIN + "vocab.yaml"
+        broken = self.curated(name).replace("lemma: puella", "lemma: puell\u0430", 1)  # Cyrillic a
+        self.refuse_language({name: broken}, "not Latin letters and macrons only")
+
+    def test_a_greek_form_that_is_not_nfc_is_rejected(self):
+        import unicodedata
+        name = self.GREEK + "vocab.yaml"
+        broken = self.curated(name).replace("genitive: τιμῆς", "genitive: " + unicodedata.normalize("NFD", "τιμῆς"), 1)
+        self.refuse_language({name: broken}, "not NFC-normalised")
+
+    def test_a_wrong_latin_stress_is_rejected(self):
+        name = self.LATIN + "vocab.yaml"
+        broken = self.curated(name).replace("stress_position: antepenult", "stress_position: penult", 1)
+        self.refuse_language({name: broken}, "declared stress")
+
+    def test_a_greek_accent_against_the_rules_is_rejected(self):
+        name = self.GREEK + "vocab.yaml"
+        broken = self.curated(name).replace("lemma: γνώμη", "lemma: γνῶμη", 1)
+        self.refuse_language({name: broken}, "circumflex on the penult, but the ultima is long")
+
+    def test_a_word_used_before_it_is_taught_is_rejected(self):
+        units, vocab = self.LATIN + "units.yaml", self.LATIN + "vocab.yaml"
+        src = self.curated(units)
+        u00 = src[src.index("  - id: u00"):src.index("  - id: u01")]
+        later = src + "\n" + u00.replace("id: u00", "id: u02", 1)
+        moved = self.curated(vocab).replace("    unit: u01\n    derivatives: []", "    unit: u02\n    derivatives: []", 1)
+        self.refuse_language({units: later, vocab: moved}, "first taught in u02")
+
+    def test_a_misaligned_graded_reading_is_rejected(self):
+        name = self.LATIN + "units.yaml"
+        broken = self.curated(name).replace(
+            '        - "Rome is in Italy."', '        - "Rome is in Italy."\n        - "Extra line."', 1)
+        self.refuse_language({name: broken}, "must align")
 
 
 if __name__ == "__main__":

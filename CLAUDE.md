@@ -5,10 +5,10 @@ Guidance for AI coding assistants working in this repository.
 ## Overview
 
 Paideia is a static site teaching the classical world (Greece and Rome, roughly
-1250 BC – AD 600) to a general modern audience, in four tabs: a zoomable
-**Timeline**, a **Learn** course, a parallel-text **Read**er, and long-form
-**Essays**. Python validates hand-curated YAML and emits JSON into `web/data/`;
-vanilla ES modules in the browser draw it. No framework, no server, no database,
+1250 BC – AD 600) to a general modern audience, in five tabs: a zoomable
+**Timeline**, a **Learn** course, a **Language** course in Latin and Greek, a
+parallel-text **Read**er, and long-form **Essays**. Python validates hand-curated
+YAML and emits JSON into `web/data/`; vanilla ES modules in the browser draw it. No framework, no server, no database,
 no front-end build step.
 
 Private repository. Choices that closed off an alternative are in
@@ -35,6 +35,7 @@ make clean         # remove generated output
 
 ```
 data/curated/*.yaml  ──►  scripts/build_*.py  ──►  web/data/*.json  ──►  web/js/*.js
+data/curated/language/{latin,greek}/*.yaml ──► build_language.py ──► language-{latin,greek}.json
 essays/*.md          ──►  scripts/build_essays.py ──► web/essays/*.html
 ```
 
@@ -45,6 +46,9 @@ essays/*.md          ──►  scripts/build_essays.py ──► web/essays/*.h
 - Each view is one module and one near-empty HTML file. Page-specific CSS is
   injected by the view via `document.head.insertAdjacentHTML`; only genuinely
   shared rules live in `web/css/site.css`.
+- Quiz styles (`.q`, `.opt`, `.why`, `.lessonlink`, `.score`) are shared by Learn and
+  Language, so they live in `site.css`; `check_questions()` in `scripts/common.py` is
+  the one validator both builds use for them.
 - Colour tokens are defined three times in `site.css`: bare `:root` (light),
   `@media (prefers-color-scheme: dark)` guarded by `:root:not([data-theme="light"])`,
   and `:root[data-theme="dark"]`. Adding a token means adding it in all three.
@@ -64,7 +68,15 @@ Current validations, by file:
 - `build_readings.py` — `original` and `english` the same length; notes point at
   lines that exist; `legacy` entries are exactly `[word, transliteration, gloss]`.
 - `build_lessons.py` — exactly one correct option per question; **every option has
-  a non-empty `why`**; reading at least 100 words.
+  a non-empty `why`**; reading at least 100 words (shared: `common.check_questions`).
+- `build_language.py` — the question rules above for every unit; every paradigm cell
+  filled (or `defective` with a reason) and every row with a `rules` note; forms in the
+  right script (Latin letters + macrons; NFC polytonic Greek); principal parts, genitive
+  and gender by part of speech; Latin `stress_position` agrees with the penult rule;
+  Greek accents obey the accent rules the spelling can settle; a graded reading uses
+  only words taught by then (else `glossed`), aligns line for line, and `leads_to` an
+  existing passage; each paradigm introduced exactly once. Drills and stress/accent
+  questions are generated from the tables and the vocabulary, never hand-written.
 
 `tests/test_build.py` has a `BuildRefuses` class that feeds broken YAML to each
 validator and asserts it exits 1. If you add a validation, add its test there.
@@ -96,6 +108,11 @@ validator and asserts it exits 1. If you add a validation, add its test there.
   a clear message rather than failing the build.
 - **localStorage key is versioned** (`paideia.progress.v1`). Changing the question
   or option ordering invalidates stored answers; bump the key deliberately if so.
+- **Greek must be NFC.** Paste from another source can arrive decomposed or with the
+  oxia variants (U+1F71); the build refuses it. Normalise the file with
+  `unicodedata.normalize("NFC", ...)` rather than fixing characters by hand.
+- **Language progress has its own key** (`paideia.language.v1`), shared by both
+  languages. Drill ids are `paradigm:row:col`, so renaming a row orphans its progress.
 - **Essay pages live one directory down.** `shell.js` detects `/essays/` in the
   path to fix relative links; a new nested directory needs the same handling.
 
