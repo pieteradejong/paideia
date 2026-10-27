@@ -23,6 +23,7 @@ make init          # .venv + pip install -r requirements.txt
 make data          # rebuild web/data/ and web/essays/
 make serve         # http://localhost:8000/  (PORT=8080 to change)
 make test          # contract tests
+./test.sh          # every check: pins, js, links, build, reproducible, unit, gate; --quick, --fetch, --ci
 make pdf           # essays to PDF in out/ (needs WeasyPrint native libs)
 make sources       # list third-party datasets and licenses
 make fetch         # download them into data/raw/ (gitignored)

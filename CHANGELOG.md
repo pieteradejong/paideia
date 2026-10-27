@@ -6,6 +6,13 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ### Changed
 
+- `./test.sh` gains six steps: `pins` (requirements pinned with `==` and installed at that
+  version; third-party actions pinned by SHA), `js` (every view module syntax-checked by Node),
+  `links` (every local script, stylesheet and module import a page loads exists; relative links
+  in the docs resolve), `reproducible` (a second build is byte-identical to the first), and
+  `gate` (the workspace security gate; `--ci` skips it). `secrets` also refuses tracked build
+  output or raw data, and `python` now requires the Python version CI uses (3.14), not ≥ 3.11.
+
 - Dependencies: PyYAML 6.0.3, Jinja2 3.1.6, WeasyPrint 70.0. Markdown 3.7 → 3.10.3, held
   below 3.11 until that line settles (`docs/DECISIONS.md` #6). The build output is unchanged.
 
