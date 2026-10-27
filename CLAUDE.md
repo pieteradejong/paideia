@@ -98,6 +98,10 @@ validator and asserts it exits 1. If you add a validation, add its test there.
 
 ## Gotchas
 
+- **`test.sh` step functions:** `run_step` turns `set -e` off, so a function's status is its
+  last command's. End every earlier command in a step with `|| return 1`, or a failure passes.
+- **`node --check file.js` is not a syntax check here:** it exits 0 on a broken file once the
+  file contains an `import`. `test.sh` pipes each file to `node --input-type=module --check`.
 - **YAML and colons.** Quiz text is full of sentences containing `: `, which YAML
   reads as a mapping. `text:`, `why:` and `prompt:` values in `lessons.yaml` are
   double-quoted for this reason. Keep quoting them.

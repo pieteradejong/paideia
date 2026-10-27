@@ -4,6 +4,56 @@ Newest first. One entry per working session: what changed, what was decided, wha
 and what is still open. Decisions are recorded in full in [`DECISIONS.md`](DECISIONS.md); this
 log indexes them. Behaviour-relevant changes also go in [`../CHANGELOG.md`](../CHANGELOG.md).
 
+## 2026-10-27: test.sh hardened; no merge with forparents
+
+### Requests, in order
+
+1. "Any point in merging them?" (this repo and `forparents`). No: the reasons are in
+   `forparents/DECISIONS.md` #18, consistent with #3 here.
+2. "Write comprehensive test.sh for both", "give some good CI/CD suggestions", "commit and push
+   both", "document everything in markdown".
+
+State at open: `main` clean and level with `origin`, so the `TODO.md` push item of 2026-10-20
+had already been done; it is ticked.
+
+### Changes
+
+- `test.sh` steps `pins`, `js`, `links`, `reproducible` and `gate`, and a `--ci` flag. `python`
+  now requires the version in `pages.yml` (3.14); `secrets` refuses tracked build output or raw
+  data. Commit `7346df9`, pushed.
+- Two traps found while testing the tests, now in `../CLAUDE.md` § Gotchas: `node --check
+  file.js` passes a broken file once it contains an `import`, and a `run_step` function's
+  status is only its last command's.
+
+### Verified
+
+| What | How | Result |
+|---|---|---|
+| Suite | `./test.sh` | all green; `fetch` skipped by design |
+| New checks bite | a copy in the session scratchpad, one fault at a time | caught: JS syntax error, missing script, broken doc link, `>=` pin, installed version ≠ pin, tag-pinned action, CI Python ≠ venv Python, a timestamp in the build output |
+| Docs | `doc-dupes` on every file written | clean |
+| CI | runs for `7346df9` | see CI status |
+
+### CI status
+
+Runs 40518512801 (Build and deploy) and 40518514870 (security) for `7346df9`: security
+success. Build and deploy **failure** at `configure-pages` ("Get Pages site failed ... Not
+Found"); Install, Build and Test succeeded. Expected: Pages cannot be enabled while the repo is
+private, and every Build and deploy run has failed this way (`5a352fe`, `d46ffed`, `03e1615`,
+`7346df9`; `TODO.md` 2026-10-11, `DECISIONS.md` #2). While that stands, CI is red on every push
+whatever the tests say, so a real test failure would not stand out.
+
+### CI/CD suggestions made (not adopted yet)
+
+As `TODO.md` items: CI runs `./test.sh --ci` instead of its own Build and Test steps; a headless
+smoke test of each page, and ruff. The Pages deploy is still blocked while the repo is private
+(`DECISIONS.md` #2), and the Vercel pipeline in `dotfiles/docs/deploy-pipeline.md` is the
+alternative to making the repo public.
+
+### Open
+
+In [`../TODO.md`](../TODO.md).
+
 ## 2026-10-20: the Language tab (Latin and Greek), phase 1
 
 ### Requests, in order

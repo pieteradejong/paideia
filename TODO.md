@@ -18,3 +18,4 @@ record is `docs/worklog.md`.
 - [ ] 2026-10-27 — Remaining from the JavaScript item above (`js` step done 2026-10-27): a headless smoke test that each page loads its JSON with no console errors, and Python lint (ruff, a new dev dependency).
 - [ ] 2026-10-27 — Make CI run `./test.sh --ci` instead of the separate Build and Test steps in `.github/workflows/pages.yml`, so CI gets `pins`, `js`, `links` and `reproducible` too (the runner has Node).
 - [x] 2026-10-27 — Commit the test.sh steps, CHANGELOG, CLAUDE.md and TODO changes, after Pieter confirms (CHANGELOG.md [Unreleased]).
+- [ ] 2026-10-27 — Until Pages works, gate the `configure-pages`/deploy steps on `github.event.repository.private == false`, so CI goes red only when the build or tests fail (`docs/worklog.md` 2026-10-27; the 2026-10-11 item is the real fix).
