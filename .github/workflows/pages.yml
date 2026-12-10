@@ -28,7 +28,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -37,23 +37,28 @@ jobs:
           python-version: '3.14'
           cache: pip
 
-      - name: Install
-        run: pip install -r requirements.txt
+      # D108: the repo's own ./test.sh is the gate. It builds web/data/ and web/essays/ from the
+      # curated sources, checks the build is reproducible and runs the contract tests; --ci leaves
+      # the security gate to security.yml.
+      - name: Set up
+        run: ./init.sh
 
-      - name: Build
-        run: python scripts/build_all.py
+      - name: Build and test
+        run: ./test.sh --ci
 
-      - name: Test
-        run: python -m unittest discover -s tests -t . -q
-
+      # Pages is not enabled while the repo is private (it would need a paid plan), and
+      # configure-pages fails on a repo without it. Build and test still gate every run;
+      # publishing starts by itself once the repo is public (docs/DECISIONS.md 2).
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        if: ${{ !github.event.repository.private }}
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: ${{ !github.event.repository.private }}
         with:
           path: web
 
   deploy:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.repository.private
     runs-on: ubuntu-latest
     environment:
       name: github-pages

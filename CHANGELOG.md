@@ -4,6 +4,12 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Fixed
+
+- CI is green again (red since 2026-10-27): `configure-pages` failed because Pages is off while the
+  repo is private. The Pages steps and the deploy job now run only on a public repo; every run
+  still builds and tests, now through `./init.sh` and `./test.sh --ci` on `ubuntu-24.04` (D108).
+
 ### Changed
 
 - `./test.sh` gains six steps: `pins` (requirements pinned with `==` and installed at that
