@@ -331,6 +331,21 @@ class BuildRefuses(unittest.TestCase):
         self.refuse_curriculum(src.replace(', format: txt, expect: "Categories"}', ", format: txt}", 1),
                                "`expect`")
 
+    def test_an_elective_reusing_a_scheduled_id_is_rejected(self):
+        src = self.curated("curriculum.yaml")
+        self.assertIn("\nelectives:\n", src, "curriculum.yaml has no electives section")
+        start = src.index("\nelectives:\n")
+        first = src.index("      - id: ", src.index("readings:", start))
+        line_end = src.index("\n", first)
+        broken = src[:first] + "      - id: gr-iliad" + src[line_end:]
+        self.refuse_curriculum(broken, "duplicate reading id")
+
+    def test_an_elective_shelf_with_no_readings_is_rejected(self):
+        src = self.curated("curriculum.yaml")
+        start = src.index("\nelectives:\n")
+        cut = src.index("    readings:", start)
+        self.refuse_curriculum(src[:cut] + "    readings: []\n", "at least one reading")
+
     def test_hours_that_do_not_fit_the_weeks_are_rejected(self):
         src = self.curated("curriculum.yaml")
         self.refuse_curriculum(src.replace("    weeks: 28\n", "    weeks: 40\n", 1), "fix the hours or the weeks")

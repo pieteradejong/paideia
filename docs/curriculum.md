@@ -14,7 +14,7 @@ say something of your own. The reading list is the grammar, the strands
 are the logic and rhetoric, and the writing you do along the way is the
 point of it.
 
-75 readings in 6 stages and 4 strands. Every reading has a free public-domain text, an edition to buy, or a page in this site; `make texts` downloads the free texts into `data/raw/texts/`.
+78 readings in 6 stages and 4 strands, and 27 electives outside the schedule. Every reading has a free public-domain text, an edition to buy, or a page in this site; `make texts` downloads the free texts into `data/raw/texts/`.
 
 ## Two paces
 
@@ -67,7 +67,8 @@ The same as the rest of this site, stated once.
 - **Western by choice of scope.** This plan follows one tradition from
   Homer forward because that was the brief, not because it is the whole of
   world literature. Confucius, the Upanishads, the Shahnameh and Murasaki
-  have their own claim and their own course.
+  have their own claim and their own course; the Asia shelf in the
+  electives is a first step towards it, not a survey.
 
 ## The strands
 
@@ -136,7 +137,8 @@ Euclid is the core. Work the propositions with a compass and straightedge
 rather than reading them, a few a week, for the whole course. Plato's
 Timaeus supplies the harmonic and cosmological picture the old
 curriculum assumed, and Galileo's telescope report shows that picture
-breaking.
+breaking. Ptolemy, Archimedes and Newton are the mathematics at work: astronomy
+by chords, physics by axioms, and the laws of motion derived by geometry.
 
 - **Euclid, *Elements*** — Books I-VI (geometry), then VII-IX (number theory) (80 h)
   - Original: [Scaife (Perseus)](https://scaife.perseus.org/library/urn:cts:greekLit:tlg1799.tlg001/)
@@ -149,6 +151,19 @@ breaking.
 - **Galileo Galilei, *The Sidereal Messenger (Sidereus Nuncius)*** — whole (2 h)
   - Free: [Project Gutenberg, Edward Stafford Carlos](https://www.gutenberg.org/ebooks/46036)
   - On disk after `make texts`: `data/raw/texts/quad-sidereus-0.txt`
+- **Ptolemy, *Almagest*** — Book I (the preface on why to study astronomy, the arguments for a spherical, central, motionless earth, the table of chords and spherical trigonometry), skipping the long chord table itself (10 h)
+  Shows how Greek astronomy set out to save the phenomena with geometry, and works through the chord table and spherical trigonometry that the mathematics strand needs.
+  - Buy: *Ptolemy's Almagest*, G. J. Toomer (tr.), Princeton University Press 1998, ISBN 9780691002606 — The standard annotated English translation; no free English text is available.
+- **Archimedes, *The Works of Archimedes*** — Measurement of a Circle; On the Equilibrium of Planes, Book I; The Sand-Reckoner (8 h)
+  Three short treatises showing Archimedes' method at work: squeezing pi between bounds, deriving the law of the lever from axioms, and building a notation for very large numbers.
+  - Free: [Internet Archive, T. L. Heath](https://archive.org/details/worksofarchimede00arch) · [Project Gutenberg, T. L. Heath](https://www.gutenberg.org/ebooks/35550)
+  - Buy: T. L. Heath (ed. and tr.), Dover Publications 2002, ISBN 9780486420844 — Reprints the 1897 edition together with the 1912 supplement on The Method.
+  - On disk after `make texts`: `data/raw/texts/q-archimedes-0.txt`, `data/raw/texts/q-archimedes-1.txt`
+- **Isaac Newton, *Mathematical Principles of Natural Philosophy (Principia)*** — Definitions and the Scholium on time and space; Axioms, or Laws of Motion, with corollaries; Book I, Sections 1-3; the General Scholium at the end of Book III (15 h)
+  The founding text of mathematical physics: Newton's definitions of mass and force, the three laws, his geometric limit method, and the inverse-square law derived from Kepler's ellipses.
+  - Free: [Project Gutenberg, Andrew Motte (1729), revised by N. W. Chittenden (1846)](https://www.gutenberg.org/ebooks/76404) · [Wikisource, Andrew Motte](https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1729))
+  - Buy: *The Principia: The Authoritative Translation and Guide*, I. Bernard Cohen and Anne Whitman (tr.), assisted by Julia Budenz, University of California Press 2016, ISBN 9780520290884 — Includes Cohen's Guide to Newton's Principia.
+  - On disk after `make texts`: `data/raw/texts/q-newton-0.html`
 
 ## Stage 0: Foundations
 
@@ -560,6 +575,181 @@ against itself.
   - Buy: tr. Walter Kaufmann, Vintage 1989, ISBN 9780679724650
   - On disk after `make texts`: `data/raw/texts/mo-nietzsche-0.txt`
 
+## Electives
+
+Readings outside the schedule: no week numbers, and not counted in a
+stage's hours. Take one when a stage points at it, or after the plan is
+done. They began as the spines of a well-known photograph of a great-books
+shelf; what is here is the part of that shelf the stages do not already
+cover.
+
+### Science
+
+What natural philosophy became once it was measured: Aristotle's
+physics, the chemistry that replaced it, and relativity explained by
+its author.
+
+- **Aristotle, *Physics*** — Books I-IV (principles, nature and the four causes, motion and the infinite, place, void and time) (14 h)
+  Aristotle's account of nature, change and causation, the framework that Galileo and Newton argued against; it shows what a science of nature looked like before mathematics took it over.
+  - Free: [Internet Archive, R. P. Hardie and R. K. Gaye](https://archive.org/details/physica0002rpha)
+  - Buy: Robin Waterfield (tr.), introduction and notes by David Bostock, Oxford University Press (Oxford World's Classics) 2008, ISBN 9780199540280
+  - Buy: *Aristotle's Physics: A Guided Study*, Joe Sachs (tr.), Rutgers University Press 1995, ISBN 9780813521923
+  - On disk after `make texts`: `data/raw/texts/el-aristotle-physics-0.txt`
+- **Antoine Lavoisier, *Elements of Chemistry*** — Preface and Part I (the formation of gases, the composition of air, combustion, oxygen, the decomposition of water, the new nomenclature) (10 h)
+  The book that turned chemistry into a quantitative science: careful weighing, the conservation of mass, and a naming system built on elements rather than on phlogiston.
+  - Free: [Project Gutenberg, Robert Kerr](https://www.gutenberg.org/ebooks/30775)
+  - Buy: Robert Kerr (tr.), Dover Publications 1984, ISBN 9780486646244
+  - On disk after `make texts`: `data/raw/texts/el-lavoisier-elements-0.txt`
+- **Albert Einstein, *Relativity: The Special and the General Theory*** — whole (6 h)
+  Einstein's own non-technical explanation of special and general relativity, using little more than school algebra; it shows how the Newtonian picture of space and time was revised.
+  - Free: [Project Gutenberg, Robert W. Lawson](https://www.gutenberg.org/ebooks/30155)
+  - Buy: *Relativity: The Special and the General Theory (100th anniversary edition)*, Robert W. Lawson (tr.), commentary by Hanoch Gutfreund and Jürgen Renn, Princeton University Press 2015, ISBN 9780691166339
+  - On disk after `make texts`: `data/raw/texts/el-einstein-relativity-0.txt`
+
+### Philosophy
+
+The arguments the core list's philosophers set off: for and against God,
+about knowledge and the mind, and about the self.
+
+- **Anselm of Canterbury, *Proslogion (with Gaunilo's reply and Anselm's answer) and Cur Deus Homo*** — Proslogion (whole); Gaunilo, In Behalf of the Fool; Anselm's Apologetic (reply to Gaunilo); Cur Deus Homo (Books I-II) (8 h)
+  The ontological argument for God's existence, together with the first objection to it and Anselm's answer, and a sustained piece of medieval reasoning about why the Incarnation was necessary. It shows faith seeking understanding by argument alone.
+  - Free: [Internet Archive, Sidney Norton Deane](https://archive.org/details/stanselmproslogu010392mbp)
+  - Buy: *Anselm of Canterbury: The Major Works*, ed. Brian Davies and G. R. Evans, Oxford University Press (Oxford World's Classics) 2008, ISBN 9780199540082
+  - Buy: *Anselm: Basic Writings*, tr. Thomas Williams, Hackett 2007, ISBN 9780872208957
+  - On disk after `make texts`: `data/raw/texts/el-anselm-proslogion-0.txt`
+- **Baruch Spinoza, *Theological-Political Treatise and Political Treatise*** — Theological-Political Treatise: Preface and chapters 1-7, 12-20; Political Treatise: chapters 1-6 (18 h)
+  Spinoza's case for reading Scripture as a historical document and for freedom of thought in a free state, followed by his unfinished analysis of how monarchies and aristocracies can be made stable. A founding text of biblical criticism and of liberal political thought.
+  - Free: [Project Gutenberg, R. H. M. Elwes](https://www.gutenberg.org/ebooks/989) · [Project Gutenberg, R. H. M. Elwes](https://www.gutenberg.org/ebooks/990) · [Project Gutenberg, R. H. M. Elwes](https://www.gutenberg.org/ebooks/991) · [Project Gutenberg, R. H. M. Elwes](https://www.gutenberg.org/ebooks/992) · [Internet Archive, R. H. M. Elwes](https://archive.org/details/chiefworksofbene01spin)
+  - Buy: *Theological-Political Treatise*, ed. Jonathan Israel; tr. Michael Silverthorne and Jonathan Israel, Cambridge University Press (Cambridge Texts in the History of Philosophy) 2007, ISBN 9780521530972 — Theological-Political Treatise only
+  - Buy: *Spinoza: Complete Works*, tr. Samuel Shirley; ed. Michael L. Morgan, Hackett 2002, ISBN 9780872206205 — contains both treatises
+  - On disk after `make texts`: `data/raw/texts/el-spinoza-theological-political-0.txt`, `data/raw/texts/el-spinoza-theological-political-1.txt`, `data/raw/texts/el-spinoza-theological-political-2.txt`, `data/raw/texts/el-spinoza-theological-political-3.txt`, `data/raw/texts/el-spinoza-theological-political-4.txt`
+- **John Locke, *An Essay Concerning Human Understanding*** — Epistle to the Reader; Book I ch. 1-2; Book II ch. 1-12, 23, 27; Book IV ch. 1-3, 15 (18 h)
+  The classic statement of empiricism: there are no innate ideas, all knowledge is built from experience, and personal identity rests on consciousness and memory. Most later British philosophy argues with this book.
+  - Original: [Project Gutenberg, John Locke](https://www.gutenberg.org/ebooks/10615) · [Project Gutenberg, John Locke](https://www.gutenberg.org/ebooks/10616)
+  - Buy: ed. Roger Woolhouse, Penguin Classics 1997, ISBN 9780140434828 — unabridged
+  - Buy: abridged and ed. Kenneth P. Winkler, Hackett 1996, ISBN 9780872202160 — abridged; most of the chapters in this selection are included
+  - On disk after `make texts`: `data/raw/texts/el-locke-essay-understanding-0.txt`, `data/raw/texts/el-locke-essay-understanding-1.txt`
+- **David Hume, *Dialogues Concerning Natural Religion*** — whole (6 h)
+  Three speakers test the argument from design and the idea of a necessary being, and the problem of evil comes up along the way. It is the most searching early modern critique of natural theology, written as real dialogue.
+  - Original: [Project Gutenberg, David Hume](https://www.gutenberg.org/ebooks/4583)
+  - Buy: *Dialogues Concerning Natural Religion and Other Writings*, ed. Dorothy Coleman, Cambridge University Press (Cambridge Texts in the History of Philosophy) 2007, ISBN 9780521603591
+  - Buy: *Dialogues Concerning Natural Religion (2nd ed.)*, ed. Richard H. Popkin, Hackett 1998, ISBN 9780872204027 — includes the essays Of the Immortality of the Soul and Of Suicide, and Of Miracles
+  - On disk after `make texts`: `data/raw/texts/el-hume-dialogues-natural-religion-0.txt`
+- **Friedrich Nietzsche, *Thus Spoke Zarathustra*** — whole (12 h)
+  Nietzsche's prophetic prose-poem that sets out the death of God, the Übermensch and eternal recurrence. Read it to see the ideas behind his later prose works stated as parable.
+  - Free: [Project Gutenberg, Thomas Common](https://www.gutenberg.org/ebooks/1998)
+  - Buy: tr. Adrian Del Caro; ed. Robert Pippin, Cambridge University Press (Cambridge Texts in the History of Philosophy) 2006, ISBN 9780521602617
+  - Buy: tr. Walter Kaufmann, Penguin 1978, ISBN 9780140047486
+  - On disk after `make texts`: `data/raw/texts/el-nietzsche-zarathustra-0.txt`
+- **Sigmund Freud, *A General Introduction to Psychoanalysis (Introductory Lectures on Psycho-Analysis)*** — whole (28 lectures: parapraxes, dreams, general theory of the neuroses) (18 h)
+  Freud's own course for a general audience, which builds the theory of the unconscious step by step from slips of the tongue and dreams to neurotic symptoms. It is the best single introduction to psychoanalysis in his own words.
+  - Free: [Project Gutenberg, G. Stanley Hall](https://www.gutenberg.org/ebooks/38219) · [Project Gutenberg, Joan Riviere](https://www.gutenberg.org/ebooks/75810)
+  - On disk after `make texts`: `data/raw/texts/el-freud-introductory-lectures-0.txt`, `data/raw/texts/el-freud-introductory-lectures-1.txt`
+
+### Literature
+
+Satire, the realist novel, and the modernists who came after Dostoevsky.
+
+- **Jonathan Swift, *Gulliver's Travels, with A Modest Proposal*** — Gulliver's Travels, all four parts; A Modest Proposal (1729) alongside (13 h)
+  Swift's satire on politics, science and human pride, read with his short ironic pamphlet on Irish poverty; together they show how satire works by pushing a premise to its logical end.
+  - Original: [Project Gutenberg](https://www.gutenberg.org/ebooks/829) · [Project Gutenberg](https://www.gutenberg.org/ebooks/1080) · [Standard Ebooks](https://standardebooks.org/ebooks/jonathan-swift/gullivers-travels)
+  - Buy: Robert DeMaria Jr. (ed.), Penguin Classics 2003, ISBN 9780141439495 — Gulliver's Travels only; A Modest Proposal is free on Gutenberg.
+  - On disk after `make texts`: `data/raw/texts/el-swift-gulliver-0.txt`, `data/raw/texts/el-swift-gulliver-1.txt`
+- **George Eliot, *Middlemarch*** — whole (35 h)
+  A panoramic novel of a provincial English town around 1830, following several marriages and vocations; the standard example of the realist novel's moral seriousness and psychological depth.
+  - Original: [Project Gutenberg](https://www.gutenberg.org/ebooks/145) · [Standard Ebooks](https://standardebooks.org/ebooks/george-eliot/middlemarch)
+  - Buy: Rosemary Ashton (ed.), Penguin Classics 2003, ISBN 9780141439549
+  - On disk after `make texts`: `data/raw/texts/el-eliot-middlemarch-0.txt`
+- **Mark Twain, *Adventures of Huckleberry Finn*** — whole (12 h)
+  A boy and an escaped slave travel down the Mississippi; Twain's vernacular narrator and his treatment of race and conscience made it a founding book of American literature.
+  - Original: [Project Gutenberg](https://www.gutenberg.org/ebooks/76) · [Standard Ebooks](https://standardebooks.org/ebooks/mark-twain/the-adventures-of-huckleberry-finn)
+  - Buy: John Seelye (intro.), Guy Cardwell (notes), Penguin Classics 2003, ISBN 9780142437179
+  - Buy: Thomas Cooley (ed.), W. W. Norton (Norton Critical Edition, 3rd ed.) 1999, ISBN 9780393966404
+  - On disk after `make texts`: `data/raw/texts/el-twain-huck-finn-0.txt`
+- **Joseph Conrad, *Heart of Darkness*** — whole (4 h)
+  A short novel of a voyage up the Congo River under Belgian colonial rule; read for its framed narration and as the central text in debates about imperialism and its literature.
+  - Original: [Project Gutenberg](https://www.gutenberg.org/ebooks/219) · [Standard Ebooks](https://standardebooks.org/ebooks/joseph-conrad/short-fiction)
+  - Buy: *Heart of Darkness and The Congo Diary*, Owen Knowles (ed.); Robert Hampson (Congo Diary), Penguin Classics 2007, ISBN 9780141441672
+  - On disk after `make texts`: `data/raw/texts/el-conrad-heart-of-darkness-0.txt`
+- **James Joyce, *Dubliners*** — whole (fifteen stories, ending with "The Dead") (7 h)
+  Fifteen stories of Dublin life arranged from childhood to maturity; Joyce's plain, exact early style and its moments of sudden recognition shaped the modern short story.
+  - Original: [Project Gutenberg](https://www.gutenberg.org/ebooks/2814) · [Standard Ebooks](https://standardebooks.org/ebooks/james-joyce/dubliners)
+  - Buy: Terence Brown (intro. and notes), Penguin Classics 1993, ISBN 9780140186475
+  - On disk after `make texts`: `data/raw/texts/el-joyce-dubliners-0.txt`
+- **W. B. Yeats, *Poems (selection)*** — A selection from the collections published before 1931: early lyrics from Poems (Crossways, The Rose, e.g. 'The Lake Isle of Innisfree'); Responsibilities (1914/1916); The Wild Swans at Coole (1919); Michael Robartes and the Dancer (1921: 'Easter, 1916', 'The Second Coming'); The Tower (1928: 'Sailing to Byzantium', 'Leda and the Swan', 'Among School Children'). (10 h)
+  Yeats moves from Celtic Twilight lyricism to the hard, public poetry of the Irish revolution and old age; these collections hold most of the poems readers know him by.
+  - Original: [Project Gutenberg](https://www.gutenberg.org/ebooks/38877) · [Project Gutenberg](https://www.gutenberg.org/ebooks/36865) · [Project Gutenberg](https://www.gutenberg.org/ebooks/32491) · [Project Gutenberg](https://www.gutenberg.org/ebooks/72987) · [Project Gutenberg](https://www.gutenberg.org/ebooks/72985) · [Standard Ebooks](https://standardebooks.org/ebooks/w-b-yeats/poetry)
+  - Buy: *The Collected Poems of W. B. Yeats (revised 2nd ed.)*, Richard J. Finneran (ed.), Scribner 1996, ISBN 9780684807317 — Includes the later poems (The Winding Stair, 1933, onward) that are still in US copyright.
+  - On disk after `make texts`: `data/raw/texts/el-yeats-poems-0.txt`, `data/raw/texts/el-yeats-poems-1.txt`, `data/raw/texts/el-yeats-poems-2.txt`, `data/raw/texts/el-yeats-poems-3.txt`, `data/raw/texts/el-yeats-poems-4.txt`
+- **William Faulkner, *As I Lay Dying*** — whole (7 h)
+  A poor Mississippi family carries their mother's coffin to town, told in fifty-nine short monologues by fifteen narrators; a compact way into Faulkner and into modernist multiple-voice narration.
+  - Original: [Standard Ebooks](https://standardebooks.org/ebooks/william-faulkner/as-i-lay-dying)
+  - Buy: *As I Lay Dying: The Corrected Text*, Jesmyn Ward (intro., current printing), Vintage International 1990, ISBN 9780679732259
+- **Flannery O'Connor, *The Complete Stories*** — The stories collected in A Good Man Is Hard to Find (1955) and Everything That Rises Must Converge (1965), about nineteen stories; the rest optional (14 h)
+  Violent, comic Southern Gothic stories in which grace arrives through shock; read for their exact craft and their Catholic moral vision.
+  - Buy: Farrar, Straus and Giroux 1971, ISBN 9780374515362 — FSG paperback, in print continuously since 1971.
+
+### Asia
+
+India, China and Japan in their own classics: the Upanishads and the
+Mahabharata, Confucius and the Daoists, the I Ching, two Buddhist
+scriptures and the Platform Sutra, then Murasaki, Dōgen and Bashō.
+A first step, not a survey; the parallel reading lists here are long.
+
+- **Vedic Hindu scripture, *The Upanishads*** — The principal Upanishads: Isha, Kena, Katha, Mundaka, Mandukya, Chandogya VI, and Brihadaranyaka I.4, II.4, III-IV (selections) (14 h)
+  The philosophical core of the Vedic tradition, where the questions of the self (atman) and ultimate reality (brahman) are first worked out in dialogue and verse; later Indian philosophy argues with these texts.
+  - Free: [Internet Archive, F. Max Müller (Sacred Books of the East, vol. 1)](https://archive.org/details/wg901) · [Internet Archive, F. Max Müller (Sacred Books of the East, vol. 15)](https://archive.org/details/wg915) · [Project Gutenberg, Swami Paramananda](https://www.gutenberg.org/ebooks/3283)
+  - Buy: *Upaniṣads*, Patrick Olivelle, Oxford University Press (Oxford World's Classics) 2008, ISBN 9780199540259
+  - Buy: *The Principal Upanisads*, S. Radhakrishnan, HarperCollins Publishers India 1996, ISBN 9788172231248 — Sanskrit text with translation and extensive notes.
+  - On disk after `make texts`: `data/raw/texts/el-upanishads-2.txt`
+- **Vyasa (traditional), *The Mahabharata, with the Bhagavad Gita*** — An abridgement read whole (e.g. Smith), or in Ganguli: Book 1 (Adi) selections, Book 2 (Sabha) the dicing match, the Bhagavad Gita (Book 6, Bhishma Parva, sections 25-42), Book 11 (Stri) and Book 18; plus the Gita whole (45 h)
+  India's great epic of a dynastic war, a sustained inquiry into dharma when every choice is compromised; the Bhagavad Gita, set on its battlefield, is the most widely read text of Hindu thought.
+  - Free: [Project Gutenberg, Kisari Mohan Ganguli](https://www.gutenberg.org/ebooks/15474) · [Project Gutenberg, Kisari Mohan Ganguli](https://www.gutenberg.org/ebooks/15475) · [Project Gutenberg, Edwin Arnold](https://www.gutenberg.org/ebooks/2388)
+  - Buy: *The Mahabharata*, John D. Smith (abridged translation), Penguin Classics 2009, ISBN 9780140446814
+  - Buy: *The Bhagavad Gita*, Laurie L. Patton, Penguin Classics 2008, ISBN 9780140447903
+  - On disk after `make texts`: `data/raw/texts/el-mahabharata-0.txt`, `data/raw/texts/el-mahabharata-1.txt`, `data/raw/texts/el-mahabharata-2.txt`
+- **Confucius, *The Analects, with The Great Learning and The Doctrine of the Mean*** — The Analects whole (20 short books), The Great Learning and The Doctrine of the Mean whole (12 h)
+  The sayings of Confucius and two short companion texts that, as three of the Four Books, shaped Chinese ethics, education and government for two thousand years: self-cultivation, ritual, and the duties of relationships.
+  - Free: [Project Gutenberg, James Legge](https://www.gutenberg.org/ebooks/3330) · [Wikisource, James Legge](https://en.wikisource.org/wiki/The_Chinese_Classics/Volume_1/The_Great_Learning) · [Wikisource, James Legge](https://en.wikisource.org/wiki/The_Chinese_Classics/Volume_1/The_Doctrine_of_the_Mean)
+  - Buy: *Analects, with Selections from Traditional Commentaries*, Edward Slingerland, Hackett Publishing 2003, ISBN 9780872206359
+  - Buy: *The Four Books: The Basic Teachings of the Later Confucian Tradition*, Daniel K. Gardner, Hackett Publishing 2007, ISBN 9780872208261 — Selections from all Four Books, including The Great Learning and The Doctrine of the Mean whole.
+  - On disk after `make texts`: `data/raw/texts/el-analects-0.txt`
+- **Laozi and Zhuangzi, *Tao Te Ching and Zhuangzi*** — Tao Te Ching whole (81 short chapters); Zhuangzi Inner Chapters (1-7) and a few Outer chapters (e.g. 17 Autumn Floods, 18 Supreme Happiness) (14 h)
+  The two founding texts of Daoism: Laozi's terse verses on the Way and non-action, and Zhuangzi's playful, sceptical stories about language, perspective and freedom.
+  - Free: [Project Gutenberg, James Legge](https://www.gutenberg.org/ebooks/216) · [Project Gutenberg, Herbert A. Giles](https://www.gutenberg.org/ebooks/59709) · [Internet Archive, James Legge (The Texts of Taoism, Sacred Books of the East, vol. 39)](https://archive.org/details/wg939) · [Internet Archive, James Legge (The Texts of Taoism, Sacred Books of the East, vol. 40)](https://archive.org/details/wg940)
+  - Buy: *Tao Te Ching*, Stephen Addiss and Stanley Lombardo, Hackett Publishing 1993, ISBN 9780872202320
+  - Buy: *The Complete Works of Zhuangzi*, Burton Watson, Columbia University Press 2013, ISBN 9780231164740
+  - On disk after `make texts`: `data/raw/texts/el-laozi-zhuangzi-0.txt`, `data/raw/texts/el-laozi-zhuangzi-1.txt`
+- **Chinese classic (Zhou dynasty, with the Ten Wings), *The I Ching (Book of Changes)*** — The introductory material and the first 12 hexagrams with their judgments, images and line texts; dip into the rest and the Great Treatise (Ta Chuan) (10 h)
+  The oldest of the Chinese classics, a divination manual that grew into a cosmology of change; Confucian and Daoist thinkers both read it as philosophy.
+  - Free: [Internet Archive, James Legge (The Yi King, Sacred Books of the East, vol. 16)](https://archive.org/details/wg916)
+  - Buy: *The I Ching, or Book of Changes*, Richard Wilhelm, rendered into English by Cary F. Baynes, Princeton University Press (Bollingen Series XIX) 1967, ISBN 9780691097503 — Third edition, with a foreword by C. G. Jung.
+- **Mahayana Buddhist scripture, *The Lotus Sutra*** — Chapters 1-7 and 15-16 (the parables and the eternal Buddha), plus chapter 25 (Avalokiteshvara) (10 h)
+  The most influential scripture of East Asian Buddhism, teaching through parables that all beings can become buddhas; the basis of the Tiantai/Tendai and Nichiren schools.
+  - Free: [Internet Archive, H. Kern (Sacred Books of the East, vol. 21)](https://archive.org/details/wg921) · [Project Gutenberg, W. E. Soothill (abridged, from Kumarajiva's Chinese)](https://www.gutenberg.org/ebooks/79267)
+  - Buy: Burton Watson, Columbia University Press 1993, ISBN 9780231081610
+  - On disk after `make texts`: `data/raw/texts/el-lotus-sutra-1.txt`
+- **Mahayana Buddhist scripture; Huineng, *The Diamond Sutra and The Platform Sutra of the Sixth Patriarch*** — whole (both are short) (5 h)
+  The Diamond Sutra's compressed teaching on emptiness and non-attachment, and the Platform Sutra, the sermon and life story of Huineng, which became the founding text of Chan (Zen) and its doctrine of sudden awakening.
+  - Free: [Project Gutenberg, William Gemmell](https://www.gutenberg.org/ebooks/64623)
+  - Buy: *The Diamond Sutra: The Perfection of Wisdom*, Red Pine, Counterpoint 2002, ISBN 9781582432564
+  - Buy: *The Platform Sutra of the Sixth Patriarch*, Philip B. Yampolsky, Columbia University Press 1967, ISBN 9780231083614
+  - On disk after `make texts`: `data/raw/texts/el-diamond-platform-sutras-0.txt`
+- **Murasaki Shikibu, *The Tale of Genji*** — Chapters 1-12 (from Kiritsubo to Suma) (25 h)
+  An early-eleventh-century prose narrative of the Heian court, often called the first novel, notable for its psychological depth and its sense of the impermanence of things (mono no aware).
+  - Free: [Project Gutenberg, Arthur Waley (vol. 1, chapters 1-9)](https://www.gutenberg.org/ebooks/66057) · [Project Gutenberg, Arthur Waley (vol. 2, The Sacred Tree, chapters 10-17)](https://www.gutenberg.org/ebooks/67111) · [Project Gutenberg, Suematsu Kenchō (1882 partial translation, in Japanese Literature, ed. Epiphanius Wilson)](https://www.gutenberg.org/ebooks/19264)
+  - Buy: Royall Tyler, Penguin Classics 2003, ISBN 9780142437148
+  - Buy: Dennis Washburn, W. W. Norton 2015, ISBN 9780393047875
+  - On disk after `make texts`: `data/raw/texts/el-tale-of-genji-0.txt`, `data/raw/texts/el-tale-of-genji-1.txt`, `data/raw/texts/el-tale-of-genji-2.txt`
+- **Dōgen, *Shōbōgenzō (Treasury of the True Dharma Eye)*** — Three fascicles: Bendōwa, Genjōkōan, Uji (6 h)
+  Essays by the thirteenth-century founder of Japanese Soto Zen on practice, enlightenment and time; dense and paradoxical, and among the most original philosophical writing in Japanese.
+  - Buy: *Shōbōgenzō: Zen Essays by Dōgen*, Thomas Cleary, University of Hawaii Press 1986, ISBN 9780824810146 — Has Genjōkōan and Uji; Tanahashi's complete translation has all three.
+  - Buy: *Treasury of the True Dharma Eye: Zen Master Dogen's Shobo Genzo*, Kazuaki Tanahashi (editor), Shambhala Publications 2013, ISBN 9781590309353 — Complete translation in two volumes.
+- **Matsuo Bashō, *The Narrow Road to the Deep North*** — whole (3 h)
+  Bashō's 1689 travel journal of prose and haiku through northern Japan, the classic of the haibun form and a meditation on travel, impermanence and poetic tradition.
+  - Buy: *The Narrow Road to the Deep North and Other Travel Sketches*, Nobuyuki Yuasa, Penguin Classics 1966, ISBN 9780140441857
+  - Buy: *Narrow Road to the Interior and Other Writings*, Sam Hamill, Shambhala Publications (Shambhala Classics) 2000, ISBN 9781570627163
+
 ## Shopping list
 
 Every edition named above, once each, in course order.
@@ -574,6 +764,9 @@ Every edition named above, once each, in course order.
 - Cicero, *On the Ideal Orator (De Oratore)*, tr. James M. May and Jakob Wisse — Oxford University Press 2001, ISBN 9780195091984
 - Quintilian, *The Orator's Education, Volume I (Loeb 124, hardback)*, ed. and tr. Donald A. Russell — Harvard University Press 2001, ISBN 9780674995918
 - Euclid, *Euclid's Elements: All Thirteen Books Complete in One Volume*, tr. T. L. Heath, ed. Dana Densmore — Green Lion Press 2002, ISBN 9781888009194
+- Ptolemy, *Ptolemy's Almagest*, G. J. Toomer (tr.) — Princeton University Press 1998, ISBN 9780691002606
+- Archimedes, *The Works of Archimedes*, T. L. Heath (ed. and tr.) — Dover Publications 2002, ISBN 9780486420844
+- Isaac Newton, *The Principia: The Authoritative Translation and Guide*, I. Bernard Cohen and Anne Whitman (tr.), assisted by Julia Budenz — University of California Press 2016, ISBN 9780520290884
 - Hesiod, *Theogony and Works and Days*, tr. M. L. West — Oxford World's Classics 2008, ISBN 9780199538317
 - Homer, *Iliad*, tr. Richmond Lattimore — University of Chicago Press 2011, ISBN 9780226470498
 - Homer, *Iliad*, tr. Emily Wilson (hardback) — W. W. Norton 2023, ISBN 9781324001805
@@ -637,3 +830,44 @@ Every edition named above, once each, in course order.
 - Alexis de Tocqueville, *Democracy in America*, tr. Harvey C. Mansfield and Delba Winthrop — University of Chicago Press 2002, ISBN 9780226805368
 - Fyodor Dostoevsky, *The Brothers Karamazov*, tr. Richard Pevear and Larissa Volokhonsky — Farrar, Straus and Giroux 2002, ISBN 9780374528379
 - Friedrich Nietzsche, *Beyond Good and Evil*, tr. Walter Kaufmann — Vintage 1989, ISBN 9780679724650
+- Aristotle, *Physics*, Robin Waterfield (tr.), introduction and notes by David Bostock — Oxford University Press (Oxford World's Classics) 2008, ISBN 9780199540280
+- Aristotle, *Aristotle's Physics: A Guided Study*, Joe Sachs (tr.) — Rutgers University Press 1995, ISBN 9780813521923
+- Antoine Lavoisier, *Elements of Chemistry*, Robert Kerr (tr.) — Dover Publications 1984, ISBN 9780486646244
+- Albert Einstein, *Relativity: The Special and the General Theory (100th anniversary edition)*, Robert W. Lawson (tr.), commentary by Hanoch Gutfreund and Jürgen Renn — Princeton University Press 2015, ISBN 9780691166339
+- Anselm of Canterbury, *Anselm of Canterbury: The Major Works*, ed. Brian Davies and G. R. Evans — Oxford University Press (Oxford World's Classics) 2008, ISBN 9780199540082
+- Anselm of Canterbury, *Anselm: Basic Writings*, tr. Thomas Williams — Hackett 2007, ISBN 9780872208957
+- Baruch Spinoza, *Theological-Political Treatise*, ed. Jonathan Israel; tr. Michael Silverthorne and Jonathan Israel — Cambridge University Press (Cambridge Texts in the History of Philosophy) 2007, ISBN 9780521530972
+- Baruch Spinoza, *Spinoza: Complete Works*, tr. Samuel Shirley; ed. Michael L. Morgan — Hackett 2002, ISBN 9780872206205
+- John Locke, *An Essay Concerning Human Understanding*, ed. Roger Woolhouse — Penguin Classics 1997, ISBN 9780140434828
+- John Locke, *An Essay Concerning Human Understanding*, abridged and ed. Kenneth P. Winkler — Hackett 1996, ISBN 9780872202160
+- David Hume, *Dialogues Concerning Natural Religion and Other Writings*, ed. Dorothy Coleman — Cambridge University Press (Cambridge Texts in the History of Philosophy) 2007, ISBN 9780521603591
+- David Hume, *Dialogues Concerning Natural Religion (2nd ed.)*, ed. Richard H. Popkin — Hackett 1998, ISBN 9780872204027
+- Friedrich Nietzsche, *Thus Spoke Zarathustra*, tr. Adrian Del Caro; ed. Robert Pippin — Cambridge University Press (Cambridge Texts in the History of Philosophy) 2006, ISBN 9780521602617
+- Friedrich Nietzsche, *Thus Spoke Zarathustra*, tr. Walter Kaufmann — Penguin 1978, ISBN 9780140047486
+- Jonathan Swift, *Gulliver's Travels, with A Modest Proposal*, Robert DeMaria Jr. (ed.) — Penguin Classics 2003, ISBN 9780141439495
+- George Eliot, *Middlemarch*, Rosemary Ashton (ed.) — Penguin Classics 2003, ISBN 9780141439549
+- Mark Twain, *Adventures of Huckleberry Finn*, John Seelye (intro.), Guy Cardwell (notes) — Penguin Classics 2003, ISBN 9780142437179
+- Mark Twain, *Adventures of Huckleberry Finn*, Thomas Cooley (ed.) — W. W. Norton (Norton Critical Edition, 3rd ed.) 1999, ISBN 9780393966404
+- Joseph Conrad, *Heart of Darkness and The Congo Diary*, Owen Knowles (ed.); Robert Hampson (Congo Diary) — Penguin Classics 2007, ISBN 9780141441672
+- James Joyce, *Dubliners*, Terence Brown (intro. and notes) — Penguin Classics 1993, ISBN 9780140186475
+- W. B. Yeats, *The Collected Poems of W. B. Yeats (revised 2nd ed.)*, Richard J. Finneran (ed.) — Scribner 1996, ISBN 9780684807317
+- William Faulkner, *As I Lay Dying: The Corrected Text*, Jesmyn Ward (intro., current printing) — Vintage International 1990, ISBN 9780679732259
+- Flannery O'Connor, *The Complete Stories* — Farrar, Straus and Giroux 1971, ISBN 9780374515362
+- Vedic Hindu scripture, *Upaniṣads*, Patrick Olivelle — Oxford University Press (Oxford World's Classics) 2008, ISBN 9780199540259
+- Vedic Hindu scripture, *The Principal Upanisads*, S. Radhakrishnan — HarperCollins Publishers India 1996, ISBN 9788172231248
+- Vyasa (traditional), *The Mahabharata*, John D. Smith (abridged translation) — Penguin Classics 2009, ISBN 9780140446814
+- Vyasa (traditional), *The Bhagavad Gita*, Laurie L. Patton — Penguin Classics 2008, ISBN 9780140447903
+- Confucius, *Analects, with Selections from Traditional Commentaries*, Edward Slingerland — Hackett Publishing 2003, ISBN 9780872206359
+- Confucius, *The Four Books: The Basic Teachings of the Later Confucian Tradition*, Daniel K. Gardner — Hackett Publishing 2007, ISBN 9780872208261
+- Laozi and Zhuangzi, *Tao Te Ching*, Stephen Addiss and Stanley Lombardo — Hackett Publishing 1993, ISBN 9780872202320
+- Laozi and Zhuangzi, *The Complete Works of Zhuangzi*, Burton Watson — Columbia University Press 2013, ISBN 9780231164740
+- Chinese classic (Zhou dynasty, with the Ten Wings), *The I Ching, or Book of Changes*, Richard Wilhelm, rendered into English by Cary F. Baynes — Princeton University Press (Bollingen Series XIX) 1967, ISBN 9780691097503
+- Mahayana Buddhist scripture, *The Lotus Sutra*, Burton Watson — Columbia University Press 1993, ISBN 9780231081610
+- Mahayana Buddhist scripture; Huineng, *The Diamond Sutra: The Perfection of Wisdom*, Red Pine — Counterpoint 2002, ISBN 9781582432564
+- Mahayana Buddhist scripture; Huineng, *The Platform Sutra of the Sixth Patriarch*, Philip B. Yampolsky — Columbia University Press 1967, ISBN 9780231083614
+- Murasaki Shikibu, *The Tale of Genji*, Royall Tyler — Penguin Classics 2003, ISBN 9780142437148
+- Murasaki Shikibu, *The Tale of Genji*, Dennis Washburn — W. W. Norton 2015, ISBN 9780393047875
+- Dōgen, *Shōbōgenzō: Zen Essays by Dōgen*, Thomas Cleary — University of Hawaii Press 1986, ISBN 9780824810146
+- Dōgen, *Treasury of the True Dharma Eye: Zen Master Dogen's Shobo Genzo*, Kazuaki Tanahashi (editor) — Shambhala Publications 2013, ISBN 9781590309353
+- Matsuo Bashō, *The Narrow Road to the Deep North and Other Travel Sketches*, Nobuyuki Yuasa — Penguin Classics 1966, ISBN 9780140441857
+- Matsuo Bashō, *Narrow Road to the Interior and Other Writings*, Sam Hamill — Shambhala Publications (Shambhala Classics) 2000, ISBN 9781570627163

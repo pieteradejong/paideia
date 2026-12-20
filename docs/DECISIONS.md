@@ -224,3 +224,29 @@ Vercel's image lacks, so a deploy token in GitHub would buy nothing).
 `dist/` stamped, `web/` unchanged; `vercel-project init --name paideia-padj --dry-run` plans the
 project, Git connection and the three Deployment Checks; `curl https://paideia.vercel.app/` → 200 with
 another site's title, `paideia-padj.vercel.app` → 404 (free).
+
+## 12. The great-books photo becomes electives, not core
+**Date:** 2026-12-20
+**Context:** Pieter shared a photograph of a great-books shelf and asked to add it to this
+curriculum. About half its legible spines were already in the plan; 30 works were not, a third of
+them Indian, Chinese and Japanese classics, which the editorial position had placed out of scope
+("their own course").
+**Decision:** Ptolemy's *Almagest* (Book I), Archimedes (three treatises) and Newton's *Principia*
+(definitions, laws, Book I §§1-3, General Scholium) join the quadrivium strand. The other 27 go in a
+new `electives` section: four shelves (science, philosophy, literature, Asia), validated like every
+reading but with no week numbers, so the 95-week schedule does not move. The position paragraph
+now calls the Asia shelf a first step towards that other course. Spines too blurred to read with
+confidence (four, including *Emma* and Kant's *Prolegomena*) were left out. Editions and free texts
+were researched by four parallel passes under the rules of #9 (Gutenberg numbers from
+`pg_catalog.csv`, each `expect` checked on the fetched file, every ISBN matched against a fetched
+record); one ISBN whose records disagreed (Freud, Norton) was dropped.
+Rejected: adding them to the stages (356 more reading hours, about 60 weeks at 6 a week, turning a
+two-and-a-half-year plan into four). Rejected: a new repo `classics-curriculum` (this repo already
+is the classics curriculum). Rejected: an Asia stage in the schedule (the plan's scope is a
+decision of its own, and a stage needs the selection care the core got, not one research pass).
+**Verified:** 2026-12-20. `build_curriculum.py` → 78 readings, 27 electives, every ISBN checksum
+passes; spot check of eight ISBNs against Open Library (`curl https://openlibrary.org/isbn/<n>.json`)
+→ seven match title and publisher, the eighth is the dropped Freud; both Standard Ebooks pages used
+(Faulkner, Yeats) answer 200; two new `BuildRefuses` tests (an elective reusing a scheduled id, a
+shelf with no readings) and `CurriculumPage` pass. The electives' links have not been through
+`fetch_texts.py --check-links` yet (`TODO.md`).

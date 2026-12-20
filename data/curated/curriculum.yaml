@@ -76,7 +76,8 @@ meta:
     - **Western by choice of scope.** This plan follows one tradition from
       Homer forward because that was the brief, not because it is the whole of
       world literature. Confucius, the Upanishads, the Shahnameh and Murasaki
-      have their own claim and their own course.
+      have their own claim and their own course; the Asia shelf in the
+      electives is a first step towards it, not a survey.
 
 strands:
   - id: language
@@ -246,7 +247,8 @@ strands:
       rather than reading them, a few a week, for the whole course. Plato's
       Timaeus supplies the harmonic and cosmological picture the old
       curriculum assumed, and Galileo's telescope report shows that picture
-      breaking.
+      breaking. Ptolemy, Archimedes and Newton are the mathematics at work: astronomy
+      by chords, physics by axioms, and the laws of motion derived by geometry.
     readings:
       - id: quad-euclid
         author: Euclid
@@ -294,6 +296,67 @@ strands:
             by: Edward Stafford Carlos
             url: https://www.gutenberg.org/ebooks/46036
             download: {url: "https://www.gutenberg.org/cache/epub/46036/pg46036.txt", format: txt, expect: "Sidereal Messenger"}
+      - id: q-ptolemy
+        author: Ptolemy
+        title: Almagest
+        selection: "Book I (the preface on why to study astronomy, the arguments for a spherical, central, motionless earth, the table of chords and spherical trigonometry), skipping the long chord table itself"
+        hours: 10
+        why: "Shows how Greek astronomy set out to save the phenomena with geometry, and works through the chord table and spherical trigonometry that the mathematics strand needs."
+        buy:
+          - title: Ptolemy's Almagest
+            by: G. J. Toomer (tr.)
+            publisher: Princeton University Press
+            year: 1998
+            isbn13: "9780691002606"
+            note: The standard annotated English translation; no free English text is available.
+
+      - id: q-archimedes
+        author: Archimedes
+        title: The Works of Archimedes
+        selection: "Measurement of a Circle; On the Equilibrium of Planes, Book I; The Sand-Reckoner"
+        hours: 8
+        why: "Three short treatises showing Archimedes' method at work: squeezing pi between bounds, deriving the law of the lever from axioms, and building a notation for very large numbers."
+        pd:
+          - kind: translation
+            source: archive
+            by: T. L. Heath
+            url: https://archive.org/details/worksofarchimede00arch
+            download: {url: "https://archive.org/download/worksofarchimede00arch/worksofarchimede00arch_djvu.txt", format: txt, expect: "Apollonius"}
+          - kind: companion
+            source: gutenberg
+            by: T. L. Heath
+            url: https://www.gutenberg.org/ebooks/35550
+            download: {url: "https://www.gutenberg.org/cache/epub/35550/pg35550.txt", format: txt, expect: "Archimedes"}
+        buy:
+          - by: T. L. Heath (ed. and tr.)
+            publisher: Dover Publications
+            year: 2002
+            isbn13: "9780486420844"
+            note: Reprints the 1897 edition together with the 1912 supplement on The Method.
+
+      - id: q-newton
+        author: Isaac Newton
+        title: Mathematical Principles of Natural Philosophy (Principia)
+        selection: "Definitions and the Scholium on time and space; Axioms, or Laws of Motion, with corollaries; Book I, Sections 1-3; the General Scholium at the end of Book III"
+        hours: 15
+        why: "The founding text of mathematical physics: Newton's definitions of mass and force, the three laws, his geometric limit method, and the inverse-square law derived from Kepler's ellipses."
+        pd:
+          - kind: translation
+            source: gutenberg
+            by: Andrew Motte (1729), revised by N. W. Chittenden (1846)
+            url: https://www.gutenberg.org/ebooks/76404
+            download: {url: "https://www.gutenberg.org/cache/epub/76404/pg76404-images.html", format: html, expect: "Newton's Principia"}
+          - kind: translation
+            source: wikisource
+            by: Andrew Motte
+            url: https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1729)
+        buy:
+          - title: "The Principia: The Authoritative Translation and Guide"
+            by: I. Bernard Cohen and Anne Whitman (tr.), assisted by Julia Budenz
+            publisher: University of California Press
+            year: 2016
+            isbn13: "9780520290884"
+            note: Includes Cohen's Guide to Newton's Principia.
 
 stages:
   - id: foundations
@@ -1699,3 +1762,708 @@ stages:
                 publisher: Vintage
                 year: 1989
                 isbn13: "9780679724650"
+
+electives:
+  blurb: |
+    Readings outside the schedule: no week numbers, and not counted in a
+    stage's hours. Take one when a stage points at it, or after the plan is
+    done. They began as the spines of a well-known photograph of a great-books
+    shelf; what is here is the part of that shelf the stages do not already
+    cover.
+  shelves:
+    - id: science
+      title: Science
+      blurb: |
+        What natural philosophy became once it was measured: Aristotle's
+        physics, the chemistry that replaced it, and relativity explained by
+        its author.
+      readings:
+        - id: el-aristotle-physics
+          author: Aristotle
+          title: Physics
+          selection: "Books I-IV (principles, nature and the four causes, motion and the infinite, place, void and time)"
+          hours: 14
+          why: "Aristotle's account of nature, change and causation, the framework that Galileo and Newton argued against; it shows what a science of nature looked like before mathematics took it over."
+          pd:
+            - kind: translation
+              source: archive
+              by: R. P. Hardie and R. K. Gaye
+              url: https://archive.org/details/physica0002rpha
+              download: {url: "https://archive.org/download/physica0002rpha/physica0002rpha_djvu.txt", format: txt, expect: "PHYSICA"}
+          buy:
+            - by: Robin Waterfield (tr.), introduction and notes by David Bostock
+              publisher: Oxford University Press (Oxford World's Classics)
+              year: 2008
+              isbn13: "9780199540280"
+            - title: "Aristotle's Physics: A Guided Study"
+              by: Joe Sachs (tr.)
+              publisher: Rutgers University Press
+              year: 1995
+              isbn13: "9780813521923"
+
+        - id: el-lavoisier-elements
+          author: Antoine Lavoisier
+          title: Elements of Chemistry
+          selection: "Preface and Part I (the formation of gases, the composition of air, combustion, oxygen, the decomposition of water, the new nomenclature)"
+          hours: 10
+          why: "The book that turned chemistry into a quantitative science: careful weighing, the conservation of mass, and a naming system built on elements rather than on phlogiston."
+          pd:
+            - kind: translation
+              source: gutenberg
+              by: Robert Kerr
+              url: https://www.gutenberg.org/ebooks/30775
+              download: {url: "https://www.gutenberg.org/cache/epub/30775/pg30775.txt", format: txt, expect: "Elements of Chemistry"}
+          buy:
+            - by: Robert Kerr (tr.)
+              publisher: Dover Publications
+              year: 1984
+              isbn13: "9780486646244"
+
+        - id: el-einstein-relativity
+          author: Albert Einstein
+          title: "Relativity: The Special and the General Theory"
+          selection: whole
+          hours: 6
+          why: "Einstein's own non-technical explanation of special and general relativity, using little more than school algebra; it shows how the Newtonian picture of space and time was revised."
+          pd:
+            - kind: translation
+              source: gutenberg
+              by: Robert W. Lawson
+              url: https://www.gutenberg.org/ebooks/30155
+              download: {url: "https://www.gutenberg.org/cache/epub/30155/pg30155.txt", format: txt, expect: "Relativity: The Special and General Theory"}
+          buy:
+            - title: "Relativity: The Special and the General Theory (100th anniversary edition)"
+              by: Robert W. Lawson (tr.), commentary by Hanoch Gutfreund and Jürgen Renn
+              publisher: Princeton University Press
+              year: 2015
+              isbn13: "9780691166339"
+    - id: philosophy
+      title: Philosophy
+      blurb: |
+        The arguments the core list's philosophers set off: for and against God,
+        about knowledge and the mind, and about the self.
+      readings:
+        - id: el-anselm-proslogion
+          author: Anselm of Canterbury
+          title: Proslogion (with Gaunilo's reply and Anselm's answer) and Cur Deus Homo
+          selection: "Proslogion (whole); Gaunilo, In Behalf of the Fool; Anselm's Apologetic (reply to Gaunilo); Cur Deus Homo (Books I-II)"
+          hours: 8
+          why: "The ontological argument for God's existence, together with the first objection to it and Anselm's answer, and a sustained piece of medieval reasoning about why the Incarnation was necessary. It shows faith seeking understanding by argument alone."
+          pd:
+            - kind: translation
+              source: archive
+              by: Sidney Norton Deane
+              url: https://archive.org/details/stanselmproslogu010392mbp
+              download: {url: "https://archive.org/download/stanselmproslogu010392mbp/stanselmproslogu010392mbp_djvu.txt", format: txt, expect: "Gaunilon"}
+          buy:
+            - title: "Anselm of Canterbury: The Major Works"
+              by: ed. Brian Davies and G. R. Evans
+              publisher: Oxford University Press (Oxford World's Classics)
+              year: 2008
+              isbn13: "9780199540082"
+            - title: "Anselm: Basic Writings"
+              by: tr. Thomas Williams
+              publisher: Hackett
+              year: 2007
+              isbn13: "9780872208957"
+
+        - id: el-spinoza-theological-political
+          author: Baruch Spinoza
+          title: Theological-Political Treatise and Political Treatise
+          selection: "Theological-Political Treatise: Preface and chapters 1-7, 12-20; Political Treatise: chapters 1-6"
+          hours: 18
+          why: "Spinoza's case for reading Scripture as a historical document and for freedom of thought in a free state, followed by his unfinished analysis of how monarchies and aristocracies can be made stable. A founding text of biblical criticism and of liberal political thought."
+          pd:
+            - kind: translation
+              source: gutenberg
+              by: R. H. M. Elwes
+              url: https://www.gutenberg.org/ebooks/989
+              download: {url: "https://www.gutenberg.org/cache/epub/989/pg989.txt", format: txt, expect: "Theologico-Political Treatise"}
+            - kind: translation
+              source: gutenberg
+              by: R. H. M. Elwes
+              url: https://www.gutenberg.org/ebooks/990
+              download: {url: "https://www.gutenberg.org/cache/epub/990/pg990.txt", format: txt, expect: "Theologico-Political Treatise"}
+            - kind: translation
+              source: gutenberg
+              by: R. H. M. Elwes
+              url: https://www.gutenberg.org/ebooks/991
+              download: {url: "https://www.gutenberg.org/cache/epub/991/pg991.txt", format: txt, expect: "Theological-Political Treatise"}
+            - kind: translation
+              source: gutenberg
+              by: R. H. M. Elwes
+              url: https://www.gutenberg.org/ebooks/992
+              download: {url: "https://www.gutenberg.org/cache/epub/992/pg992.txt", format: txt, expect: "Theological-Political Treatise"}
+            - kind: translation
+              source: archive
+              by: R. H. M. Elwes
+              url: https://archive.org/details/chiefworksofbene01spin
+              download: {url: "https://archive.org/download/chiefworksofbene01spin/chiefworksofbene01spin_djvu.txt", format: txt, expect: "Elwes"}
+          buy:
+            - title: Theological-Political Treatise
+              by: ed. Jonathan Israel; tr. Michael Silverthorne and Jonathan Israel
+              publisher: Cambridge University Press (Cambridge Texts in the History of Philosophy)
+              year: 2007
+              isbn13: "9780521530972"
+              note: Theological-Political Treatise only
+            - title: "Spinoza: Complete Works"
+              by: tr. Samuel Shirley; ed. Michael L. Morgan
+              publisher: Hackett
+              year: 2002
+              isbn13: "9780872206205"
+              note: contains both treatises
+
+        - id: el-locke-essay-understanding
+          author: John Locke
+          title: An Essay Concerning Human Understanding
+          selection: "Epistle to the Reader; Book I ch. 1-2; Book II ch. 1-12, 23, 27; Book IV ch. 1-3, 15"
+          hours: 18
+          why: "The classic statement of empiricism: there are no innate ideas, all knowledge is built from experience, and personal identity rests on consciousness and memory. Most later British philosophy argues with this book."
+          pd:
+            - kind: original
+              source: gutenberg
+              by: John Locke
+              url: https://www.gutenberg.org/ebooks/10615
+              download: {url: "https://www.gutenberg.org/cache/epub/10615/pg10615.txt", format: txt, expect: "Humane Understanding"}
+            - kind: original
+              source: gutenberg
+              by: John Locke
+              url: https://www.gutenberg.org/ebooks/10616
+              download: {url: "https://www.gutenberg.org/cache/epub/10616/pg10616.txt", format: txt, expect: "Humane Understanding"}
+          buy:
+            - by: ed. Roger Woolhouse
+              publisher: Penguin Classics
+              year: 1997
+              isbn13: "9780140434828"
+              note: unabridged
+            - by: abridged and ed. Kenneth P. Winkler
+              publisher: Hackett
+              year: 1996
+              isbn13: "9780872202160"
+              note: abridged; most of the chapters in this selection are included
+
+        - id: el-hume-dialogues-natural-religion
+          author: David Hume
+          title: Dialogues Concerning Natural Religion
+          selection: whole
+          hours: 6
+          why: "Three speakers test the argument from design and the idea of a necessary being, and the problem of evil comes up along the way. It is the most searching early modern critique of natural theology, written as real dialogue."
+          pd:
+            - kind: original
+              source: gutenberg
+              by: David Hume
+              url: https://www.gutenberg.org/ebooks/4583
+              download: {url: "https://www.gutenberg.org/cache/epub/4583/pg4583.txt", format: txt, expect: "Dialogues Concerning Natural Religion"}
+          buy:
+            - title: Dialogues Concerning Natural Religion and Other Writings
+              by: ed. Dorothy Coleman
+              publisher: Cambridge University Press (Cambridge Texts in the History of Philosophy)
+              year: 2007
+              isbn13: "9780521603591"
+            - title: Dialogues Concerning Natural Religion (2nd ed.)
+              by: ed. Richard H. Popkin
+              publisher: Hackett
+              year: 1998
+              isbn13: "9780872204027"
+              note: includes the essays Of the Immortality of the Soul and Of Suicide, and Of Miracles
+
+        - id: el-nietzsche-zarathustra
+          author: Friedrich Nietzsche
+          title: Thus Spoke Zarathustra
+          selection: whole
+          hours: 12
+          why: "Nietzsche's prophetic prose-poem that sets out the death of God, the Übermensch and eternal recurrence. Read it to see the ideas behind his later prose works stated as parable."
+          pd:
+            - kind: translation
+              source: gutenberg
+              by: Thomas Common
+              url: https://www.gutenberg.org/ebooks/1998
+              download: {url: "https://www.gutenberg.org/cache/epub/1998/pg1998.txt", format: txt, expect: "Thus Spake Zarathustra"}
+          buy:
+            - by: tr. Adrian Del Caro; ed. Robert Pippin
+              publisher: Cambridge University Press (Cambridge Texts in the History of Philosophy)
+              year: 2006
+              isbn13: "9780521602617"
+            - by: tr. Walter Kaufmann
+              publisher: Penguin
+              year: 1978
+              isbn13: "9780140047486"
+
+        - id: el-freud-introductory-lectures
+          author: Sigmund Freud
+          title: A General Introduction to Psychoanalysis (Introductory Lectures on Psycho-Analysis)
+          selection: "whole (28 lectures: parapraxes, dreams, general theory of the neuroses)"
+          hours: 18
+          why: "Freud's own course for a general audience, which builds the theory of the unconscious step by step from slips of the tongue and dreams to neurotic symptoms. It is the best single introduction to psychoanalysis in his own words."
+          pd:
+            - kind: translation
+              source: gutenberg
+              by: G. Stanley Hall
+              url: https://www.gutenberg.org/ebooks/38219
+              download: {url: "https://www.gutenberg.org/cache/epub/38219/pg38219.txt", format: txt, expect: "A General Introduction to Psychoanalysis"}
+            - kind: translation
+              source: gutenberg
+              by: Joan Riviere
+              url: https://www.gutenberg.org/ebooks/75810
+              download: {url: "https://www.gutenberg.org/cache/epub/75810/pg75810.txt", format: txt, expect: "Introductory lectures on psycho-analysis"}
+    - id: literature
+      title: Literature
+      blurb: |
+        Satire, the realist novel, and the modernists who came after Dostoevsky.
+      readings:
+        - id: el-swift-gulliver
+          author: Jonathan Swift
+          title: Gulliver's Travels, with A Modest Proposal
+          selection: "Gulliver's Travels, all four parts; A Modest Proposal (1729) alongside"
+          hours: 13
+          why: "Swift's satire on politics, science and human pride, read with his short ironic pamphlet on Irish poverty; together they show how satire works by pushing a premise to its logical end."
+          pd:
+            - kind: original
+              source: gutenberg
+              url: https://www.gutenberg.org/ebooks/829
+              download: {url: "https://www.gutenberg.org/cache/epub/829/pg829.txt", format: txt, expect: "Gulliver's Travels"}
+            - kind: original
+              source: gutenberg
+              url: https://www.gutenberg.org/ebooks/1080
+              download: {url: "https://www.gutenberg.org/cache/epub/1080/pg1080.txt", format: txt, expect: "A Modest Proposal"}
+            - kind: original
+              source: standard-ebooks
+              url: https://standardebooks.org/ebooks/jonathan-swift/gullivers-travels
+          buy:
+            - by: Robert DeMaria Jr. (ed.)
+              publisher: Penguin Classics
+              year: 2003
+              isbn13: "9780141439495"
+              note: Gulliver's Travels only; A Modest Proposal is free on Gutenberg.
+
+        - id: el-eliot-middlemarch
+          author: George Eliot
+          title: Middlemarch
+          selection: whole
+          hours: 35
+          why: "A panoramic novel of a provincial English town around 1830, following several marriages and vocations; the standard example of the realist novel's moral seriousness and psychological depth."
+          pd:
+            - kind: original
+              source: gutenberg
+              url: https://www.gutenberg.org/ebooks/145
+              download: {url: "https://www.gutenberg.org/cache/epub/145/pg145.txt", format: txt, expect: "Middlemarch"}
+            - kind: original
+              source: standard-ebooks
+              url: https://standardebooks.org/ebooks/george-eliot/middlemarch
+          buy:
+            - by: Rosemary Ashton (ed.)
+              publisher: Penguin Classics
+              year: 2003
+              isbn13: "9780141439549"
+
+        - id: el-twain-huck-finn
+          author: Mark Twain
+          title: Adventures of Huckleberry Finn
+          selection: whole
+          hours: 12
+          why: "A boy and an escaped slave travel down the Mississippi; Twain's vernacular narrator and his treatment of race and conscience made it a founding book of American literature."
+          pd:
+            - kind: original
+              source: gutenberg
+              url: https://www.gutenberg.org/ebooks/76
+              download: {url: "https://www.gutenberg.org/cache/epub/76/pg76.txt", format: txt, expect: "Huckleberry Finn"}
+            - kind: original
+              source: standard-ebooks
+              url: https://standardebooks.org/ebooks/mark-twain/the-adventures-of-huckleberry-finn
+          buy:
+            - by: John Seelye (intro.), Guy Cardwell (notes)
+              publisher: Penguin Classics
+              year: 2003
+              isbn13: "9780142437179"
+            - by: Thomas Cooley (ed.)
+              publisher: W. W. Norton (Norton Critical Edition, 3rd ed.)
+              year: 1999
+              isbn13: "9780393966404"
+
+        - id: el-conrad-heart-of-darkness
+          author: Joseph Conrad
+          title: Heart of Darkness
+          selection: whole
+          hours: 4
+          why: "A short novel of a voyage up the Congo River under Belgian colonial rule; read for its framed narration and as the central text in debates about imperialism and its literature."
+          pd:
+            - kind: original
+              source: gutenberg
+              url: https://www.gutenberg.org/ebooks/219
+              download: {url: "https://www.gutenberg.org/cache/epub/219/pg219.txt", format: txt, expect: "Heart of Darkness"}
+            - kind: original
+              source: standard-ebooks
+              url: https://standardebooks.org/ebooks/joseph-conrad/short-fiction
+          buy:
+            - title: Heart of Darkness and The Congo Diary
+              by: Owen Knowles (ed.); Robert Hampson (Congo Diary)
+              publisher: Penguin Classics
+              year: 2007
+              isbn13: "9780141441672"
+
+        - id: el-joyce-dubliners
+          author: James Joyce
+          title: Dubliners
+          selection: whole (fifteen stories, ending with "The Dead")
+          hours: 7
+          why: "Fifteen stories of Dublin life arranged from childhood to maturity; Joyce's plain, exact early style and its moments of sudden recognition shaped the modern short story."
+          pd:
+            - kind: original
+              source: gutenberg
+              url: https://www.gutenberg.org/ebooks/2814
+              download: {url: "https://www.gutenberg.org/cache/epub/2814/pg2814.txt", format: txt, expect: "Dubliners"}
+            - kind: original
+              source: standard-ebooks
+              url: https://standardebooks.org/ebooks/james-joyce/dubliners
+          buy:
+            - by: Terence Brown (intro. and notes)
+              publisher: Penguin Classics
+              year: 1993
+              isbn13: "9780140186475"
+
+        - id: el-yeats-poems
+          author: W. B. Yeats
+          title: Poems (selection)
+          selection: "A selection from the collections published before 1931: early lyrics from Poems (Crossways, The Rose, e.g. 'The Lake Isle of Innisfree'); Responsibilities (1914/1916); The Wild Swans at Coole (1919); Michael Robartes and the Dancer (1921: 'Easter, 1916', 'The Second Coming'); The Tower (1928: 'Sailing to Byzantium', 'Leda and the Swan', 'Among School Children')."
+          hours: 10
+          why: "Yeats moves from Celtic Twilight lyricism to the hard, public poetry of the Irish revolution and old age; these collections hold most of the poems readers know him by."
+          pd:
+            - kind: original
+              source: gutenberg
+              url: https://www.gutenberg.org/ebooks/38877
+              download: {url: "https://www.gutenberg.org/cache/epub/38877/pg38877.txt", format: txt, expect: "Poems"}
+            - kind: original
+              source: gutenberg
+              url: https://www.gutenberg.org/ebooks/36865
+              download: {url: "https://www.gutenberg.org/cache/epub/36865/pg36865.txt", format: txt, expect: "Responsibilities"}
+            - kind: original
+              source: gutenberg
+              url: https://www.gutenberg.org/ebooks/32491
+              download: {url: "https://www.gutenberg.org/cache/epub/32491/pg32491.txt", format: txt, expect: "The Wild Swans at Coole"}
+            - kind: original
+              source: gutenberg
+              url: https://www.gutenberg.org/ebooks/72987
+              download: {url: "https://www.gutenberg.org/cache/epub/72987/pg72987.txt", format: txt, expect: "Michael Robartes and the dancer"}
+            - kind: original
+              source: gutenberg
+              url: https://www.gutenberg.org/ebooks/72985
+              download: {url: "https://www.gutenberg.org/cache/epub/72985/pg72985.txt", format: txt, expect: "The tower"}
+            - kind: original
+              source: standard-ebooks
+              url: https://standardebooks.org/ebooks/w-b-yeats/poetry
+          buy:
+            - title: The Collected Poems of W. B. Yeats (revised 2nd ed.)
+              by: Richard J. Finneran (ed.)
+              publisher: Scribner
+              year: 1996
+              isbn13: "9780684807317"
+              note: Includes the later poems (The Winding Stair, 1933, onward) that are still in US copyright.
+
+        - id: el-faulkner-as-i-lay-dying
+          author: William Faulkner
+          title: As I Lay Dying
+          selection: whole
+          hours: 7
+          why: "A poor Mississippi family carries their mother's coffin to town, told in fifty-nine short monologues by fifteen narrators; a compact way into Faulkner and into modernist multiple-voice narration."
+          pd:
+            - kind: original
+              source: standard-ebooks
+              url: https://standardebooks.org/ebooks/william-faulkner/as-i-lay-dying
+          buy:
+            - title: "As I Lay Dying: The Corrected Text"
+              by: Jesmyn Ward (intro., current printing)
+              publisher: Vintage International
+              year: 1990
+              isbn13: "9780679732259"
+
+        - id: el-oconnor-complete-stories
+          author: Flannery O'Connor
+          title: The Complete Stories
+          selection: "The stories collected in A Good Man Is Hard to Find (1955) and Everything That Rises Must Converge (1965), about nineteen stories; the rest optional"
+          hours: 14
+          why: "Violent, comic Southern Gothic stories in which grace arrives through shock; read for their exact craft and their Catholic moral vision."
+          modern: true
+          buy:
+            - publisher: Farrar, Straus and Giroux
+              year: 1971
+              isbn13: "9780374515362"
+              note: FSG paperback, in print continuously since 1971.
+    - id: asia
+      title: Asia
+      blurb: |
+        India, China and Japan in their own classics: the Upanishads and the
+        Mahabharata, Confucius and the Daoists, the I Ching, two Buddhist
+        scriptures and the Platform Sutra, then Murasaki, Dōgen and Bashō.
+        A first step, not a survey; the parallel reading lists here are long.
+      readings:
+        - id: el-upanishads
+          author: Vedic Hindu scripture
+          title: The Upanishads
+          selection: "The principal Upanishads: Isha, Kena, Katha, Mundaka, Mandukya, Chandogya VI, and Brihadaranyaka I.4, II.4, III-IV (selections)"
+          hours: 14
+          why: "The philosophical core of the Vedic tradition, where the questions of the self (atman) and ultimate reality (brahman) are first worked out in dialogue and verse; later Indian philosophy argues with these texts."
+          pd:
+            - kind: translation
+              source: archive
+              by: F. Max Müller (Sacred Books of the East, vol. 1)
+              url: https://archive.org/details/wg901
+            - kind: translation
+              source: archive
+              by: F. Max Müller (Sacred Books of the East, vol. 15)
+              url: https://archive.org/details/wg915
+            - kind: translation
+              source: gutenberg
+              by: Swami Paramananda
+              url: https://www.gutenberg.org/ebooks/3283
+              download: {url: "https://www.gutenberg.org/cache/epub/3283/pg3283.txt", format: txt, expect: "The Upanishads"}
+          buy:
+            - title: Upaniṣads
+              by: Patrick Olivelle
+              publisher: Oxford University Press (Oxford World's Classics)
+              year: 2008
+              isbn13: "9780199540259"
+            - title: The Principal Upanisads
+              by: S. Radhakrishnan
+              publisher: HarperCollins Publishers India
+              year: 1996
+              isbn13: "9788172231248"
+              note: Sanskrit text with translation and extensive notes.
+
+        - id: el-mahabharata
+          author: Vyasa (traditional)
+          title: The Mahabharata, with the Bhagavad Gita
+          selection: "An abridgement read whole (e.g. Smith), or in Ganguli: Book 1 (Adi) selections, Book 2 (Sabha) the dicing match, the Bhagavad Gita (Book 6, Bhishma Parva, sections 25-42), Book 11 (Stri) and Book 18; plus the Gita whole"
+          hours: 45
+          why: "India's great epic of a dynastic war, a sustained inquiry into dharma when every choice is compromised; the Bhagavad Gita, set on its battlefield, is the most widely read text of Hindu thought."
+          pd:
+            - kind: translation
+              source: gutenberg
+              by: Kisari Mohan Ganguli
+              url: https://www.gutenberg.org/ebooks/15474
+              download: {url: "https://www.gutenberg.org/cache/epub/15474/pg15474.txt", format: txt, expect: "Mahabharata"}
+            - kind: translation
+              source: gutenberg
+              by: Kisari Mohan Ganguli
+              url: https://www.gutenberg.org/ebooks/15475
+              download: {url: "https://www.gutenberg.org/cache/epub/15475/pg15475.txt", format: txt, expect: "Mahabharata"}
+            - kind: translation
+              source: gutenberg
+              by: Edwin Arnold
+              url: https://www.gutenberg.org/ebooks/2388
+              download: {url: "https://www.gutenberg.org/cache/epub/2388/pg2388.txt", format: txt, expect: "Song Celestial"}
+          buy:
+            - title: The Mahabharata
+              by: John D. Smith (abridged translation)
+              publisher: Penguin Classics
+              year: 2009
+              isbn13: "9780140446814"
+            - title: The Bhagavad Gita
+              by: Laurie L. Patton
+              publisher: Penguin Classics
+              year: 2008
+              isbn13: "9780140447903"
+
+        - id: el-analects
+          author: Confucius
+          title: The Analects, with The Great Learning and The Doctrine of the Mean
+          selection: "The Analects whole (20 short books), The Great Learning and The Doctrine of the Mean whole"
+          hours: 12
+          why: "The sayings of Confucius and two short companion texts that, as three of the Four Books, shaped Chinese ethics, education and government for two thousand years: self-cultivation, ritual, and the duties of relationships."
+          pd:
+            - kind: translation
+              source: gutenberg
+              by: James Legge
+              url: https://www.gutenberg.org/ebooks/3330
+              download: {url: "https://www.gutenberg.org/cache/epub/3330/pg3330.txt", format: txt, expect: "Analects of Confucius"}
+            - kind: translation
+              source: wikisource
+              by: James Legge
+              url: https://en.wikisource.org/wiki/The_Chinese_Classics/Volume_1/The_Great_Learning
+            - kind: translation
+              source: wikisource
+              by: James Legge
+              url: https://en.wikisource.org/wiki/The_Chinese_Classics/Volume_1/The_Doctrine_of_the_Mean
+          buy:
+            - title: Analects, with Selections from Traditional Commentaries
+              by: Edward Slingerland
+              publisher: Hackett Publishing
+              year: 2003
+              isbn13: "9780872206359"
+            - title: "The Four Books: The Basic Teachings of the Later Confucian Tradition"
+              by: Daniel K. Gardner
+              publisher: Hackett Publishing
+              year: 2007
+              isbn13: "9780872208261"
+              note: Selections from all Four Books, including The Great Learning and The Doctrine of the Mean whole.
+
+        - id: el-laozi-zhuangzi
+          author: Laozi and Zhuangzi
+          title: Tao Te Ching and Zhuangzi
+          selection: "Tao Te Ching whole (81 short chapters); Zhuangzi Inner Chapters (1-7) and a few Outer chapters (e.g. 17 Autumn Floods, 18 Supreme Happiness)"
+          hours: 14
+          why: "The two founding texts of Daoism: Laozi's terse verses on the Way and non-action, and Zhuangzi's playful, sceptical stories about language, perspective and freedom."
+          pd:
+            - kind: translation
+              source: gutenberg
+              by: James Legge
+              url: https://www.gutenberg.org/ebooks/216
+              download: {url: "https://www.gutenberg.org/cache/epub/216/pg216.txt", format: txt, expect: "Tao Teh King"}
+            - kind: translation
+              source: gutenberg
+              by: Herbert A. Giles
+              url: https://www.gutenberg.org/ebooks/59709
+              download: {url: "https://www.gutenberg.org/cache/epub/59709/pg59709.txt", format: txt, expect: "Chuang Tzu"}
+            - kind: translation
+              source: archive
+              by: James Legge (The Texts of Taoism, Sacred Books of the East, vol. 39)
+              url: https://archive.org/details/wg939
+            - kind: translation
+              source: archive
+              by: James Legge (The Texts of Taoism, Sacred Books of the East, vol. 40)
+              url: https://archive.org/details/wg940
+          buy:
+            - title: Tao Te Ching
+              by: Stephen Addiss and Stanley Lombardo
+              publisher: Hackett Publishing
+              year: 1993
+              isbn13: "9780872202320"
+            - title: The Complete Works of Zhuangzi
+              by: Burton Watson
+              publisher: Columbia University Press
+              year: 2013
+              isbn13: "9780231164740"
+
+        - id: el-i-ching
+          author: Chinese classic (Zhou dynasty, with the Ten Wings)
+          title: The I Ching (Book of Changes)
+          selection: "The introductory material and the first 12 hexagrams with their judgments, images and line texts; dip into the rest and the Great Treatise (Ta Chuan)"
+          hours: 10
+          why: "The oldest of the Chinese classics, a divination manual that grew into a cosmology of change; Confucian and Daoist thinkers both read it as philosophy."
+          pd:
+            - kind: translation
+              source: archive
+              by: James Legge (The Yi King, Sacred Books of the East, vol. 16)
+              url: https://archive.org/details/wg916
+          buy:
+            - title: The I Ching, or Book of Changes
+              by: Richard Wilhelm, rendered into English by Cary F. Baynes
+              publisher: Princeton University Press (Bollingen Series XIX)
+              year: 1967
+              isbn13: "9780691097503"
+              note: Third edition, with a foreword by C. G. Jung.
+
+        - id: el-lotus-sutra
+          author: Mahayana Buddhist scripture
+          title: The Lotus Sutra
+          selection: "Chapters 1-7 and 15-16 (the parables and the eternal Buddha), plus chapter 25 (Avalokiteshvara)"
+          hours: 10
+          why: "The most influential scripture of East Asian Buddhism, teaching through parables that all beings can become buddhas; the basis of the Tiantai/Tendai and Nichiren schools."
+          pd:
+            - kind: translation
+              source: archive
+              by: H. Kern (Sacred Books of the East, vol. 21)
+              url: https://archive.org/details/wg921
+            - kind: translation
+              source: gutenberg
+              by: W. E. Soothill (abridged, from Kumarajiva's Chinese)
+              url: https://www.gutenberg.org/ebooks/79267
+              download: {url: "https://www.gutenberg.org/cache/epub/79267/pg79267.txt", format: txt, expect: "Lotus of the Wonderful Law"}
+          buy:
+            - by: Burton Watson
+              publisher: Columbia University Press
+              year: 1993
+              isbn13: "9780231081610"
+
+        - id: el-diamond-platform-sutras
+          author: Mahayana Buddhist scripture; Huineng
+          title: The Diamond Sutra and The Platform Sutra of the Sixth Patriarch
+          selection: whole (both are short)
+          hours: 5
+          why: "The Diamond Sutra's compressed teaching on emptiness and non-attachment, and the Platform Sutra, the sermon and life story of Huineng, which became the founding text of Chan (Zen) and its doctrine of sudden awakening."
+          pd:
+            - kind: translation
+              source: gutenberg
+              by: William Gemmell
+              url: https://www.gutenberg.org/ebooks/64623
+              download: {url: "https://www.gutenberg.org/cache/epub/64623/pg64623.txt", format: txt, expect: "Diamond Sutra"}
+          buy:
+            - title: "The Diamond Sutra: The Perfection of Wisdom"
+              by: Red Pine
+              publisher: Counterpoint
+              year: 2002
+              isbn13: "9781582432564"
+            - title: The Platform Sutra of the Sixth Patriarch
+              by: Philip B. Yampolsky
+              publisher: Columbia University Press
+              year: 1967
+              isbn13: "9780231083614"
+
+        - id: el-tale-of-genji
+          author: Murasaki Shikibu
+          title: The Tale of Genji
+          selection: "Chapters 1-12 (from Kiritsubo to Suma)"
+          hours: 25
+          why: "An early-eleventh-century prose narrative of the Heian court, often called the first novel, notable for its psychological depth and its sense of the impermanence of things (mono no aware)."
+          pd:
+            - kind: translation
+              source: gutenberg
+              by: Arthur Waley (vol. 1, chapters 1-9)
+              url: https://www.gutenberg.org/ebooks/66057
+              download: {url: "https://www.gutenberg.org/cache/epub/66057/pg66057.txt", format: txt, expect: "The tale of Genji"}
+            - kind: translation
+              source: gutenberg
+              by: Arthur Waley (vol. 2, The Sacred Tree, chapters 10-17)
+              url: https://www.gutenberg.org/ebooks/67111
+              download: {url: "https://www.gutenberg.org/cache/epub/67111/pg67111.txt", format: txt, expect: "The sacred tree"}
+            - kind: translation
+              source: gutenberg
+              by: Suematsu Kenchō (1882 partial translation, in Japanese Literature, ed. Epiphanius Wilson)
+              url: https://www.gutenberg.org/ebooks/19264
+              download: {url: "https://www.gutenberg.org/cache/epub/19264/pg19264.txt", format: txt, expect: "Genji Monogatari"}
+          buy:
+            - by: Royall Tyler
+              publisher: Penguin Classics
+              year: 2003
+              isbn13: "9780142437148"
+            - by: Dennis Washburn
+              publisher: W. W. Norton
+              year: 2015
+              isbn13: "9780393047875"
+
+        - id: el-shobogenzo
+          author: Dōgen
+          title: Shōbōgenzō (Treasury of the True Dharma Eye)
+          selection: "Three fascicles: Bendōwa, Genjōkōan, Uji"
+          hours: 6
+          why: "Essays by the thirteenth-century founder of Japanese Soto Zen on practice, enlightenment and time; dense and paradoxical, and among the most original philosophical writing in Japanese."
+          buy:
+            - title: "Shōbōgenzō: Zen Essays by Dōgen"
+              by: Thomas Cleary
+              publisher: University of Hawaii Press
+              year: 1986
+              isbn13: "9780824810146"
+              note: Has Genjōkōan and Uji; Tanahashi's complete translation has all three.
+            - title: "Treasury of the True Dharma Eye: Zen Master Dogen's Shobo Genzo"
+              by: Kazuaki Tanahashi (editor)
+              publisher: Shambhala Publications
+              year: 2013
+              isbn13: "9781590309353"
+              note: Complete translation in two volumes.
+
+        - id: el-narrow-road
+          author: Matsuo Bashō
+          title: The Narrow Road to the Deep North
+          selection: whole
+          hours: 3
+          why: "Bashō's 1689 travel journal of prose and haiku through northern Japan, the classic of the haibun form and a meditation on travel, impermanence and poetic tradition."
+          buy:
+            - title: The Narrow Road to the Deep North and Other Travel Sketches
+              by: Nobuyuki Yuasa
+              publisher: Penguin Classics
+              year: 1966
+              isbn13: "9780140441857"
+            - title: Narrow Road to the Interior and Other Writings
+              by: Sam Hamill
+              publisher: Shambhala Publications (Shambhala Classics)
+              year: 2000
+              isbn13: "9781570627163"

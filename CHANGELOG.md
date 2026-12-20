@@ -40,7 +40,10 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
   readings that match. `build_curriculum.py` now also writes `web/data/curriculum.json`; the home page
   has a Curriculum card.
 - Curriculum `electives`: shelves of readings outside the schedule, validated like every other reading
-  but with no week numbers (`scripts/build_curriculum.py`).
+  but with no week numbers (`scripts/build_curriculum.py`). 27 electives on four shelves (science,
+  philosophy, literature, Asia), and Ptolemy's *Almagest*, Archimedes and Newton's *Principia* in the
+  quadrivium strand: 30 works from a great-books shelf photograph that the plan did not yet cover. The
+  95-week schedule is unchanged (`docs/DECISIONS.md` #12).
 - Deploys to Vercel (`vercel.json`, `scripts/vercel-build.sh`) at `paideia-padj.vercel.app`, with
   security headers; every page carries `<meta name="build-commit">` for the CI `live` check. `./test.sh`
   gains a `deploy-build` step, and its `shell` step now lints `scripts/*.sh` too (`docs/DECISIONS.md` #11).
