@@ -27,7 +27,7 @@ draws it. No server, no database, no front-end build step, no framework.
 make init     # .venv + dependencies
 make data     # build web/data/ and web/essays/ from data/curated/ and essays/
 make serve    # http://localhost:8000/
-make test     # 37 contract tests
+make test     # 39 contract tests
 make texts    # download the curriculum's free texts into data/raw/texts/ (network)
 ```
 
@@ -56,8 +56,9 @@ with anything other than exactly one correct answer, and — the pedagogical one
 **any option that does not explain itself**, because a quiz that tells you only
 that you were wrong costs attention and returns nothing.
 
-CI runs the build before deploying, so a bad commit fails the deploy rather than
-publishing. `tests/test_build.py` includes three tests that feed deliberately
+Vercel builds and serves the site (`scripts/vercel-build.sh`) at
+<https://paideia-padj.vercel.app>, and holds production until CI's `tests` job is green,
+so a bad commit fails the deploy rather than publishing. `tests/test_build.py` includes three tests that feed deliberately
 broken YAML to the validators and assert they bite.
 
 ## Editorial position

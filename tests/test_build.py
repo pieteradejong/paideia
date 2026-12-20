@@ -336,6 +336,29 @@ class BuildRefuses(unittest.TestCase):
         self.refuse_curriculum(src.replace("    weeks: 28\n", "    weeks: 40\n", 1), "fix the hours or the weeks")
 
 
+class CurriculumPage(unittest.TestCase):
+    """curriculum.js reads these fields; the build must write them."""
+
+    def test_the_tab_gets_weeks_counts_and_materials(self):
+        build_once()
+        data = json.loads((DATA / "curriculum.json").read_text(encoding="utf-8"))
+        for key in ("intro", "position", "total_weeks", "hours_per_week", "counts", "strands", "stages", "electives"):
+            self.assertIn(key, data)
+        scheduled = [r for st in data["stages"] for u in st["units"] for r in u["readings"]]
+        self.assertEqual(len(scheduled) + sum(len(s["readings"]) for s in data["strands"]), data["counts"]["readings"])
+        self.assertTrue(all(r["when"].startswith("Week") for r in scheduled))
+        shelved = [r for sh in data["electives"]["shelves"] for r in sh["readings"]]
+        self.assertEqual(len(shelved), data["counts"]["electives"])
+        self.assertTrue(all("when" not in r for r in shelved), "electives have no week numbers")
+        for r in scheduled + shelved:
+            self.assertTrue(r["free"] or r["buy"] or r["site"], f"{r['id']} shows no materials")
+            for f in r["free"]:
+                self.assertTrue(f["url"].startswith("https://"), r["id"])
+
+    def test_the_tab_is_in_the_header(self):
+        self.assertIn('"curriculum.html"', (WEB / "js" / "shell.js").read_text(encoding="utf-8"))
+
+
 class CurriculumDoc(unittest.TestCase):
     """docs/curriculum.md is generated and committed; it must be what the YAML builds."""
 

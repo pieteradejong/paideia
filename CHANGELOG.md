@@ -4,6 +4,10 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Removed
+
+- The GitHub Pages workflow (`pages.yml`): Vercel serves the site instead (`docs/DECISIONS.md` #11).
+
 ### Fixed
 
 - CI is green again (red since 2026-10-27): `configure-pages` failed because Pages is off while the
@@ -11,6 +15,9 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
   still builds and tests, now through `./init.sh` and `./test.sh --ci` on `ubuntu-24.04` (D108).
 
 ### Changed
+
+- CI is `.github/workflows/ci.yml`: a `tests` job (`./init.sh`, `./test.sh --ci`) that Vercel's Deployment
+  Checks wait for, and a `live` job after each production deploy (`docs/DECISIONS.md` #11).
 
 - Python 3.14 → 3.15, locally (`init.sh` prefers `python3.15`) and in CI (`pages.yml`). Homebrew had
   removed 3.14, leaving `.venv/` broken; the pinned packages are unchanged and the build output, tests
@@ -27,6 +34,16 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
   below 3.11 until that line settles (`docs/DECISIONS.md` #6). The build output is unchanged.
 
 ### Added
+
+- **Curriculum tab** (`curriculum.html`): the reading plan as a page in the site, with jump links to
+  each stage, the strands and the editorial position, and a filter that narrows every section to the
+  readings that match. `build_curriculum.py` now also writes `web/data/curriculum.json`; the home page
+  has a Curriculum card.
+- Curriculum `electives`: shelves of readings outside the schedule, validated like every other reading
+  but with no week numbers (`scripts/build_curriculum.py`).
+- Deploys to Vercel (`vercel.json`, `scripts/vercel-build.sh`) at `paideia-padj.vercel.app`, with
+  security headers; every page carries `<meta name="build-commit">` for the CI `live` check. `./test.sh`
+  gains a `deploy-build` step, and its `shell` step now lints `scripts/*.sh` too (`docs/DECISIONS.md` #11).
 
 - **Curriculum** (`docs/curriculum.md`): a staged classical-education reading plan, 75 readings in six
   stages (Foundations, Greece, Rome, late antiquity and the Middle Ages, Renaissance and early modern,

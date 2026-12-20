@@ -44,8 +44,9 @@ data/curated/curriculum.yaml ──► build_curriculum.py ──► docs/curric
                              └─► fetch_texts.py      ──► data/raw/texts/ (gitignored)
 ```
 
-- `web/data/` and `web/essays/` are **generated and gitignored**. CI rebuilds them
-  before deploying, which is why the workflow cannot be a plain Pages deploy.
+- `web/data/` and `web/essays/` are **generated and gitignored**. Vercel rebuilds them on every
+  deploy (`scripts/vercel-build.sh` → `dist/`, each page stamped with `<meta name="build-commit">`);
+  production waits for CI's `tests` job (`docs/DECISIONS.md` #11).
 - `web/js/shell.js` calls `shell()` at module scope, so *importing anything from
   it* installs the header, tabs and theme toggle. Every view imports from it.
 - Each view is one module and one near-empty HTML file. Page-specific CSS is

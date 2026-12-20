@@ -9,6 +9,7 @@ export const TABS = [
   { href: "learn.html",    label: "Learn" },
   { href: "language.html", label: "Language" },
   { href: "reader.html",   label: "Read" },
+  { href: "curriculum.html", label: "Curriculum" },
   { href: "essays.html",   label: "Essays" },
 ];
 

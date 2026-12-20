@@ -40,3 +40,7 @@ logs/
 .vscode/
 .idea/
 *.swp
+
+# Vercel: the deploy build (scripts/vercel-build.sh) and the CLI link.
+dist/
+.vercel/

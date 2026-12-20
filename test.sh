@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # test.sh — every check in one place. Exit 0 = all green = safe to commit.
-# Mirrors .github/workflows/pages.yml (build, then test); `./run.sh test` runs this.
+# Mirrors .github/workflows/ci.yml (build, then test); `./run.sh test` runs this.
 #   ./test.sh            compile, build web/data/ + web/essays/ from the curated sources, contract tests
 #   ./test.sh --quick    compile and contract tests only (uses the existing build output)
 #   ./test.sh --fetch    also `make fetch` and check every curriculum link (network)
@@ -48,10 +48,10 @@ run_step() {
 }
 skip_step() { printf '%b▶ %s — skipped (%s)%b\n' "$YELLOW" "$1" "$2" "$RESET"; record "$1" "SKIP: $2" 0; }
 
-# The venv runs the Python CI uses (.github/workflows/pages.yml), with the pinned packages.
+# The venv runs the Python CI uses (.github/workflows/ci.yml), with the pinned packages.
 check_python() {
     local want
-    want="$(sed -nE "s/^[[:space:]]*python-version:[[:space:]]*'?([0-9.]+)'?.*/\1/p" .github/workflows/pages.yml)"
+    want="$(sed -nE "s/^[[:space:]]*python-version:[[:space:]]*'?([0-9.]+)'?.*/\1/p" .github/workflows/ci.yml)"
     "$PY" -c "import sys; v='%d.%d' % sys.version_info[:2]; assert v == '$want', (v, '$want'); print(sys.version.split()[0])" || return 1
     "$PY" -m pip check
 }
@@ -92,8 +92,8 @@ check_secrets() {
 }
 check_shell() {
     local f rc=0
-    for f in ./*.sh; do bash -n "$f" || rc=1; /bin/bash -n "$f" || rc=1; done
-    if command -v shellcheck >/dev/null 2>&1; then shellcheck -S warning ./*.sh || rc=1
+    for f in ./*.sh scripts/*.sh; do bash -n "$f" || rc=1; /bin/bash -n "$f" || rc=1; done
+    if command -v shellcheck >/dev/null 2>&1; then shellcheck -S warning ./*.sh scripts/*.sh || rc=1
     else echo "shellcheck not installed — syntax-checked only (brew install shellcheck)"; fi
     return $rc
 }
@@ -152,6 +152,25 @@ check_reproducible() {
     echo "$(wc -l < "$LOG_DIR/build1.sha" | tr -d ' ') generated files identical across two builds"
 }
 
+# What Vercel runs (scripts/vercel-build.sh): dist/ holds every page, each stamped with the
+# commit for the CI `live` job, and the build leaves the tracked tree untouched.
+check_deploy_build() {
+    local sha=0123456789abcdef0123456789abcdef01234567 pages stamped
+    local before after
+    before=$(git ls-files -z web | xargs -0 shasum -a 256)
+    ./scripts/vercel-build.sh --help > /dev/null || { echo "--help should exit 0"; return 1; }
+    if ./scripts/vercel-build.sh --nope > /dev/null 2>&1; then echo "an unknown flag should fail"; return 1; fi
+    VERCEL_GIT_COMMIT_SHA=$sha ./scripts/vercel-build.sh > "$LOG_DIR/vercel-build.log" 2>&1 \
+        || { tail -20 "$LOG_DIR/vercel-build.log"; return 1; }
+    pages=$(find dist -name '*.html' | wc -l | tr -d ' ')
+    stamped=$(grep -rl "<meta name=\"build-commit\" content=\"$sha\">" dist --include='*.html' | wc -l | tr -d ' ')
+    [ "$pages" -gt 0 ] && [ "$pages" = "$stamped" ] || { echo "$stamped of $pages pages stamped"; return 1; }
+    [ -f dist/data/curriculum.json ] || { echo "dist/data/curriculum.json missing"; return 1; }
+    after=$(git ls-files -z web | xargs -0 shasum -a 256)
+    [ "$before" = "$after" ] || { echo "the deploy build changed tracked files in web/"; return 1; }
+    echo "dist/: $pages pages, all stamped; web/ unchanged"
+}
+
 run_step python  check_python
 run_step pins    check_pins
 run_step secrets check_secrets
@@ -170,6 +189,7 @@ else
     run_step reproducible check_reproducible
 fi
 run_step unit make test
+if [ "$QUICK" -eq 1 ]; then skip_step deploy-build "--quick"; else run_step deploy-build check_deploy_build; fi
 
 GATE="$HOME/dev/dotfiles/security/gate.sh"
 if [ "$CI_MODE" -eq 1 ]; then skip_step gate "--ci (CI runs the gate in its security job)"

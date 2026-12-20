@@ -202,3 +202,25 @@ a Perseus-side outage. The 23 URNs were instead confirmed against the Perseus `c
 `canonical-latinLit` catalogues on GitHub (each `__cts__.xml` names the expected work); Sappho's
 `tlg0009.tlg001` was not there and its Scaife link was dropped. Scaife pages: Verified NOT YET until
 the check is re-run (`TODO.md`).
+
+## 11. Vercel serves the site, not GitHub Pages
+**Date:** 2026-12-20
+**Context:** Pieter asked for the curriculum in the site, the site deployed, and the repo public.
+Pages was blocked while the repo was private (#2); once public, the old `pages.yml` would have
+started publishing by itself. Every other web project here deploys to Vercel through one pipeline
+(`dotfiles/docs/deploy-pipeline.md`): Deployment Checks hold production until CI is green, and a
+`live` job confirms production serves the pushed commit.
+**Decision:** Vercel builds the site (`scripts/vercel-build.sh`: its own `python3`, the three
+build-time packages pinned in `requirements.txt`, WeasyPrint left out) into `dist/`, stamps
+`<meta name="build-commit">` into every page, and serves it with security headers (`vercel.json`).
+`pages.yml` is removed; `ci.yml` has the `tests` job the Deployment Checks name and the `live`
+job. The project is `paideia-padj`, because `paideia.vercel.app` is someone else's site. This
+replaces the Pages deploy in #2.
+Rejected: GitHub Pages once public (a second deploy path with no Deployment Checks, no live check,
+and a free-plan site that a later visibility change takes down without retracting). Rejected:
+building in GitHub Actions and uploading with `vercel deploy --prebuilt` (the build needs nothing
+Vercel's image lacks, so a deploy token in GitHub would buy nothing).
+**Verified:** NOT YET on Vercel. Locally, 2026-12-20: `./test.sh` `deploy-build` step → every page in
+`dist/` stamped, `web/` unchanged; `vercel-project init --name paideia-padj --dry-run` plans the
+project, Git connection and the three Deployment Checks; `curl https://paideia.vercel.app/` → 200 with
+another site's title, `paideia-padj.vercel.app` → 404 (free).

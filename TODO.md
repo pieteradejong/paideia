@@ -14,11 +14,11 @@ record is `docs/worklog.md`.
 - [ ] 2026-10-21 — Latin core 100: add `description`, `examples` and `core` with their validation and `BuildRefuses` tests, then write the 100 entries (`docs/language-course.md` § Reference goals).
 - [x] 2026-10-21 — `test.sh` checks no JavaScript: add `node --check web/js/*.js`, then a headless smoke test that each page loads its JSON with no console errors; Python lint (ruff) to follow.
 - [ ] 2026-10-21 — Move Markdown to the 3.11 line once it has gone two weeks without a patch release; check the WeasyPrint 70 PDF by eye (`docs/DECISIONS.md` #6).
-- [ ] 2026-10-11 — Pages deploy blocked while the repo is private: make it public or split the workflow (`docs/DECISIONS.md` #2).
+- [x] 2026-10-11 — Pages deploy blocked while the repo is private: make it public or split the workflow (`docs/DECISIONS.md` #2).
 - [ ] 2026-10-27 — Remaining from the JavaScript item above (`js` step done 2026-10-27): a headless smoke test that each page loads its JSON with no console errors, and Python lint (ruff, a new dev dependency).
-- [ ] 2026-10-27 — Make CI run `./test.sh --ci` instead of the separate Build and Test steps in `.github/workflows/pages.yml`, so CI gets `pins`, `js`, `links` and `reproducible` too (the runner has Node).
+- [x] 2026-10-27 — Make CI run `./test.sh --ci` instead of the separate Build and Test steps in `.github/workflows/pages.yml`, so CI gets `pins`, `js`, `links` and `reproducible` too (the runner has Node).
 - [x] 2026-10-27 — Commit the test.sh steps, CHANGELOG, CLAUDE.md and TODO changes, after Pieter confirms (CHANGELOG.md [Unreleased]).
-- [ ] 2026-10-27 — Until Pages works, gate the `configure-pages`/deploy steps on `github.event.repository.private == false`, so CI goes red only when the build or tests fail (`docs/worklog.md` 2026-10-27; the 2026-10-11 item is the real fix).
+- [x] 2026-10-27 — Until Pages works, gate the `configure-pages`/deploy steps on `github.event.repository.private == false`, so CI goes red only when the build or tests fail (`docs/worklog.md` 2026-10-27; the 2026-10-11 item is the real fix).
 - [x] 2026-11-16 — Confirm the first CI run on Python 3.15 is green after the next push (`docs/DECISIONS.md` #7, Verified NOT YET for the runner).
 - [ ] 2026-11-16 — Decide whether the curriculum gets a Curriculum tab in the site (`docs/DECISIONS.md` #8; markdown only for now).
 - [ ] 2026-11-16 — Quadrivium music is thin: no public-domain English Boethius *De institutione musica* found on Gutenberg; find a source or a buyable edition with a verified ISBN (`data/curated/curriculum.yaml` strand `quadrivium`).
@@ -26,3 +26,4 @@ record is `docs/worklog.md`.
 - [ ] 2026-11-16 — Have a classicist read `docs/curriculum.md` for selections and hour estimates; the hours are one person's estimates and set every week number (`docs/DECISIONS.md` #8).
 - [ ] 2026-11-16 — Re-run `python3 scripts/fetch_texts.py --check-links` once Perseus answers again; 23 Scaife links failed TLS during an outage (URNs verified via GitHub instead; `docs/DECISIONS.md` #10).
 - [ ] 2026-12-20 — Add the great-books shelf from Pieter's photo: Ptolemy, Archimedes and Newton to the quadrivium strand, the rest (science, philosophy, literature, Asia) as an `electives` section without week numbers. Plan drafted, waiting for Pieter's go-ahead on electives versus core (`data/curated/curriculum.yaml`).
+- [ ] 2026-12-20 — Text under 12-13 px in the older tabs (header tagline, card counts, rail labels at 11 px) is below `design-guidelines.md` § Size; the Curriculum tab meets it. Raise the shared sizes in `web/css/site.css`.

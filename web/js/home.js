@@ -3,9 +3,9 @@
 
 import { load, esc } from "./shell.js";
 
-const [timeline, lessons, readings, essays, latin, greek] = await Promise.all(
+const [timeline, lessons, readings, essays, latin, greek, curriculum] = await Promise.all(
   ["timeline.json", "lessons.json", "readings.json", "essays.json",
-   "language-latin.json", "language-greek.json"].map(load)
+   "language-latin.json", "language-greek.json", "curriculum.json"].map(load)
 );
 
 const dated = timeline.eras.length + timeline.people.length +
@@ -40,6 +40,13 @@ const CARDS = [
     blurb: "Greek and Latin beside a plain modern English rendering, line for line, with the " +
            "commentary in the margin and the English words that descend from each passage.",
     count: `${readings.passages.length} passages · ${lines} lines`,
+  },
+  {
+    href: "curriculum.html", title: "Curriculum",
+    blurb: "A whole classical education as a reading plan, Homer to Nietzsche, with Latin and Greek, " +
+           "logic, rhetoric and mathematics alongside. Every reading names a free text or an edition to buy.",
+    count: `${curriculum.counts.readings} readings · ${curriculum.total_weeks} weeks` +
+           (curriculum.counts.electives ? ` · ${curriculum.counts.electives} electives` : ""),
   },
   {
     href: "essays.html", title: "Essays",

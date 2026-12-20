@@ -1,0 +1,54 @@
+# Test every push; check production after every Vercel deploy.
+#
+# Vercel builds and serves the site (vercel.json, scripts/vercel-build.sh; docs/DECISIONS.md #12).
+# This workflow is the gate in front of it: Vercel's Deployment Checks hold the production alias
+# until the job named `tests` (and security.yml's jobs) are green.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # Vercel reports each deploy back here; only the `live` job runs on it.
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Named `tests` on purpose: the Deployment Checks match it by name
+  # (dotfiles/docs/deploy-pipeline.md §2). ./test.sh builds web/data/ and web/essays/ from the
+  # curated sources, checks the build is reproducible and runs the contract tests; --ci leaves
+  # the security gate to security.yml.
+  tests:
+    if: github.event_name != 'deployment_status'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.15'
+          cache: pip
+
+      - name: Set up
+        run: ./init.sh
+
+      - name: Build and test
+        run: ./test.sh --ci
+
+  # Production serves the commit just deployed: polls for <meta name="build-commit">
+  # (scripts/vercel-build.sh; dotfiles/docs/deploy-pipeline.md §3). Runs only on a successful
+  # production deployment_status, or by hand.
+  live:
+    uses: pieteradejong/dotfiles/.github/workflows/vercel-live-reusable.yml@main
+    with:
+      site_url: https://paideia-padj.vercel.app

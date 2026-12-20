@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""data/curated/curriculum.yaml -> docs/curriculum.md
+"""data/curated/curriculum.yaml -> docs/curriculum.md and web/data/curriculum.json
 
 The curriculum is a reading plan, so the things that can be wrong with it are
 the things that make a reading plan useless at the moment you sit down to read:
@@ -12,7 +12,10 @@ hours a week the adult pace assumes, and each reading carries an hour estimate,
 so the schedule is the running total. Change an estimate and every later week
 moves with it.
 
-    python3 scripts/build_curriculum.py          # validate, write docs/curriculum.md
+Electives are readings outside the schedule: grouped in shelves, validated like
+every other reading, but given no week numbers and not counted in a stage.
+
+    python3 scripts/build_curriculum.py          # validate, write docs/curriculum.md + web/data/curriculum.json
     python3 scripts/build_curriculum.py --check  # validate only, write nothing
 """
 
@@ -23,7 +26,7 @@ import math
 import re
 from pathlib import Path
 
-from common import ROOT, BuildError, load_yaml, run
+from common import ROOT, BuildError, load_yaml, report, run, write_json
 
 DOC = ROOT / "docs" / "curriculum.md"
 ESSAYS = ROOT / "essays"
@@ -153,7 +156,7 @@ def validate(src: dict) -> dict:
         raise BuildError("meta/adult/reading_hours_per_week must be a positive number")
     seen: set[str] = set()
     targets = site_targets()
-    counts = {"strands": 0, "stages": 0, "units": 0, "readings": 0}
+    counts = {"strands": 0, "stages": 0, "units": 0, "readings": 0, "electives": 0}
 
     strand_ids = set()
     for strand in src["strands"]:
@@ -199,6 +202,24 @@ def validate(src: dict) -> dict:
         counts["stages"] += 1
     if years != CYCLE_YEARS:
         raise BuildError(f"stages: no stage covers cycle year(s) {sorted(CYCLE_YEARS - years)}")
+
+    electives = src.get("electives")
+    if electives is not None:
+        if not str(electives.get("blurb", "")).strip():
+            raise BuildError("electives: needs a blurb saying what the shelves are for")
+        shelf_ids = set()
+        for shelf in electives.get("shelves", []):
+            where = f"electives/{shelf.get('id')}"
+            if not ID.match(str(shelf.get("id", ""))) or shelf["id"] in shelf_ids:
+                raise BuildError(f"{where}: shelf id missing, malformed or duplicated")
+            shelf_ids.add(shelf["id"])
+            if not str(shelf.get("title", "")).strip() or not shelf.get("readings"):
+                raise BuildError(f"{where}: a shelf needs a title and at least one reading")
+            for reading in shelf["readings"]:
+                check_reading(where, reading, seen, targets)
+                counts["electives"] += 1
+        if not shelf_ids:
+            raise BuildError("electives: no shelves")
     return counts
 
 
@@ -223,9 +244,14 @@ def downloads(reading: dict) -> list[tuple[dict, str]]:
     return out
 
 
+def elective_readings(src: dict) -> list[dict]:
+    return [r for sh in (src.get("electives") or {}).get("shelves", []) for r in sh["readings"]]
+
+
 def all_readings(src: dict) -> list[dict]:
     every = [r for s in src["strands"] for r in s["readings"]]
-    return every + [r for st in src["stages"] for u in st["units"] for r in u["readings"]]
+    every += [r for st in src["stages"] for u in st["units"] for r in u["readings"]]
+    return every + elective_readings(src)
 
 
 def materials(reading: dict) -> list[str]:
@@ -278,7 +304,8 @@ def render(src: dict, counts: dict) -> str:
         "",
         meta["intro"].strip(),
         "",
-        f"{counts['readings']} readings in {counts['stages']} stages and {counts['strands']} strands. "
+        f"{counts['readings']} readings in {counts['stages']} stages and {counts['strands']} strands"
+        + (f", and {counts['electives']} electives outside the schedule. " if counts["electives"] else ". ") +
         "Every reading has a free public-domain text, an edition to buy, or a page in "
         "this site; `make texts` downloads the free texts into `data/raw/texts/`.",
         "",
@@ -332,6 +359,17 @@ def render(src: dict, counts: dict) -> str:
             out.append("")
         offset += stage["weeks"]
 
+    electives = src.get("electives")
+    if electives:
+        out += ["## Electives", "", electives["blurb"].strip(), ""]
+        for shelf in electives["shelves"]:
+            out += [f"### {shelf['title']}", ""]
+            if shelf.get("blurb"):
+                out += [shelf["blurb"].strip(), ""]
+            for reading in shelf["readings"]:
+                out += reading_block(reading)
+            out.append("")
+
     out += ["## Shopping list", "",
             "Every edition named above, once each, in course order.", ""]
     seen = set()
@@ -348,6 +386,65 @@ def render(src: dict, counts: dict) -> str:
     return "\n".join(out)
 
 
+# -- the site's Curriculum tab -------------------------------------------------
+
+def reading_json(reading: dict, when: str | None = None) -> dict:
+    """What curriculum.js shows for a reading: the same facts as the markdown, with
+    links already labelled and the download plumbing left out."""
+    out = {k: reading[k] for k in ("id", "author", "title", "selection", "hours")}
+    if when:
+        out["when"] = when
+    if reading.get("why"):
+        out["why"] = reading["why"].strip()
+    if reading.get("modern"):
+        out["modern"] = True
+    out["free"] = [{"label": SOURCES[p["source"]] if p["source"] != "web" else (p.get("by") or "web"),
+                    "by": p.get("by") if p["source"] != "web" else None,
+                    "kind": p["kind"], "url": p["url"]} for p in reading.get("pd", [])]
+    out["buy"] = [{k: b[k] for k in ("title", "by", "publisher", "year", "isbn13", "note") if b.get(k)}
+                  for b in reading.get("buy", [])]
+    if reading.get("young"):
+        out["young"] = reading["young"]["note"].strip()
+    out["site"] = list(reading.get("paideia", []))
+    return out
+
+
+def site_json(src: dict, counts: dict) -> dict:
+    meta = src["meta"]
+    hpw = meta["adult"]["reading_hours_per_week"]
+    stages, offset = [], 0
+    for stage in src["stages"]:
+        elapsed, units = 0.0, []
+        for unit in stage["units"]:
+            readings = []
+            for reading in unit["readings"]:
+                readings.append(reading_json(reading, weeks_label(elapsed, elapsed + reading["hours"], hpw, offset)))
+                elapsed += reading["hours"]
+            units.append({"id": unit["id"], "title": unit["title"], "readings": readings})
+        stages.append({"id": stage["id"], "title": stage["title"], "blurb": stage["blurb"].strip(),
+                       "weeks": stage["weeks"], "hours": stage["hours"],
+                       "young_year": stage["young"]["year"], "young": stage["young"]["note"].strip(),
+                       "units": units})
+        offset += stage["weeks"]
+    electives = src.get("electives") or {}
+    return {
+        "intro": meta["intro"].strip(),
+        "position": meta["position"].strip(),
+        "hours_per_week": hpw,
+        "weeks_per_year": meta["adult"]["weeks_per_year"],
+        "total_weeks": offset,
+        "counts": counts,
+        "strands": [{"id": s["id"], "title": s["title"], "blurb": s["blurb"].strip(),
+                     "readings": [reading_json(r) for r in s["readings"]]} for s in src["strands"]],
+        "stages": stages,
+        "electives": {"blurb": str(electives.get("blurb", "")).strip(),
+                      "shelves": [{"id": sh["id"], "title": sh["title"],
+                                   "blurb": str(sh.get("blurb", "")).strip(),
+                                   "readings": [reading_json(r) for r in sh["readings"]]}
+                                  for sh in electives.get("shelves", [])]},
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="validate only")
@@ -361,6 +458,7 @@ def main() -> None:
     size = DOC.stat().st_size
     detail = ", ".join(f"{v} {k}" for k, v in counts.items())
     print(f"  {DOC.relative_to(ROOT)}  {size / 1024:.0f} KB  ({detail})")
+    report(write_json("curriculum.json", site_json(src, counts)), **counts)
 
 
 if __name__ == "__main__":
