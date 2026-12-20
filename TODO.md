@@ -19,7 +19,7 @@ record is `docs/worklog.md`.
 - [ ] 2026-10-27 — Make CI run `./test.sh --ci` instead of the separate Build and Test steps in `.github/workflows/pages.yml`, so CI gets `pins`, `js`, `links` and `reproducible` too (the runner has Node).
 - [x] 2026-10-27 — Commit the test.sh steps, CHANGELOG, CLAUDE.md and TODO changes, after Pieter confirms (CHANGELOG.md [Unreleased]).
 - [ ] 2026-10-27 — Until Pages works, gate the `configure-pages`/deploy steps on `github.event.repository.private == false`, so CI goes red only when the build or tests fail (`docs/worklog.md` 2026-10-27; the 2026-10-11 item is the real fix).
-- [ ] 2026-11-16 — Confirm the first CI run on Python 3.15 is green after the next push (`docs/DECISIONS.md` #7, Verified NOT YET for the runner).
+- [x] 2026-11-16 — Confirm the first CI run on Python 3.15 is green after the next push (`docs/DECISIONS.md` #7, Verified NOT YET for the runner).
 - [ ] 2026-11-16 — Decide whether the curriculum gets a Curriculum tab in the site (`docs/DECISIONS.md` #8; markdown only for now).
 - [ ] 2026-11-16 — Quadrivium music is thin: no public-domain English Boethius *De institutione musica* found on Gutenberg; find a source or a buyable edition with a verified ISBN (`data/curated/curriculum.yaml` strand `quadrivium`).
 - [ ] 2026-11-16 — Aristophanes *Four Plays* (Plume, 9780452007178) may be print-on-demand; confirm or name a confirmed alternative (`docs/DECISIONS.md` #9).

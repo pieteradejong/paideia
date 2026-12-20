@@ -137,8 +137,8 @@ and the move would only be postponed). The 3.15 line is about six weeks old (3.1
 **Verified:** 2026-11-16. `./init.sh` → `creating .venv/ with python3.15`; `pip check` clean;
 `./test.sh` → python, pins, secrets, shell, compile, js, links, build, reproducible, unit all PASS;
 `make pdf` renders the essay PDF under WeasyPrint 70.0 / cffi 2.1.1 and its first page was checked by
-eye (headings, italics, typographic quotes intact). CI on 3.15 not yet run: Verified NOT YET for the
-GitHub runner until the next push (`TODO.md`).
+eye (headings, italics, typographic quotes intact). GitHub runner: verified 2026-12-20,
+run 50623569499 green on CPython 3.15.2.
 
 ## 8. The curriculum is YAML that generates a committed markdown file
 **Date:** 2026-11-16
