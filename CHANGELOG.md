@@ -21,6 +21,8 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ### Changed
 
+- `.python-version` pins 3.15 for tools that read it, matching CI and `init.sh` (`docs/DECISIONS.md` #7).
+
 - CI is `.github/workflows/ci.yml`: a `tests` job (`./init.sh`, `./test.sh --ci`) that Vercel's Deployment
   Checks wait for, and a `live` job after each production deploy (`docs/DECISIONS.md` #11).
 

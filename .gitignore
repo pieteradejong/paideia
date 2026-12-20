@@ -7,6 +7,7 @@
 
 # Third-party source data: fetched by scripts/fetch_sources.py, never committed.
 # Each source carries its own license -- see README "Sources".
+# rebuildable: data/raw/ (make fetch and make texts download it again; docs/DECISIONS.md #10)
 data/raw/
 
 # Generated view data: rebuilt by `make data` from data/curated/ + data/raw/.
@@ -20,6 +21,8 @@ out/
 __pycache__/
 *.py[cod]
 .venv/
+venv/
+node_modules/
 .mypy_cache/
 .ruff_cache/
 .pytest_cache/
