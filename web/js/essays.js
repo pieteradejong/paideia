@@ -20,7 +20,7 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   .essay:hover h2 { color: var(--accent); }
   .essay h2 { margin: 0 0 6px; font: 600 21px/1.25 var(--serif); }
   .essay p { margin: 0 0 8px; font: italic 15px/1.55 var(--serif); color: var(--muted); }
-  .essay .meta { font: 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase;
+  .essay .meta { font: 13px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase;
     color: var(--faint); font-style: normal; }
 </style>`);
 

@@ -183,7 +183,7 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   .langswitch a[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
   .unit { max-width: 46rem; margin: 0 auto; padding: 38px 22px 110px; }
   .unit h2 { font: 600 27px/1.2 var(--serif); margin: 0 0 6px; }
-  .unit .meta { font: 500 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase;
+  .unit .meta { font: 500 13px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase;
     color: var(--faint); margin: 0 0 18px; }
   .panes { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 28px; border-bottom: 1px solid var(--line); }
   .panes a { padding: 8px 12px; color: var(--muted); font-size: 13px; border-bottom: 2px solid transparent;
@@ -200,7 +200,7 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   table.grid { border-collapse: collapse; font-size: 14px; min-width: 100%; }
   table.grid th, table.grid td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line);
     vertical-align: top; }
-  table.grid th { font: 600 11px/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase;
+  table.grid th { font: 600 13px/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase;
     color: var(--faint); }
   table.grid td.form, .form { font: 16px/1.4 var(--serif); color: var(--ink); }
   .lang-greek .form, .lang-greek .lines .src { font-family: var(--greek); }
@@ -271,12 +271,12 @@ function drawRail() {
                     unit.vocab.length ? `${unit.vocab.length} words` : ""].filter(Boolean).join(" · ");
       return `<a class="lessonlink ${done ? "done" : ""}" href="#${lang}/${unit.id}" aria-current="${here}">
           <span class="tickbox">${done ? "✓" : ""}</span>
-          <span>${unit.index}. ${esc(unit.title)}<br><span style="opacity:.7; font-size:11px">${esc(meta)}</span></span></a>`;
+          <span>${unit.index}. ${esc(unit.title)}<br><span style="opacity:.7; font-size:13px">${esc(meta)}</span></span></a>`;
     }).join("")}
     <h3>Review</h3>
     <a class="lessonlink" href="#${lang}/review" aria-current="${!!route.review}">
       <span class="tickbox">${due || ""}</span><span>Words and forms<br>
-      <span style="opacity:.7; font-size:11px">${due ? `${due} due today` : "nothing due"}</span></span></a>
+      <span style="opacity:.7; font-size:13px">${due ? `${due} due today` : "nothing due"}</span></span></a>
     <p class="privacy">Progress is stored in this browser only. No account, no server, no telemetry.</p>`;
 }
 

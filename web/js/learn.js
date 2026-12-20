@@ -37,7 +37,7 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   .tracktitle { font: 600 14px/1.3 var(--serif); color: var(--ink); margin: 0 0 4px; }
   .lesson { max-width: 40rem; margin: 0 auto; padding: 42px 22px 110px; }
   .lesson h2 { font: 600 27px/1.2 var(--serif); margin: 0 0 6px; }
-  .lesson .meta { font: 500 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase;
+  .lesson .meta { font: 500 13px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase;
     color: var(--faint); margin: 0 0 28px; }
   .reading p, .reading li { font: 16px/1.7 var(--serif); }
   .reading ul { padding-left: 20px; }
@@ -68,7 +68,7 @@ function drawRail() {
                  aria-current="${key === current}">
                 <span class="tickbox">${done ? "✓" : ""}</span>
                 <span>${esc(lesson.title)}<br>
-                  <span style="opacity:.7; font-size:11px">${lesson.minutes} min · ${lesson.question_count} questions</span>
+                  <span style="opacity:.7; font-size:13px">${lesson.minutes} min · ${lesson.question_count} questions</span>
                 </span></a>`;
     }).join("")}`).join("");
 }

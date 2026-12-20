@@ -111,8 +111,9 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   .jump a { padding: 6px 11px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink);
     font: 14px/1.2 var(--sans); text-decoration: none; background: var(--panel); }
   .jump a:hover { border-color: var(--accent-soft); }
+  @media (pointer: coarse) { .jump a { min-height: 44px; display: inline-flex; align-items: center; } }
   .filter label { font-size: 13px; }
-  .filter input[type="search"] { font-size: 16px; padding: 9px 11px; }
+  .filter input[type="search"] { font-size: 16px; padding: 9px 13px; }
   .hits { font: 14px/1.4 var(--sans); color: var(--muted); margin: 6px 0 0; min-height: 1.4em; }
   .stagemeta, .younote { font: 15px/1.55 var(--sans) !important; color: var(--muted); }
   .rd { padding: 16px 0 14px; border-bottom: 1px solid var(--line); }
@@ -129,6 +130,13 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   .mat .kind { color: var(--muted); }
   .grp[hidden], .rd[hidden] { display: none; }
 </style>`);
+
+// The header is sticky and wraps to two rows on a phone: keep jump targets out from under it.
+const bar = document.querySelector("header.bar");
+const pad = () => { document.documentElement.style.scrollPaddingTop = `${bar.offsetHeight + 12}px`; };
+pad();
+addEventListener("resize", pad);
+if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 
 const input = document.getElementById("q");
 const hits = document.querySelector(".hits");

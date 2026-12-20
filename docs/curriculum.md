@@ -579,8 +579,7 @@ against itself.
 
 Readings outside the schedule: no week numbers, and not counted in a
 stage's hours. Take one when a stage points at it, or after the plan is
-done. They began as the spines of a well-known photograph of a great-books
-shelf; what is here is the part of that shelf the stages do not already
+done. They began as the spines in a photograph of a great-books shelf; what is here is the part of that shelf the stages do not already
 cover.
 
 ### Science

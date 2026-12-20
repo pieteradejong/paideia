@@ -10,6 +10,11 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ### Fixed
 
+- Phones: the home page no longer scrolls sideways (the cards grid sized itself to two 250 px
+  columns on a 375 px screen); no text is under 12 px (labels, counts and the tagline were 10-11 px);
+  form fields are 16 px so iOS does not zoom on focus; header tabs and the theme toggle are 44 px tall
+  on touch screens. Mobile audit: 21 FAIL → 0 across seven pages and six devices.
+
 - CI is green again (red since 2026-10-27): `configure-pages` failed because Pages is off while the
   repo is private. The Pages steps and the deploy job now run only on a public repo; every run
   still builds and tests, now through `./init.sh` and `./test.sh --ci` on `ubuntu-24.04` (D108).

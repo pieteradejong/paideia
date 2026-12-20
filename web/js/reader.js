@@ -23,15 +23,15 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   .passlink:hover { background: var(--panel-2); color: var(--ink); text-decoration: none; }
   .passlink[aria-current="true"] { background: var(--accent); color: var(--paper); }
   .passlink strong { display: block; font: 600 13px/1.3 var(--serif); }
-  .passlink span { font-size: 11px; opacity: .8; }
+  .passlink span { font-size: 13px; opacity: .8; }
   .passage { max-width: 62rem; margin: 0 auto; padding: 40px 24px 110px; }
   .passage h2 { font: 600 27px/1.2 var(--serif); margin: 0 0 4px; }
-  .passage .cite { font: 500 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase;
+  .passage .cite { font: 500 13px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase;
     color: var(--faint); margin: 0 0 20px; }
   .headnote { font: italic 16px/1.6 var(--serif); color: var(--muted); margin: 0 0 30px;
     padding-bottom: 22px; border-bottom: 1px solid var(--line); max-width: 40rem; }
   .lines { display: grid; grid-template-columns: 1.05fr 1fr; gap: 0 34px; }
-  .lines .col { font: 500 10px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+  .lines .col { font: 500 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
     color: var(--faint); padding-bottom: 10px; }
   .line { padding: 4px 0; }
   .line.src { font: 17px/1.6 var(--serif); }
@@ -41,11 +41,11 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   .line.src.noted { box-shadow: inset 2px 0 0 var(--accent-soft); padding-left: 9px; margin-left: -11px; }
   .line.on { background: var(--panel); border-radius: 4px; }
   .notes { margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--line); }
-  .notes h3, .legacy h3 { font: 600 11px/1 var(--sans); letter-spacing: .12em;
+  .notes h3, .legacy h3 { font: 600 13px/1 var(--sans); letter-spacing: .12em;
     text-transform: uppercase; color: var(--faint); margin: 0 0 14px; }
   .note { display: grid; grid-template-columns: 58px 1fr; gap: 14px; margin: 0 0 16px;
     max-width: 44rem; }
-  .note .n { font: 11px/1.6 var(--mono); color: var(--accent); cursor: pointer; }
+  .note .n { font: 13px/1.6 var(--mono); color: var(--accent); cursor: pointer; }
   .note p { margin: 0; font: 15px/1.6 var(--serif); color: var(--muted); }
   .legacy { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); }
   .leg { display: grid; grid-template-columns: 150px 1fr; gap: 16px; margin: 0 0 13px;
@@ -57,7 +57,7 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   .leg p { margin: 0; font: 14px/1.55 var(--sans); color: var(--muted); }
   .sources { margin-top: 44px; font-size: 12px; color: var(--faint); line-height: 1.6;
     border-top: 1px solid var(--line); padding-top: 16px; }
-  .sources code { font: 11px var(--mono); }
+  .sources code { font: 13px var(--mono); }
   @media (max-width: 700px) { .lines { grid-template-columns: 1fr; gap: 0; }
     .line.en { padding-bottom: 12px; } }
 </style>`);

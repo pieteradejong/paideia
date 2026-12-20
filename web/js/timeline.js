@@ -86,14 +86,14 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   .axis { position: sticky; top: 0; z-index: 5; height: 30px; background: var(--paper);
     border-bottom: 1px solid var(--line); }
   .axis .tick { position: absolute; top: 0; height: 30px; border-left: 1px solid var(--line);
-    padding-left: 5px; font: 11px var(--mono); color: var(--faint); line-height: 30px;
+    padding-left: 5px; font: 13px var(--mono); color: var(--faint); line-height: 30px;
     white-space: nowrap; }
   .band { border-bottom: 1px solid var(--line); padding: 8px 0 10px; position: relative; }
   .band > .name { position: sticky; left: 0; display: inline-block; z-index: 4;
-    font: 500 10px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+    font: 500 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
     color: var(--faint); background: var(--paper); padding: 0 8px 6px; }
   .rows { position: relative; }
-  .item { position: absolute; height: 17px; border-radius: 3px; font: 11px/17px var(--sans);
+  .item { position: absolute; height: 17px; border-radius: 3px; font: 12px/17px var(--sans);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 6px; color: #fff;
     cursor: default;
     border-left: 3px solid rgba(0,0,0,.28); }
