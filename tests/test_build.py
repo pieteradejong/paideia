@@ -202,7 +202,8 @@ class BuildRefuses(unittest.TestCase):
             if isinstance(yaml_text, str):
                 target = {"build_timeline.py": "timeline.yaml",
                           "build_readings.py": "readings.yaml",
-                          "build_lessons.py": "lessons.yaml"}[script]
+                          "build_lessons.py": "lessons.yaml",
+                          "build_curriculum.py": "curriculum.yaml"}[script]
                 yaml_text = {target: yaml_text}
             for name, text in yaml_text.items():
                 (sandbox / "data" / "curated" / name).write_text(text, encoding="utf-8")
@@ -287,6 +288,68 @@ class BuildRefuses(unittest.TestCase):
         broken = self.curated(name).replace(
             '        - "Rome is in Italy."', '        - "Rome is in Italy."\n        - "Extra line."', 1)
         self.refuse_language({name: broken}, "must align")
+
+    # -- curriculum validator -----------------------------------------------
+    def refuse_curriculum(self, broken: str, message: str) -> None:
+        self.assertNotEqual(broken, self.curated("curriculum.yaml"), "the test's edit did not apply")
+        result = self.run_build("build_curriculum.py", broken)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn(message, result.stderr)
+
+    def test_a_duplicate_reading_id_is_rejected(self):
+        src = self.curated("curriculum.yaml")
+        self.refuse_curriculum(src.replace("- id: gr-odyssey", "- id: gr-iliad", 1), "duplicate reading id")
+
+    def test_an_isbn_with_a_bad_checksum_is_rejected(self):
+        src = self.curated("curriculum.yaml")
+        self.refuse_curriculum(src.replace('isbn13: "9780226470498"', 'isbn13: "9780226470499"', 1),
+                               "fails its checksum")
+
+    def test_a_reading_with_no_materials_is_rejected(self):
+        src = self.curated("curriculum.yaml")
+        start = src.index("          - id: gr-poetics")
+        block = src[start:src.index("\n\n", start)]
+        bare = block[:block.index("            pd:")]
+        self.refuse_curriculum(src.replace(block, bare.rstrip(), 1), "no materials")
+
+    def test_a_dangling_site_reference_is_rejected(self):
+        src = self.curated("curriculum.yaml")
+        self.refuse_curriculum(src.replace('"passage:iliad-1-1"', '"passage:iliad-24-1"', 1),
+                               "does not exist in this site")
+
+    def test_a_download_of_an_in_copyright_work_is_rejected(self):
+        src = self.curated("curriculum.yaml")
+        broken = src.replace(
+            "        modern: true\n        paideia: [\"language:latin\"]\n",
+            "        modern: true\n        paideia: [\"language:latin\"]\n        pd:\n"
+            "          - kind: original\n            source: web\n            url: https://example.org/llpsi\n"
+            "            download: {url: \"https://example.org/llpsi.txt\", format: txt, expect: \"Familia\"}\n", 1)
+        self.refuse_curriculum(broken, "bought, not fetched")
+
+    def test_a_download_without_an_expect_is_rejected(self):
+        src = self.curated("curriculum.yaml")
+        self.refuse_curriculum(src.replace(', format: txt, expect: "Categories"}', ", format: txt}", 1),
+                               "`expect`")
+
+    def test_hours_that_do_not_fit_the_weeks_are_rejected(self):
+        src = self.curated("curriculum.yaml")
+        self.refuse_curriculum(src.replace("    weeks: 28\n", "    weeks: 40\n", 1), "fix the hours or the weeks")
+
+
+class CurriculumDoc(unittest.TestCase):
+    """docs/curriculum.md is generated and committed; it must be what the YAML builds."""
+
+    def test_curriculum_md_is_up_to_date(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        try:
+            import build_curriculum
+            from common import load_yaml
+        finally:
+            sys.path.pop(0)
+        src = load_yaml("curriculum.yaml")
+        expected = build_curriculum.render(src, build_curriculum.validate(src))
+        actual = (ROOT / "docs" / "curriculum.md").read_text(encoding="utf-8")
+        self.assertEqual(actual, expected, "docs/curriculum.md is stale: run `make curriculum`")
 
 
 if __name__ == "__main__":

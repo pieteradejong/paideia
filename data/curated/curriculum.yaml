@@ -1,0 +1,1701 @@
+# The curriculum: what to read, in what order, at what pace, from which edition.
+#
+# Source of docs/curriculum.md (generated: `make curriculum`) and of the download
+# list for `make texts`. scripts/build_curriculum.py refuses this file if a
+# reading has no materials, an ISBN fails its checksum, a URL is not https, a
+# stage's hours do not fit its weeks, or a `paideia:` reference points at
+# nothing. Week numbers are computed from `hours`; never write them by hand.
+#
+# Reading fields
+#   id, author, title, selection, hours   required
+#   why            one or two sentences: what this reading is for
+#   pd             free texts: kind (original|translation|retelling|companion),
+#                  source, url, by (translator/reteller), download {url, format, expect}
+#                  `expect` is text the downloaded file must contain near its top,
+#                  so a wrong catalogue number fails `make texts` instead of
+#                  silently saving the wrong book.
+#   buy            editions: title?, by, publisher, year, isbn13 (checked), note?
+#                  Every ISBN here was confirmed against publisher, library or
+#                  bookseller records on 2026-11-16 (docs/DECISIONS.md #9).
+#   modern: true   the work itself is in copyright: buy only, never downloaded
+#   young          {note, pd?}: what a child reads in place of this
+#   paideia        links into this site: track:, lesson:, passage:, essay:, language:
+#
+# Gutenberg links use the ebook page; downloads use the plain-text cache URL.
+
+meta:
+  adult:
+    reading_hours_per_week: 6
+    weeks_per_year: 40
+  intro: |
+    A classical education in six stages: Greece and Rome as the core, then the
+    long argument they started, read forward through late antiquity, the
+    Middle Ages, the Renaissance and the modern world. Four strands run
+    alongside the whole way: Latin and Greek, logic, rhetoric, and the
+    mathematical arts the old curriculum called the quadrivium.
+
+    The plan is built on the trivium. Grammar is learning the material and the
+    languages; logic is learning to argue about it; rhetoric is learning to
+    say something of your own. The reading list is the grammar, the strands
+    are the logic and rhetoric, and the writing you do along the way is the
+    point of it.
+  paces: |
+    **Adult self-study.** Six hours of reading a week, forty weeks a year, plus
+    two to four hours on the strands (a language lesson most days, a logic or
+    rhetoric chapter each week). The week numbers in each stage below are
+    computed from the hour estimates at that rate: the reading list comes to
+    about two and a half years. The languages take longer (Latin and Greek
+    together are some 550 hours of textbook work, four years or more at two
+    to three hours a week), so either keep going with them after the list is
+    done, or slow the reading to match and read the later stages with more
+    Latin and Greek in hand. Faster or slower is fine; the order is the thing
+    to keep.
+
+    **Young learners.** Children go round a four-year history cycle three
+    times, as in the classical-education tradition. Each stage below belongs
+    to one year of that cycle (the table says which):
+
+    - *Grammar stage, ages 6-9, first time round:* the retellings listed under
+      "Young learners", read aloud and narrated back; myths and stories, Latin
+      chants and vocabulary (the young-learner switch in the Language tab).
+    - *Logic stage, ages 10-13, second time round:* the adult readings in
+      selection, with the logic strand begun and the questions in the Learn tab.
+    - *Rhetoric stage, ages 14-17, third time round:* the adult list as
+      written, with essays and speeches made from it.
+  position: |
+    The same as the rest of this site, stated once.
+
+    - **Not a canon to revere.** These were societies built on mass slavery
+      that excluded most of their own people from public life; the political
+      readings especially are read with that in view, not around it.
+    - **Not dismissal either.** The arguments were good enough that we are
+      still having them, usually without knowing whose position we are
+      restating.
+    - **What survives is a biased sample.** The list is made from what later
+      copyists chose to keep. Absence from it is weak evidence about merit.
+    - **Western by choice of scope.** This plan follows one tradition from
+      Homer forward because that was the brief, not because it is the whole of
+      world literature. Confucius, the Upanishads, the Shahnameh and Murasaki
+      have their own claim and their own course.
+
+strands:
+  - id: language
+    title: Latin and Greek
+    blurb: |
+      Latin first, Greek a year later. Start with this site's Language tab for
+      the sounds and the first two units of each, then move to one of the
+      textbooks below. Ørberg teaches Latin entirely in Latin by graded
+      reading; Wheelock is the grammar-first alternative. For Greek, Athenaze
+      and Reading Greek both teach through a continuous story. Aim to read
+      Caesar in Latin by the end of the Rome stage and the first book of the
+      Iliad in Greek by the end of the course.
+    readings:
+      - id: lang-latin-orberg
+        author: Hans Ørberg
+        title: Lingua Latina per se Illustrata
+        selection: "Pars I: Familia Romana, then Pars II: Roma Aeterna"
+        hours: 300
+        modern: true
+        paideia: ["language:latin"]
+        buy:
+          - title: "Lingua Latina per se Illustrata, Pars I: Familia Romana"
+            publisher: Focus / Hackett
+            year: 2011
+            isbn13: "9781585104208"
+          - title: "Lingua Latina per se Illustrata, Pars II: Roma Aeterna"
+            by: 2nd ed.
+            publisher: Focus / Hackett
+            year: 2017
+            isbn13: "9781585108633"
+      - id: lang-latin-wheelock
+        author: Frederic Wheelock, rev. Richard LaFleur
+        title: Wheelock's Latin
+        selection: 7th ed., the grammar-first alternative to Ørberg
+        hours: 200
+        modern: true
+        buy:
+          - publisher: Collins Reference
+            year: 2011
+            isbn13: "9780061997228"
+      - id: lang-greek-athenaze
+        author: Maurice Balme, Gilbert Lawall and James Morwood
+        title: "Athenaze: An Introduction to Ancient Greek"
+        selection: Book I (3rd ed.), then Book II
+        hours: 250
+        modern: true
+        paideia: ["language:greek"]
+        buy:
+          - title: Athenaze, Book I
+            by: 3rd ed.
+            publisher: Oxford University Press
+            year: 2016
+            isbn13: "9780190607661"
+      - id: lang-greek-jact
+        author: Joint Association of Classical Teachers
+        title: "Reading Greek: Text and Vocabulary"
+        selection: 2nd ed., the alternative to Athenaze; pairs with its Grammar and Exercises volume
+        hours: 250
+        modern: true
+        buy:
+          - publisher: Cambridge University Press
+            year: 2007
+            isbn13: "9780521698511"
+
+  - id: logic
+    title: Logic
+    blurb: |
+      A modern textbook for the method, Aristotle for the source. Kreeft's
+      Socratic Logic teaches the traditional (Aristotelian) logic the old
+      curriculum meant, with exercises; read Aristotle's Categories and the
+      opening of the Prior Analytics alongside it. Plato's dialogues in the
+      Greece stage are the worked examples.
+    readings:
+      - id: logic-kreeft
+        author: Peter Kreeft
+        title: Socratic Logic
+        selection: Edition 3.1, a chapter a week
+        hours: 60
+        modern: true
+        buy:
+          - by: ed. Trent Dougherty
+            publisher: St. Augustine's Press
+            year: 2010
+            isbn13: "9781587318085"
+      - id: logic-categories
+        author: Aristotle
+        title: Categories
+        selection: whole
+        hours: 3
+        pd:
+          - kind: translation
+            source: gutenberg
+            by: E. M. Edghill
+            url: https://www.gutenberg.org/ebooks/2412
+            download: {url: "https://www.gutenberg.org/cache/epub/2412/pg2412.txt", format: txt, expect: "Categories"}
+      - id: logic-prior-analytics
+        author: Aristotle
+        title: Prior Analytics
+        selection: Book I, chapters 1-7 (the syllogism)
+        hours: 3
+        pd:
+          - kind: translation
+            source: web
+            by: A. J. Jenkinson (MIT Internet Classics Archive)
+            url: https://classics.mit.edu/Aristotle/prior.html
+
+  - id: rhetoric
+    title: Rhetoric
+    blurb: |
+      Aristotle for the theory, Cicero and Quintilian for the training, and
+      practice throughout: after each unit, write one page arguing something
+      the reading claims, and one page arguing against it. This site's
+      Rhetoric track and its first essay are the introduction.
+    readings:
+      - id: rhet-aristotle
+        author: Aristotle
+        title: Rhetoric
+        selection: Books I-II
+        hours: 12
+        paideia: ["track:rhetoric", "lesson:rhetoric/three-appeals", "essay:001-the-argument-you-are-already-in"]
+        pd:
+          - kind: original
+            source: scaife
+            url: https://scaife.perseus.org/library/urn:cts:greekLit:tlg0086.tlg038/
+          - kind: translation
+            source: web
+            by: W. Rhys Roberts (MIT Internet Classics Archive)
+            url: https://classics.mit.edu/Aristotle/rhetoric.html
+        buy:
+          - title: On Rhetoric
+            by: tr. George A. Kennedy, 2nd ed.
+            publisher: Oxford University Press
+            year: 2006
+            isbn13: "9780195305098"
+      - id: rhet-cicero-orator
+        author: Cicero
+        title: On the Ideal Orator (De Oratore)
+        selection: Book I and Book II.1-50
+        hours: 8
+        buy:
+          - by: tr. James M. May and Jakob Wisse
+            publisher: Oxford University Press
+            year: 2001
+            isbn13: "9780195091984"
+      - id: rhet-quintilian
+        author: Quintilian
+        title: The Orator's Education (Institutio Oratoria)
+        selection: Books I-II (the education of the speaker from childhood)
+        hours: 8
+        pd:
+          - kind: translation
+            source: lacus-curtius
+            by: H. E. Butler
+            url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Quintilian/Institutio_Oratoria/home.html
+        buy:
+          - title: The Orator's Education, Volume I (Loeb 124, hardback)
+            by: ed. and tr. Donald A. Russell
+            publisher: Harvard University Press
+            year: 2001
+            isbn13: "9780674995918"
+
+  - id: quadrivium
+    title: The quadrivium
+    blurb: |
+      Arithmetic, geometry, music and astronomy: the four mathematical arts.
+      Euclid is the core. Work the propositions with a compass and straightedge
+      rather than reading them, a few a week, for the whole course. Plato's
+      Timaeus supplies the harmonic and cosmological picture the old
+      curriculum assumed, and Galileo's telescope report shows that picture
+      breaking.
+    readings:
+      - id: quad-euclid
+        author: Euclid
+        title: Elements
+        selection: Books I-VI (geometry), then VII-IX (number theory)
+        hours: 80
+        pd:
+          - kind: original
+            source: scaife
+            url: https://scaife.perseus.org/library/urn:cts:greekLit:tlg1799.tlg001/
+          - kind: companion
+            source: web
+            by: David E. Joyce (interactive, Clark University)
+            url: https://mathcs.clarku.edu/~djoyce/java/elements/elements.html
+          - kind: translation
+            source: gutenberg
+            by: John Casey (Books I-VI)
+            url: https://www.gutenberg.org/ebooks/21076
+            download: {url: "https://www.gutenberg.org/cache/epub/21076/pg21076-images.html", format: html, expect: "Euclid"}
+        buy:
+          - title: "Euclid's Elements: All Thirteen Books Complete in One Volume"
+            by: tr. T. L. Heath, ed. Dana Densmore
+            publisher: Green Lion Press
+            year: 2002
+            isbn13: "9781888009194"
+      - id: quad-timaeus
+        author: Plato
+        title: Timaeus
+        selection: whole
+        hours: 5
+        pd:
+          - kind: translation
+            source: gutenberg
+            by: Benjamin Jowett
+            url: https://www.gutenberg.org/ebooks/1572
+            download: {url: "https://www.gutenberg.org/cache/epub/1572/pg1572.txt", format: txt, expect: "Timaeus"}
+      - id: quad-sidereus
+        author: Galileo Galilei
+        title: The Sidereal Messenger (Sidereus Nuncius)
+        selection: whole
+        hours: 2
+        pd:
+          - kind: translation
+            source: gutenberg
+            by: Edward Stafford Carlos
+            url: https://www.gutenberg.org/ebooks/46036
+            download: {url: "https://www.gutenberg.org/cache/epub/46036/pg46036.txt", format: txt, expect: "Sidereal Messenger"}
+
+stages:
+  - id: foundations
+    title: "Stage 0: Foundations"
+    weeks: 4
+    young:
+      year: 1
+      note: Myths read aloud from the retellings below, Aesop, and the Latin alphabet and chants.
+    blurb: |
+      Two weeks to get oriented before the reading proper: what the classical
+      world was, why it still sets terms, how anything of it survived, and the
+      myths every later author assumes you know.
+    units:
+      - id: orientation
+        title: Orientation
+        readings:
+          - id: found-site-track
+            author: This site
+            title: Foundations track and first essay
+            selection: the four Foundations lessons, then "The argument you are already in"
+            hours: 3
+            paideia: ["track:foundations", "lesson:foundations/why-classics", "lesson:foundations/transmission",
+                      "essay:001-the-argument-you-are-already-in"]
+            why: "The map before the territory: scale, transmission, and why the sample is biased."
+      - id: myth
+        title: The myths
+        readings:
+          - id: found-hesiod
+            author: Hesiod
+            title: Theogony and Works and Days
+            selection: both poems, then the Homeric Hymn to Demeter
+            hours: 6
+            why: "The Greek account of how the gods came to rule, and the earliest Greek poem about work and justice."
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:greekLit:tlg0020.tlg001/
+              - kind: translation
+                source: gutenberg
+                by: Hugh G. Evelyn-White
+                url: https://www.gutenberg.org/ebooks/348
+                download: {url: "https://www.gutenberg.org/cache/epub/348/pg348.txt", format: txt, expect: "Hesiod"}
+            buy:
+              - title: Theogony and Works and Days
+                by: tr. M. L. West
+                publisher: Oxford World's Classics
+                year: 2008
+                isbn13: "9780199538317"
+            young:
+              note: "Kingsley's The Heroes and Hawthorne's Tanglewood Tales, read aloud."
+              pd:
+                - kind: retelling
+                  source: gutenberg
+                  by: Charles Kingsley, The Heroes
+                  url: https://www.gutenberg.org/ebooks/677
+                  download: {url: "https://www.gutenberg.org/cache/epub/677/pg677.txt", format: txt, expect: "Heroes"}
+                - kind: retelling
+                  source: gutenberg
+                  by: Nathaniel Hawthorne, Tanglewood Tales
+                  url: https://www.gutenberg.org/ebooks/976
+                  download: {url: "https://www.gutenberg.org/cache/epub/976/pg976.txt", format: txt, expect: "Tanglewood"}
+          - id: found-bulfinch
+            author: Thomas Bulfinch
+            title: The Age of Fable
+            selection: chapters I-XXVIII (the Greek and Roman myths), as a reference to dip into
+            hours: 14
+            why: "A reference, not a source: look things up here when a later author assumes you know a story."
+            pd:
+              - kind: companion
+                source: gutenberg
+                by: Thomas Bulfinch
+                url: https://www.gutenberg.org/ebooks/4925
+                download: {url: "https://www.gutenberg.org/cache/epub/4925/pg4925.txt", format: txt, expect: "Age of Fable"}
+            young:
+              note: "Aesop's fables, one or two a day, narrated back."
+              pd:
+                - kind: retelling
+                  source: gutenberg
+                  by: Aesop, tr. George Fyler Townsend
+                  url: https://www.gutenberg.org/ebooks/21
+                  download: {url: "https://www.gutenberg.org/cache/epub/21/pg21.txt", format: txt, expect: "Aesop"}
+
+  - id: greece
+    title: "Stage 1: Greece"
+    weeks: 28
+    young:
+      year: 1
+      note: Church's and Lang's retellings of Homer, Kingsley's heroes, and the Boys' and Girls' Herodotus.
+    blurb: |
+      From the Iliad to Aristotle: about four hundred years, most of it from
+      one city of thirty thousand voting men. Read the epics whole; read the
+      historians in the selections given; read the tragedies aloud if you can,
+      since they were written to be heard.
+    units:
+      - id: homer
+        title: Homer
+        readings:
+          - id: gr-iliad
+            author: Homer
+            title: Iliad
+            selection: whole (24 books)
+            hours: 24
+            why: "The founding poem: anger, honour and grief, and what war does to both sides."
+            paideia: ["passage:iliad-1-1"]
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:greekLit:tlg0012.tlg001/
+                download: {url: "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml", format: xml, expect: "tlg0012.tlg001"}
+              - kind: translation
+                source: gutenberg
+                by: Samuel Butler (prose)
+                url: https://www.gutenberg.org/ebooks/2199
+                download: {url: "https://www.gutenberg.org/cache/epub/2199/pg2199.txt", format: txt, expect: "Iliad"}
+              - kind: translation
+                source: gutenberg
+                by: Alexander Pope (verse)
+                url: https://www.gutenberg.org/ebooks/6130
+            buy:
+              - by: tr. Richmond Lattimore
+                publisher: University of Chicago Press
+                year: 2011
+                isbn13: "9780226470498"
+                note: line-for-line, closest to the Greek
+              - by: tr. Emily Wilson (hardback)
+                publisher: W. W. Norton
+                year: 2023
+                isbn13: "9781324001805"
+                note: fastest-moving modern English
+            young:
+              note: "Church's The Story of the Iliad, or Lang's Tales of Troy and Greece."
+              pd:
+                - kind: retelling
+                  source: gutenberg
+                  by: Alfred J. Church, The Story of the Iliad
+                  url: https://www.gutenberg.org/ebooks/74231
+                  download: {url: "https://www.gutenberg.org/cache/epub/74231/pg74231.txt", format: txt, expect: "Iliad"}
+                - kind: retelling
+                  source: gutenberg
+                  by: Andrew Lang, Tales of Troy and Greece
+                  url: https://www.gutenberg.org/ebooks/32326
+                  download: {url: "https://www.gutenberg.org/cache/epub/32326/pg32326.txt", format: txt, expect: "Troy"}
+          - id: gr-odyssey
+            author: Homer
+            title: Odyssey
+            selection: whole (24 books)
+            hours: 20
+            why: "The homecoming poem: cunning against force, and what a household is."
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:greekLit:tlg0012.tlg002/
+                download: {url: "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg002/tlg0012.tlg002.perseus-grc2.xml", format: xml, expect: "Odyssey"}
+              - kind: translation
+                source: gutenberg
+                by: Samuel Butler (prose)
+                url: https://www.gutenberg.org/ebooks/1727
+                download: {url: "https://www.gutenberg.org/cache/epub/1727/pg1727.txt", format: txt, expect: "Odyssey"}
+            buy:
+              - by: tr. Emily Wilson
+                publisher: W. W. Norton
+                year: 2018
+                isbn13: "9780393356250"
+            young:
+              note: "Church's The Story of the Odyssey, or Lamb's The Adventures of Ulysses."
+              pd:
+                - kind: retelling
+                  source: gutenberg
+                  by: Alfred J. Church, The Story of the Odyssey
+                  url: https://www.gutenberg.org/ebooks/6370
+                  download: {url: "https://www.gutenberg.org/cache/epub/6370/pg6370.txt", format: txt, expect: "Odyssey"}
+                - kind: retelling
+                  source: gutenberg
+                  by: Charles Lamb, The Adventures of Ulysses
+                  url: https://www.gutenberg.org/ebooks/7768
+      - id: lyric
+        title: Lyric
+        readings:
+          - id: gr-sappho
+            author: Sappho
+            title: Poems and fragments
+            selection: fragments 1, 2, 16, 31, 44, 58 and as many more as you like
+            hours: 2
+            why: "The one great woman poet of the Greek world, nearly all lost: read what is left and notice the gaps."
+            buy:
+              - title: "If Not, Winter: Fragments of Sappho"
+                by: tr. Anne Carson
+                publisher: Vintage
+                year: 2003
+                isbn13: "9780375724510"
+                note: Greek on facing pages; the brackets show where the papyrus is torn
+      - id: history
+        title: The historians
+        readings:
+          - id: gr-herodotus
+            author: Herodotus
+            title: Histories
+            selection: "Books 1-2, then 6-9 (Marathon, Thermopylae, Salamis)"
+            hours: 20
+            why: "The first history: inquiry into why Greeks and Persians fought, with every story he was told along the way."
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:greekLit:tlg0016.tlg001/
+              - kind: translation
+                source: gutenberg
+                by: G. C. Macaulay, vol. 1
+                url: https://www.gutenberg.org/ebooks/2707
+                download: {url: "https://www.gutenberg.org/cache/epub/2707/pg2707.txt", format: txt, expect: "Herodotus"}
+              - kind: translation
+                source: gutenberg
+                by: G. C. Macaulay, vol. 2
+                url: https://www.gutenberg.org/ebooks/2456
+                download: {url: "https://www.gutenberg.org/cache/epub/2456/pg2456.txt", format: txt, expect: "Herodotus"}
+            buy:
+              - title: The Landmark Herodotus
+                by: ed. Robert B. Strassler, tr. Andrea L. Purvis
+                publisher: Anchor
+                year: 2009
+                isbn13: "9781400031146"
+                note: maps on nearly every page
+            young:
+              note: "The Boys' and Girls' Herodotus."
+              pd:
+                - kind: retelling
+                  source: gutenberg
+                  by: John S. White, The Boys' and Girls' Herodotus
+                  url: https://www.gutenberg.org/ebooks/55758
+          - id: gr-thucydides
+            author: Thucydides
+            title: History of the Peloponnesian War
+            selection: "Book 1, Book 2 (the Funeral Oration and the plague), 3.36-50 and 3.82-84, 5.84-116 (the Melian Dialogue), Books 6-7 (Sicily)"
+            hours: 22
+            why: "History as analysis of power, by a general who lost: the source of most later political realism."
+            paideia: ["passage:thucydides-1-22", "lesson:foundations/the-polis"]
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:greekLit:tlg0003.tlg001/
+              - kind: translation
+                source: gutenberg
+                by: Richard Crawley
+                url: https://www.gutenberg.org/ebooks/7142
+                download: {url: "https://www.gutenberg.org/cache/epub/7142/pg7142.txt", format: txt, expect: "Peloponnesian"}
+            buy:
+              - title: The Landmark Thucydides
+                by: ed. Robert B. Strassler (Crawley translation, revised)
+                publisher: Free Press / Touchstone
+                year: 1998
+                isbn13: "9780684827902"
+      - id: drama
+        title: Tragedy and comedy
+        readings:
+          - id: gr-oresteia
+            author: Aeschylus
+            title: Oresteia (Agamemnon, Libation Bearers, Eumenides)
+            selection: the trilogy
+            hours: 6
+            why: "From blood feud to a court of law in three plays: the founding myth of the jury."
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:greekLit:tlg0085.tlg005/
+              - kind: translation
+                source: gutenberg
+                by: E. D. A. Morshead
+                url: https://www.gutenberg.org/ebooks/8604
+                download: {url: "https://www.gutenberg.org/cache/epub/8604/pg8604.txt", format: txt, expect: "Agamemnon"}
+            buy:
+              - title: "Aeschylus II: The Oresteia (Complete Greek Tragedies, 3rd ed.)"
+                by: eds. Mark Griffith and Glenn W. Most
+                publisher: University of Chicago Press
+                year: 2013
+                isbn13: "9780226311470"
+                note: "in the 3rd edition the Oresteia is volume II, not I"
+          - id: gr-sophocles
+            author: Sophocles
+            title: Oedipus the King and Antigone
+            selection: both plays (Oedipus at Colonus if there is time)
+            hours: 5
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:greekLit:tlg0011.tlg004/
+              - kind: translation
+                source: gutenberg
+                by: Francis Storr
+                url: https://www.gutenberg.org/ebooks/31
+                download: {url: "https://www.gutenberg.org/cache/epub/31/pg31.txt", format: txt, expect: "Oedipus"}
+            buy:
+              - title: "Sophocles I (Complete Greek Tragedies, 3rd ed.)"
+                by: eds. Mark Griffith and Glenn W. Most
+                publisher: University of Chicago Press
+                year: 2013
+                isbn13: "9780226311517"
+            young:
+              note: "Church's Stories from the Greek Tragedians."
+              pd:
+                - kind: retelling
+                  source: gutenberg
+                  by: Alfred J. Church, Stories from the Greek Tragedians
+                  url: https://www.gutenberg.org/ebooks/14994
+          - id: gr-euripides
+            author: Euripides
+            title: Medea and Bacchae
+            selection: both plays
+            hours: 4
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:greekLit:tlg0006.tlg003/
+              - kind: translation
+                source: gutenberg
+                by: Gilbert Murray, Medea
+                url: https://www.gutenberg.org/ebooks/35451
+                download: {url: "https://www.gutenberg.org/cache/epub/35451/pg35451.txt", format: txt, expect: "Medea"}
+              - kind: translation
+                source: gutenberg
+                by: Gilbert Murray, Hippolytus and Bacchae
+                url: https://www.gutenberg.org/ebooks/8418
+                download: {url: "https://www.gutenberg.org/cache/epub/8418/pg8418.txt", format: txt, expect: "Bacchae"}
+            buy:
+              - title: "Euripides I (Complete Greek Tragedies, 3rd ed.)"
+                by: eds. Mark Griffith and Glenn W. Most
+                publisher: University of Chicago Press
+                year: 2013
+                isbn13: "9780226308807"
+                note: has Medea; the Bacchae is in Euripides V
+          - id: gr-aristophanes
+            author: Aristophanes
+            title: Clouds and Frogs
+            selection: both plays
+            hours: 4
+            why: "Clouds is the comic portrait of Socrates that Plato's Apology answers; read them together."
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:greekLit:tlg0019.tlg003/
+              - kind: translation
+                source: gutenberg
+                by: W. J. Hickie, Clouds
+                url: https://www.gutenberg.org/ebooks/2562
+                download: {url: "https://www.gutenberg.org/cache/epub/2562/pg2562.txt", format: txt, expect: "Clouds"}
+              - kind: translation
+                source: gutenberg
+                by: anonymous (Athenian Society), Frogs
+                url: https://www.gutenberg.org/ebooks/7998
+                download: {url: "https://www.gutenberg.org/cache/epub/7998/pg7998.txt", format: txt, expect: "Frogs"}
+            buy:
+              - title: Four Plays by Aristophanes
+                by: tr. William Arrowsmith, Richmond Lattimore and Douglass Parker
+                publisher: Meridian / Plume
+                year: 1984
+                isbn13: "9780452007178"
+                note: may be print-on-demand; check before ordering
+      - id: philosophy
+        title: Philosophy
+        readings:
+          - id: gr-socrates-trial
+            author: Plato
+            title: Euthyphro, Apology, Crito, Phaedo
+            selection: "the four dialogues of Socrates' trial and death, in that order"
+            hours: 8
+            why: "Why a democracy put a philosopher to death, told by his student."
+            paideia: ["passage:apology-38a"]
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:greekLit:tlg0059.tlg002/
+              - kind: translation
+                source: gutenberg
+                by: Benjamin Jowett, Euthyphro
+                url: https://www.gutenberg.org/ebooks/1642
+                download: {url: "https://www.gutenberg.org/cache/epub/1642/pg1642.txt", format: txt, expect: "Euthyphro"}
+              - kind: translation
+                source: gutenberg
+                by: Benjamin Jowett, Apology
+                url: https://www.gutenberg.org/ebooks/1656
+                download: {url: "https://www.gutenberg.org/cache/epub/1656/pg1656.txt", format: txt, expect: "Apology"}
+              - kind: translation
+                source: gutenberg
+                by: Benjamin Jowett, Crito
+                url: https://www.gutenberg.org/ebooks/1657
+                download: {url: "https://www.gutenberg.org/cache/epub/1657/pg1657.txt", format: txt, expect: "Crito"}
+              - kind: translation
+                source: gutenberg
+                by: Benjamin Jowett, Phaedo
+                url: https://www.gutenberg.org/ebooks/1658
+                download: {url: "https://www.gutenberg.org/cache/epub/1658/pg1658.txt", format: txt, expect: "Phaedo"}
+            buy:
+              - title: Complete Works
+                by: ed. John M. Cooper
+                publisher: Hackett
+                year: 1997
+                isbn13: "9780872203495"
+                note: every dialogue in one volume, modern translations; serves the whole unit
+          - id: gr-meno-gorgias
+            author: Plato
+            title: Meno and Gorgias
+            selection: both dialogues
+            hours: 6
+            why: "Can virtue be taught; and is persuasion a skill or a flattery. The second is the founding attack on rhetoric."
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: Benjamin Jowett, Meno
+                url: https://www.gutenberg.org/ebooks/1643
+                download: {url: "https://www.gutenberg.org/cache/epub/1643/pg1643.txt", format: txt, expect: "Meno"}
+              - kind: translation
+                source: gutenberg
+                by: Benjamin Jowett, Gorgias
+                url: https://www.gutenberg.org/ebooks/1672
+                download: {url: "https://www.gutenberg.org/cache/epub/1672/pg1672.txt", format: txt, expect: "Gorgias"}
+          - id: gr-symposium
+            author: Plato
+            title: Symposium
+            selection: whole
+            hours: 3
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: Benjamin Jowett
+                url: https://www.gutenberg.org/ebooks/1600
+                download: {url: "https://www.gutenberg.org/cache/epub/1600/pg1600.txt", format: txt, expect: "Symposium"}
+          - id: gr-republic
+            author: Plato
+            title: Republic
+            selection: whole (10 books)
+            hours: 20
+            why: "Justice in the soul and in the city: the book every later political philosophy argues with."
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:greekLit:tlg0059.tlg030/
+              - kind: translation
+                source: gutenberg
+                by: Benjamin Jowett
+                url: https://www.gutenberg.org/ebooks/1497
+                download: {url: "https://www.gutenberg.org/cache/epub/1497/pg1497.txt", format: txt, expect: "Republic"}
+            buy:
+              - by: tr. G. M. A. Grube, rev. C. D. C. Reeve
+                publisher: Hackett
+                year: 1992
+                isbn13: "9780872201361"
+          - id: gr-ethics
+            author: Aristotle
+            title: Nicomachean Ethics
+            selection: Books I-III, V, VIII-X
+            hours: 15
+            why: "Happiness as a life of excellent activity, and the virtues as habits of choosing the mean."
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:greekLit:tlg0086.tlg010/
+              - kind: translation
+                source: gutenberg
+                by: D. P. Chase
+                url: https://www.gutenberg.org/ebooks/8438
+                download: {url: "https://www.gutenberg.org/cache/epub/8438/pg8438.txt", format: txt, expect: "Ethics"}
+            buy:
+              - by: tr. Robert C. Bartlett and Susan D. Collins
+                publisher: University of Chicago Press
+                year: 2012
+                isbn13: "9780226026756"
+          - id: gr-politics
+            author: Aristotle
+            title: Politics
+            selection: Books I-III and VII
+            hours: 9
+            why: "The polis as natural, the classification of constitutions, and the defence of slavery that must be read and answered, not skipped."
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:greekLit:tlg0086.tlg035/
+              - kind: translation
+                source: gutenberg
+                by: William Ellis
+                url: https://www.gutenberg.org/ebooks/6762
+                download: {url: "https://www.gutenberg.org/cache/epub/6762/pg6762.txt", format: txt, expect: "Politics"}
+            buy:
+              - by: tr. Carnes Lord, 2nd ed.
+                publisher: University of Chicago Press
+                year: 2013
+                isbn13: "9780226921846"
+              - title: The Basic Works of Aristotle
+                by: ed. Richard McKeon
+                publisher: Modern Library Classics
+                year: 2001
+                isbn13: "9780375757990"
+                note: the Oxford translations of all the major works in one volume
+          - id: gr-poetics
+            author: Aristotle
+            title: Poetics
+            selection: whole
+            hours: 2
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: S. H. Butcher
+                url: https://www.gutenberg.org/ebooks/1974
+                download: {url: "https://www.gutenberg.org/cache/epub/1974/pg1974.txt", format: txt, expect: "Poetics"}
+
+  - id: rome
+    title: "Stage 2: Rome"
+    weeks: 21
+    young:
+      year: 1
+      note: Church's Stories from Virgil, the Boys' and Girls' Plutarch, and Roman history told as stories.
+    blurb: |
+      From the comedies of the Republic to the Stoic emperor: Rome taking
+      Greek forms and making them answer Roman questions about law, empire and
+      the loss of liberty. Caesar is also the Latin strand's first real prose.
+    units:
+      - id: republic
+        title: The Republic and its fall
+        readings:
+          - id: ro-plautus
+            author: Plautus
+            title: The Captives (Captivi) and The Haunted House (Mostellaria)
+            selection: both plays
+            hours: 3
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: Henry T. Riley
+                url: https://www.gutenberg.org/ebooks/7282
+                download: {url: "https://www.gutenberg.org/cache/epub/7282/pg7282.txt", format: txt, expect: "Captivi"}
+            buy:
+              - title: Four Comedies
+                by: tr. Erich Segal
+                publisher: Oxford World's Classics
+                year: 2008
+                isbn13: "9780199540563"
+          - id: ro-lucretius
+            author: Lucretius
+            title: On the Nature of Things
+            selection: Books I-III and V
+            hours: 10
+            why: "Atoms, void and no fear of death: Epicurus in Latin verse, and the poem the Renaissance rediscovered."
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:latinLit:phi0550.phi001/
+              - kind: translation
+                source: gutenberg
+                by: William Ellery Leonard
+                url: https://www.gutenberg.org/ebooks/785
+                download: {url: "https://www.gutenberg.org/cache/epub/785/pg785.txt", format: txt, expect: "Nature of Things"}
+            buy:
+              - by: tr. Martin Ferguson Smith
+                publisher: Hackett
+                year: 2001
+                isbn13: "9780872205871"
+          - id: ro-cicero-duties
+            author: Cicero
+            title: On Duties (De Officiis)
+            selection: Books I-III
+            hours: 8
+            why: "The most-read moral handbook in Europe for fifteen hundred years, written in the months after Caesar's murder."
+            paideia: ["lesson:foundations/rome-republic"]
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: Walter Miller (Latin and English)
+                url: https://www.gutenberg.org/ebooks/47001
+                download: {url: "https://www.gutenberg.org/cache/epub/47001/pg47001.txt", format: txt, expect: "Officiis"}
+            buy:
+              - by: eds. M. T. Griffin and E. M. Atkins
+                publisher: Cambridge University Press
+                year: 1991
+                isbn13: "9780521348355"
+          - id: ro-cicero-friendship
+            author: Cicero
+            title: On Friendship and On Old Age, and selected letters
+            selection: both dialogues; letters to Atticus of 49 BC
+            hours: 4
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: Evelyn S. Shuckburgh, the dialogues
+                url: https://www.gutenberg.org/ebooks/2808
+                download: {url: "https://www.gutenberg.org/cache/epub/2808/pg2808.txt", format: txt, expect: "Friendship"}
+              - kind: translation
+                source: gutenberg
+                by: Evelyn S. Shuckburgh, letters
+                url: https://www.gutenberg.org/ebooks/2812
+            buy:
+              - title: Selected Works
+                by: tr. Michael Grant
+                publisher: Penguin Classics
+                year: 1971
+                isbn13: "9780140440997"
+          - id: ro-caesar
+            author: Julius Caesar
+            title: The Gallic War
+            selection: Books I-VII
+            hours: 12
+            why: "Conquest reported in the third person by the conqueror; also the plainest Latin prose there is."
+            paideia: ["passage:caesar-bg-1-1"]
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:latinLit:phi0448.phi001/
+              - kind: translation
+                source: gutenberg
+                by: W. A. McDevitte and W. S. Bohn
+                url: https://www.gutenberg.org/ebooks/10657
+                download: {url: "https://www.gutenberg.org/cache/epub/10657/pg10657.txt", format: txt, expect: "Gallico"}
+            buy:
+              - title: The Landmark Julius Caesar
+                by: ed. Kurt A. Raaflaub
+                publisher: Anchor
+                year: 2019
+                isbn13: "9780307455444"
+      - id: augustan
+        title: The Augustan poets and historian
+        readings:
+          - id: ro-eclogues-georgics
+            author: Virgil
+            title: Eclogues and Georgics
+            selection: Eclogues 1, 4, 9; Georgics I and IV
+            hours: 4
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: J. Lonsdale and S. Lee, Eclogues
+                url: https://www.gutenberg.org/ebooks/230
+              - kind: translation
+                source: gutenberg
+                by: James Rhoades, Georgics
+                url: https://www.gutenberg.org/ebooks/232
+                download: {url: "https://www.gutenberg.org/cache/epub/232/pg232.txt", format: txt, expect: "Georgics"}
+            buy:
+              - by: tr. C. Day Lewis
+                publisher: Oxford World's Classics
+                year: 2009
+                isbn13: "9780199554096"
+          - id: ro-aeneid
+            author: Virgil
+            title: Aeneid
+            selection: whole (12 books)
+            hours: 18
+            why: "Rome's answer to Homer: founding an empire, and what it costs the founder and everyone in his way."
+            paideia: ["passage:aeneid-1-1"]
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:latinLit:phi0690.phi003/
+                download: {url: "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi003/phi0690.phi003.perseus-lat2.xml", format: xml, expect: "Aeneid"}
+              - kind: translation
+                source: gutenberg
+                by: J. W. Mackail (prose)
+                url: https://www.gutenberg.org/ebooks/22456
+                download: {url: "https://www.gutenberg.org/cache/epub/22456/pg22456.txt", format: txt, expect: "Aeneid"}
+              - kind: translation
+                source: gutenberg
+                by: John Dryden (verse)
+                url: https://www.gutenberg.org/ebooks/228
+            buy:
+              - by: tr. Robert Fitzgerald
+                publisher: Vintage Classics
+                year: 1990
+                isbn13: "9780679729525"
+              - by: tr. Shadi Bartsch
+                publisher: Modern Library
+                year: 2021
+                isbn13: "9781984854124"
+                note: line-for-line, modern
+            young:
+              note: "Church's Stories from Virgil."
+              pd:
+                - kind: retelling
+                  source: gutenberg
+                  by: Alfred J. Church, Stories from Virgil
+                  url: https://www.gutenberg.org/ebooks/40622
+                  download: {url: "https://www.gutenberg.org/cache/epub/40622/pg40622.txt", format: txt, expect: "Virgil"}
+          - id: ro-livy
+            author: Livy
+            title: The History of Rome
+            selection: Books I-II (the kings and the early Republic)
+            hours: 10
+            why: "Rome's founding stories as Romans told them to themselves: Romulus, Lucretia, Horatius, Coriolanus."
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:latinLit:phi0914.phi001/
+              - kind: translation
+                source: gutenberg
+                by: D. Spillan
+                url: https://www.gutenberg.org/ebooks/19725
+                download: {url: "https://www.gutenberg.org/cache/epub/19725/pg19725.txt", format: txt, expect: "Livy"}
+            buy:
+              - title: "The Rise of Rome: Books One to Five"
+                by: tr. T. J. Luce
+                publisher: Oxford World's Classics
+                year: 2009
+                isbn13: "9780199540044"
+          - id: ro-horace
+            author: Horace
+            title: Odes
+            selection: Book I and selections from II-IV
+            hours: 3
+            paideia: ["passage:horace-1-11", "passage:catullus-5"]
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:latinLit:phi0893.phi001/
+              - kind: translation
+                source: gutenberg
+                by: John Conington
+                url: https://www.gutenberg.org/ebooks/5432
+                download: {url: "https://www.gutenberg.org/cache/epub/5432/pg5432.txt", format: txt, expect: "Horace"}
+            buy:
+              - title: The Odes of Horace (bilingual)
+                by: tr. David Ferry
+                publisher: Farrar, Straus and Giroux
+                year: 1998
+                isbn13: "9780374525729"
+          - id: ro-ovid
+            author: Ovid
+            title: Metamorphoses
+            selection: whole (15 books)
+            hours: 14
+            why: "Every myth in one continuous poem about change; the handbook later painters and poets used."
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:latinLit:phi0959.phi006/
+              - kind: translation
+                source: gutenberg
+                by: Henry T. Riley, Books I-VII
+                url: https://www.gutenberg.org/ebooks/21765
+                download: {url: "https://www.gutenberg.org/cache/epub/21765/pg21765.txt", format: txt, expect: "Metamorphoses"}
+              - kind: translation
+                source: gutenberg
+                by: Henry T. Riley, Books VIII-XV
+                url: https://www.gutenberg.org/ebooks/26073
+                download: {url: "https://www.gutenberg.org/cache/epub/26073/pg26073.txt", format: txt, expect: "Metamorphoses"}
+            buy:
+              - by: tr. Charles Martin
+                publisher: W. W. Norton
+                year: 2005
+                isbn13: "9780393326420"
+      - id: empire
+        title: The Empire
+        readings:
+          - id: ro-seneca
+            author: Seneca
+            title: Letters on Ethics (Moral Letters to Lucilius)
+            selection: letters 1-30
+            hours: 5
+            pd:
+              - kind: translation
+                source: wikisource
+                by: Richard M. Gummere
+                url: https://en.wikisource.org/wiki/Moral_letters_to_Lucilius
+            buy:
+              - title: Letters on Ethics to Lucilius
+                by: tr. Margaret Graver and A. A. Long
+                publisher: University of Chicago Press
+                year: 2017
+                isbn13: "9780226528434"
+          - id: ro-tacitus
+            author: Tacitus
+            title: Agricola, Germania, and Annals I-VI
+            selection: "Agricola and Germania whole; Annals Books I-VI (Tiberius)"
+            hours: 12
+            why: "\"They make a desert and call it peace\": the empire seen by a senator who served it."
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:latinLit:phi1351.phi005/
+              - kind: translation
+                source: gutenberg
+                by: Alfred J. Church and W. J. Brodribb, Germany and Agricola
+                url: https://www.gutenberg.org/ebooks/7524
+                download: {url: "https://www.gutenberg.org/cache/epub/7524/pg7524.txt", format: txt, expect: "Agricola"}
+            buy:
+              - title: The Annals
+                by: tr. A. J. Woodman
+                publisher: Hackett
+                year: 2004
+                isbn13: "9780872205581"
+              - title: Agricola and Germania
+                by: tr. Harold Mattingly, rev. J. B. Rives
+                publisher: Penguin Classics
+                year: 2010
+                isbn13: "9780140455403"
+          - id: ro-suetonius
+            author: Suetonius
+            title: The Twelve Caesars
+            selection: Julius, Augustus, Tiberius, Nero
+            hours: 4
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: Alexander Thomson, Julius Caesar
+                url: https://www.gutenberg.org/ebooks/6386
+                download: {url: "https://www.gutenberg.org/cache/epub/6386/pg6386.txt", format: txt, expect: "Caesar"}
+            buy:
+              - by: tr. Robert Graves, rev. J. B. Rives
+                publisher: Penguin Classics
+                year: 2007
+                isbn13: "9780140455168"
+                note: the Rives revision, not the older Grant one
+          - id: ro-plutarch
+            author: Plutarch
+            title: Parallel Lives
+            selection: "Lycurgus, Solon, Pericles, Alcibiades, Alexander; Romulus, Cato the Elder, the Gracchi, Cicero, Caesar, Antony"
+            hours: 12
+            why: "Biography as moral example: the book Montaigne, Shakespeare and the American founders read most."
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: John Dryden, rev. Arthur Hugh Clough
+                url: https://www.gutenberg.org/ebooks/674
+                download: {url: "https://www.gutenberg.org/cache/epub/674/pg674.txt", format: txt, expect: "Plutarch"}
+            buy:
+              - title: Greek Lives
+                by: tr. Robin Waterfield
+                publisher: Oxford World's Classics
+                year: 2008
+                isbn13: "9780199540051"
+              - title: Roman Lives
+                by: tr. Robin Waterfield
+                publisher: Oxford World's Classics
+                year: 2009
+                isbn13: "9780199537389"
+            young:
+              note: "The Boys' and Girls' Plutarch."
+              pd:
+                - kind: retelling
+                  source: gutenberg
+                  by: John S. White, The Boys' and Girls' Plutarch
+                  url: https://www.gutenberg.org/ebooks/2484
+                  download: {url: "https://www.gutenberg.org/cache/epub/2484/pg2484.txt", format: txt, expect: "Plutarch"}
+          - id: ro-epictetus
+            author: Epictetus
+            title: Handbook (Enchiridion) and Discourses
+            selection: the Handbook whole; Discourses Book I
+            hours: 4
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: George Long
+                url: https://www.gutenberg.org/ebooks/10661
+                download: {url: "https://www.gutenberg.org/cache/epub/10661/pg10661.txt", format: txt, expect: "Epictetus"}
+            buy:
+              - title: Discourses, Fragments, Handbook
+                by: tr. Robin Hard
+                publisher: Oxford World's Classics
+                year: 2014
+                isbn13: "9780199595181"
+          - id: ro-marcus
+            author: Marcus Aurelius
+            title: Meditations
+            selection: whole
+            hours: 4
+            why: "Stoicism as notes to oneself, by the most powerful man in the world."
+            pd:
+              - kind: original
+                source: scaife
+                url: https://scaife.perseus.org/library/urn:cts:greekLit:tlg0562.tlg001/
+              - kind: translation
+                source: gutenberg
+                by: George Long
+                url: https://www.gutenberg.org/ebooks/15877
+                download: {url: "https://www.gutenberg.org/cache/epub/15877/pg15877.txt", format: txt, expect: "Marcus Aurelius"}
+            buy:
+              - by: tr. Gregory Hays
+                publisher: Modern Library
+                year: 2003
+                isbn13: "9780812968255"
+
+  - id: late-antiquity-medieval
+    title: "Stage 3: Late antiquity and the Middle Ages"
+    weeks: 13
+    young:
+      year: 2
+      note: Bible stories, Famous Men of the Middle Ages, and Bulfinch's Age of Chivalry.
+    blurb: |
+      The classical inheritance meets Jerusalem. Read the Bible as the other
+      root of the tradition, whatever you make of it; then Augustine and
+      Boethius making Plato Christian, Aquinas doing the same for Aristotle,
+      and Dante putting all of it, Virgil included, into one poem.
+    units:
+      - id: scripture-fathers
+        title: Scripture and the Fathers
+        readings:
+          - id: md-bible
+            author: The Bible
+            title: Selections
+            selection: "Genesis, Exodus 1-24, 1-2 Samuel, Job, Ecclesiastes, Isaiah 40-55, Mark, John, Acts, Romans"
+            hours: 18
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: King James Version
+                url: https://www.gutenberg.org/ebooks/10
+                download: {url: "https://www.gutenberg.org/cache/epub/10/pg10.txt", format: txt, expect: "King James"}
+            buy:
+              - title: The New Oxford Annotated Bible with Apocrypha (NRSV, 5th ed.)
+                publisher: Oxford University Press
+                year: 2018
+                isbn13: "9780190276089"
+                note: the notes give the scholarly context the KJV lacks
+          - id: md-confessions
+            author: Augustine
+            title: Confessions
+            selection: Books I-IX
+            hours: 9
+            why: "The first autobiography of an inner life, and the classical education Augustine had, and rejected, and kept using."
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: E. B. Pusey
+                url: https://www.gutenberg.org/ebooks/3296
+                download: {url: "https://www.gutenberg.org/cache/epub/3296/pg3296.txt", format: txt, expect: "Confessions"}
+            buy:
+              - by: tr. Henry Chadwick
+                publisher: Oxford World's Classics
+                year: 2008
+                isbn13: "9780199537822"
+          - id: md-city-of-god
+            author: Augustine
+            title: The City of God
+            selection: "Books I, XIV.28, XIX"
+            hours: 6
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: Marcus Dods, vol. I
+                url: https://www.gutenberg.org/ebooks/45304
+                download: {url: "https://www.gutenberg.org/cache/epub/45304/pg45304.txt", format: txt, expect: "City of God"}
+            buy:
+              - by: tr. Henry Bettenson
+                publisher: Penguin Classics
+                year: 2003
+                isbn13: "9780140448948"
+          - id: md-boethius
+            author: Boethius
+            title: The Consolation of Philosophy
+            selection: whole
+            hours: 4
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: H. R. James
+                url: https://www.gutenberg.org/ebooks/14328
+                download: {url: "https://www.gutenberg.org/cache/epub/14328/pg14328.txt", format: txt, expect: "Consolation"}
+            buy:
+              - by: tr. Joel C. Relihan
+                publisher: Hackett
+                year: 2001
+                isbn13: "9780872205833"
+      - id: high-middle-ages
+        title: The high Middle Ages
+        readings:
+          - id: md-aquinas
+            author: Thomas Aquinas
+            title: Summa Theologica
+            selection: "I q.2 (the five ways); I-II qq.90-97 (the treatise on law)"
+            hours: 6
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: Fathers of the English Dominican Province, Part I
+                url: https://www.gutenberg.org/ebooks/17611
+                download: {url: "https://www.gutenberg.org/cache/epub/17611/pg17611.txt", format: txt, expect: "Summa"}
+              - kind: translation
+                source: gutenberg
+                by: Fathers of the English Dominican Province, Part I-II
+                url: https://www.gutenberg.org/ebooks/17897
+                download: {url: "https://www.gutenberg.org/cache/epub/17897/pg17897.txt", format: txt, expect: "Summa"}
+            buy:
+              - title: Selected Writings
+                by: ed. Ralph McInerny
+                publisher: Penguin Classics
+                year: 1998
+                isbn13: "9780140436327"
+          - id: md-dante
+            author: Dante
+            title: The Divine Comedy
+            selection: whole (Inferno, Purgatorio, Paradiso)
+            hours: 24
+            why: "The medieval universe in one poem, guided by Virgil: the place where the two halves of this course meet."
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: Henry Wadsworth Longfellow
+                url: https://www.gutenberg.org/ebooks/1004
+                download: {url: "https://www.gutenberg.org/cache/epub/1004/pg1004.txt", format: txt, expect: "Divine Comedy"}
+            buy:
+              - title: Inferno
+                by: tr. Robert and Jean Hollander
+                publisher: Anchor
+                year: 2002
+                isbn13: "9780385496988"
+              - title: Purgatorio
+                by: tr. Robert and Jean Hollander
+                publisher: Anchor
+                year: 2004
+                isbn13: "9780385497008"
+              - title: Paradiso
+                by: tr. Robert and Jean Hollander
+                publisher: Anchor
+                year: 2008
+                isbn13: "9781400031153"
+          - id: md-chaucer
+            author: Geoffrey Chaucer
+            title: The Canterbury Tales
+            selection: "General Prologue; the Knight's, Miller's, Wife of Bath's, Pardoner's and Nun's Priest's tales"
+            hours: 8
+            pd:
+              - kind: original
+                source: gutenberg
+                by: ed. D. Laing Purves
+                url: https://www.gutenberg.org/ebooks/2383
+                download: {url: "https://www.gutenberg.org/cache/epub/2383/pg2383.txt", format: txt, expect: "Canterbury"}
+            buy:
+              - by: ed. Jill Mann (Middle English)
+                publisher: Penguin Classics
+                year: 2005
+                isbn13: "9780140422344"
+            young:
+              note: "Haaren and Poland's Famous Men of the Middle Ages, and Bulfinch's Age of Chivalry."
+              pd:
+                - kind: retelling
+                  source: gutenberg
+                  by: John H. Haaren and Addison B. Poland, Famous Men of the Middle Ages
+                  url: https://www.gutenberg.org/ebooks/3725
+                  download: {url: "https://www.gutenberg.org/cache/epub/3725/pg3725.txt", format: txt, expect: "Famous Men"}
+                - kind: retelling
+                  source: gutenberg
+                  by: Thomas Bulfinch, The Age of Chivalry
+                  url: https://www.gutenberg.org/ebooks/4926
+
+  - id: renaissance-early-modern
+    title: "Stage 4: Renaissance and early modern"
+    weeks: 13
+    young:
+      year: 3
+      note: Lamb's Tales from Shakespeare, and Don Quixote's adventures read aloud in selection.
+    blurb: |
+      The classics recovered and turned against their medieval readers:
+      Machiavelli reading Livy, Montaigne reading Plutarch, Hobbes translating
+      Thucydides, Milton writing the epic Virgil's successors could not.
+    units:
+      - id: renaissance
+        title: The Renaissance
+        readings:
+          - id: rn-machiavelli
+            author: Niccolò Machiavelli
+            title: The Prince
+            selection: whole
+            hours: 3
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: W. K. Marriott
+                url: https://www.gutenberg.org/ebooks/1232
+                download: {url: "https://www.gutenberg.org/cache/epub/1232/pg1232.txt", format: txt, expect: "Prince"}
+            buy:
+              - by: tr. Harvey C. Mansfield, 2nd ed.
+                publisher: University of Chicago Press
+                year: 1998
+                isbn13: "9780226500447"
+          - id: rn-montaigne
+            author: Michel de Montaigne
+            title: Essays
+            selection: "To philosophise is to learn to die; Of the education of children; Of cannibals; Of experience"
+            hours: 6
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: Charles Cotton, vol. 1
+                url: https://www.gutenberg.org/ebooks/3581
+                download: {url: "https://www.gutenberg.org/cache/epub/3581/pg3581.txt", format: txt, expect: "Montaigne"}
+            buy:
+              - title: The Complete Essays
+                by: tr. M. A. Screech
+                publisher: Penguin Classics
+                year: 1993
+                isbn13: "9780140446043"
+          - id: rn-shakespeare
+            author: William Shakespeare
+            title: Hamlet, King Lear, The Tempest
+            selection: the three plays (and Julius Caesar and Antony and Cleopatra after Plutarch, if there is time)
+            hours: 10
+            pd:
+              - kind: original
+                source: gutenberg
+                by: Complete Works
+                url: https://www.gutenberg.org/ebooks/100
+                download: {url: "https://www.gutenberg.org/cache/epub/100/pg100.txt", format: txt, expect: "Shakespeare"}
+            buy:
+              - title: Hamlet (Folger Shakespeare Library)
+                publisher: Simon & Schuster
+                year: 2003
+                isbn13: "9780743477123"
+              - title: King Lear (Folger Shakespeare Library)
+                publisher: Simon & Schuster
+                year: 2004
+                isbn13: "9780743482769"
+              - title: The Tempest (Folger Shakespeare Library)
+                publisher: Simon & Schuster
+                year: 2004
+                isbn13: "9780743482837"
+            young:
+              note: "Charles and Mary Lamb's Tales from Shakespeare."
+              pd:
+                - kind: retelling
+                  source: gutenberg
+                  by: Charles and Mary Lamb, Tales from Shakespeare
+                  url: https://www.gutenberg.org/ebooks/573
+                  download: {url: "https://www.gutenberg.org/cache/epub/573/pg573.txt", format: txt, expect: "Shakespeare"}
+          - id: rn-cervantes
+            author: Miguel de Cervantes
+            title: Don Quixote
+            selection: Part I whole; Part II chapters 1-30 and 58-74
+            hours: 24
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: John Ormsby
+                url: https://www.gutenberg.org/ebooks/996
+                download: {url: "https://www.gutenberg.org/cache/epub/996/pg996.txt", format: txt, expect: "Quixote"}
+            buy:
+              - by: tr. Edith Grossman
+                publisher: Ecco
+                year: 2005
+                isbn13: "9780060934347"
+      - id: early-modern
+        title: Early modern philosophy and poetry
+        readings:
+          - id: em-descartes
+            author: René Descartes
+            title: Discourse on Method and Meditations
+            selection: both
+            hours: 5
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: John Veitch, Discourse on Method
+                url: https://www.gutenberg.org/ebooks/59
+                download: {url: "https://www.gutenberg.org/cache/epub/59/pg59.txt", format: txt, expect: "Discourse"}
+            buy:
+              - title: Discourse on Method and Meditations on First Philosophy
+                by: tr. Donald A. Cress, 4th ed.
+                publisher: Hackett
+                year: 1998
+                isbn13: "9780872204201"
+          - id: em-hobbes
+            author: Thomas Hobbes
+            title: Leviathan
+            selection: "Parts I-II (chapters 1-31)"
+            hours: 10
+            pd:
+              - kind: original
+                source: gutenberg
+                by: Hobbes (1651 English)
+                url: https://www.gutenberg.org/ebooks/3207
+                download: {url: "https://www.gutenberg.org/cache/epub/3207/pg3207.txt", format: txt, expect: "Leviathan"}
+            buy:
+              - by: ed. Edwin Curley
+                publisher: Hackett
+                year: 1994
+                isbn13: "9780872201774"
+          - id: em-locke
+            author: John Locke
+            title: Second Treatise of Government
+            selection: whole
+            hours: 4
+            pd:
+              - kind: original
+                source: gutenberg
+                by: Locke
+                url: https://www.gutenberg.org/ebooks/7370
+                download: {url: "https://www.gutenberg.org/cache/epub/7370/pg7370.txt", format: txt, expect: "Treatise"}
+            buy:
+              - by: ed. C. B. Macpherson
+                publisher: Hackett
+                year: 1980
+                isbn13: "9780915144860"
+          - id: em-milton
+            author: John Milton
+            title: Paradise Lost
+            selection: "Books I-IV, IX-XII"
+            hours: 10
+            pd:
+              - kind: original
+                source: gutenberg
+                by: Milton
+                url: https://www.gutenberg.org/ebooks/26
+                download: {url: "https://www.gutenberg.org/cache/epub/26/pg26.txt", format: txt, expect: "Paradise Lost"}
+            buy:
+              - by: ed. Gordon Teskey (Norton Critical, 2nd ed.)
+                publisher: W. W. Norton
+                year: 2020
+                isbn13: "9780393617085"
+          - id: em-pascal
+            author: Blaise Pascal
+            title: Pensées
+            selection: "sections I-III (the wager, the misery of man without God)"
+            hours: 4
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: W. F. Trotter
+                url: https://www.gutenberg.org/ebooks/18269
+                download: {url: "https://www.gutenberg.org/cache/epub/18269/pg18269.txt", format: txt, expect: "Pens"}
+            buy:
+              - by: tr. A. J. Krailsheimer
+                publisher: Penguin Classics
+                year: 1995
+                isbn13: "9780140446456"
+
+  - id: modern
+    title: "Stage 5: The modern world"
+    weeks: 16
+    young:
+      year: 4
+      note: Austen and Darwin's voyage chapters read aloud; the American founding documents.
+    blurb: |
+      The arguments the classics started, carried into commercial society,
+      revolution and democracy, and the first serious attacks on the whole
+      inheritance. End where Nietzsche, a classicist by training, turns it
+      against itself.
+    units:
+      - id: enlightenment-revolution
+        title: Enlightenment and revolution
+        readings:
+          - id: mo-smith
+            author: Adam Smith
+            title: The Wealth of Nations
+            selection: "Book I chapters 1-8; Book IV chapters 1-2; Book V chapter 1 part 3 article 2"
+            hours: 8
+            pd:
+              - kind: original
+                source: gutenberg
+                by: Smith
+                url: https://www.gutenberg.org/ebooks/3300
+                download: {url: "https://www.gutenberg.org/cache/epub/3300/pg3300.txt", format: txt, expect: "Wealth of Nations"}
+            buy:
+              - by: ed. Edwin Cannan
+                publisher: Modern Library
+                year: 2000
+                isbn13: "9780679783367"
+          - id: mo-rousseau
+            author: Jean-Jacques Rousseau
+            title: The Social Contract
+            selection: whole
+            hours: 4
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: G. D. H. Cole
+                url: https://www.gutenberg.org/ebooks/46333
+                download: {url: "https://www.gutenberg.org/cache/epub/46333/pg46333.txt", format: txt, expect: "Social Contract"}
+            buy:
+              - title: The Social Contract and Other Later Political Writings
+                by: ed. Victor Gourevitch, 2nd ed.
+                publisher: Cambridge University Press
+                year: 2018
+                isbn13: "9781316605448"
+          - id: mo-federalist
+            author: Alexander Hamilton, James Madison and John Jay
+            title: The Federalist
+            selection: "Nos. 1, 9, 10, 39, 47-51, 70, 78"
+            hours: 5
+            why: "Read against Aristotle's Politics and Polybius: the classical theory of the mixed constitution, rebuilt for a large republic."
+            pd:
+              - kind: original
+                source: gutenberg
+                by: Hamilton, Madison and Jay
+                url: https://www.gutenberg.org/ebooks/1404
+                download: {url: "https://www.gutenberg.org/cache/epub/1404/pg1404.txt", format: txt, expect: "Federalist"}
+            buy:
+              - title: "The Federalist (Gideon edition)"
+                by: eds. George W. Carey and James McClellan
+                publisher: Liberty Fund
+                year: 2001
+                isbn13: "9780865972896"
+          - id: mo-burke
+            author: Edmund Burke
+            title: Reflections on the Revolution in France
+            selection: whole
+            hours: 7
+            pd:
+              - kind: original
+                source: gutenberg
+                by: Works, vol. 3
+                url: https://www.gutenberg.org/ebooks/15679
+                download: {url: "https://www.gutenberg.org/cache/epub/15679/pg15679.txt", format: txt, expect: "Revolution in France"}
+            buy:
+              - by: ed. L. G. Mitchell
+                publisher: Oxford World's Classics
+                year: 2009
+                isbn13: "9780199539024"
+          - id: mo-kant
+            author: Immanuel Kant
+            title: Groundwork of the Metaphysics of Morals
+            selection: whole
+            hours: 5
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: Thomas Kingsmill Abbott
+                url: https://www.gutenberg.org/ebooks/5682
+                download: {url: "https://www.gutenberg.org/cache/epub/5682/pg5682.txt", format: txt, expect: "Metaphysic of Morals"}
+            buy:
+              - by: tr. Mary Gregor, rev. Jens Timmermann
+                publisher: Cambridge University Press
+                year: 2012
+                isbn13: "9781107401068"
+      - id: nineteenth-century
+        title: The nineteenth century
+        readings:
+          - id: mo-tocqueville
+            author: Alexis de Tocqueville
+            title: Democracy in America
+            selection: "Vol. I part 1 ch. 2-5, part 2 ch. 6-7; Vol. II part 2 ch. 1-8, part 4 ch. 6-7"
+            hours: 10
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: Henry Reeve, vol. 1
+                url: https://www.gutenberg.org/ebooks/815
+                download: {url: "https://www.gutenberg.org/cache/epub/815/pg815.txt", format: txt, expect: "Democracy in America"}
+              - kind: translation
+                source: gutenberg
+                by: Henry Reeve, vol. 2
+                url: https://www.gutenberg.org/ebooks/816
+                download: {url: "https://www.gutenberg.org/cache/epub/816/pg816.txt", format: txt, expect: "Democracy in America"}
+            buy:
+              - by: tr. Harvey C. Mansfield and Delba Winthrop
+                publisher: University of Chicago Press
+                year: 2002
+                isbn13: "9780226805368"
+          - id: mo-mill
+            author: John Stuart Mill
+            title: On Liberty
+            selection: whole
+            hours: 4
+            pd:
+              - kind: original
+                source: gutenberg
+                by: Mill
+                url: https://www.gutenberg.org/ebooks/34901
+                download: {url: "https://www.gutenberg.org/cache/epub/34901/pg34901.txt", format: txt, expect: "Liberty"}
+          - id: mo-austen
+            author: Jane Austen
+            title: Pride and Prejudice
+            selection: whole
+            hours: 9
+            pd:
+              - kind: original
+                source: gutenberg
+                by: Austen
+                url: https://www.gutenberg.org/ebooks/1342
+                download: {url: "https://www.gutenberg.org/cache/epub/1342/pg1342.txt", format: txt, expect: "Pride and Prejudice"}
+          - id: mo-darwin
+            author: Charles Darwin
+            title: On the Origin of Species
+            selection: "chapters I-VI and XIV"
+            hours: 9
+            pd:
+              - kind: original
+                source: gutenberg
+                by: Darwin (1st ed., 1859)
+                url: https://www.gutenberg.org/ebooks/1228
+                download: {url: "https://www.gutenberg.org/cache/epub/1228/pg1228.txt", format: txt, expect: "Origin of Species"}
+          - id: mo-dostoevsky
+            author: Fyodor Dostoevsky
+            title: The Brothers Karamazov
+            selection: whole
+            hours: 30
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: Constance Garnett
+                url: https://www.gutenberg.org/ebooks/28054
+                download: {url: "https://www.gutenberg.org/cache/epub/28054/pg28054.txt", format: txt, expect: "Karamazov"}
+            buy:
+              - by: tr. Richard Pevear and Larissa Volokhonsky
+                publisher: Farrar, Straus and Giroux
+                year: 2002
+                isbn13: "9780374528379"
+          - id: mo-nietzsche
+            author: Friedrich Nietzsche
+            title: Beyond Good and Evil
+            selection: whole
+            hours: 6
+            why: "A classical philologist's attack on Plato and on the morality the rest of this list assumes. Finish here and argue back."
+            pd:
+              - kind: translation
+                source: gutenberg
+                by: Helen Zimmern
+                url: https://www.gutenberg.org/ebooks/4363
+                download: {url: "https://www.gutenberg.org/cache/epub/4363/pg4363.txt", format: txt, expect: "Beyond Good and Evil"}
+            buy:
+              - by: tr. Walter Kaufmann
+                publisher: Vintage
+                year: 1989
+                isbn13: "9780679724650"

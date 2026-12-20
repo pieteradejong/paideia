@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild every generated file in web/ from data/curated/ and essays/.
+"""Rebuild every generated file -- web/ and docs/curriculum.md -- from data/curated/ and essays/.
 
 Order matters only in that the essay build is last: it is the one with a native
 dependency, so the data views are already on disk if it bails.
@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STEPS = ["build_timeline.py", "build_readings.py", "build_lessons.py", "build_language.py",
-         "build_essays.py"]
+         "build_curriculum.py", "build_essays.py"]
 
 
 def main() -> int:

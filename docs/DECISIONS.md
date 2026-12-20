@@ -122,3 +122,83 @@ Rejected: newest-everywhere (3.11.2 had not had time to settle). Rejected: leavi
 the upgrade (`diff -r` on `web/data/` and `web/essays/`); `make pdf` builds the essay PDF under
 WeasyPrint 70.0 (not inspected visually); `./test.sh` all green. Revisit Markdown 3.11.x once it
 has gone two weeks without a patch (`TODO.md`).
+
+## 7. Python 3.15 locally and in CI
+**Date:** 2026-11-16
+**Context:** Homebrew removed Python 3.14 from this machine (it upgraded `python3` to 3.15.2 on
+2026-10-27), so `.venv/` pointed at a missing interpreter and nothing could build or test. CI was
+pinned to 3.14 (#2) and `test.sh`'s `python` step requires the venv to match CI. Pieter asked to move
+to 3.15, the latest stable line, and verify the templates still work.
+**Decision:** CI's `python-version` is `'3.15'`; `init.sh` tries `python3.15` first. The four
+pinned packages are unchanged: all install and run on 3.15.2. This revises the Python version in #2.
+Rejected: reinstalling `python@3.14` only for this repo (a second interpreter kept for one project,
+and the move would only be postponed). The 3.15 line is about six weeks old (3.15.0 in October,
+3.15.2 now), past the two-week settling rule in #6.
+**Verified:** 2026-11-16. `./init.sh` → `creating .venv/ with python3.15`; `pip check` clean;
+`./test.sh` → python, pins, secrets, shell, compile, js, links, build, reproducible, unit all PASS;
+`make pdf` renders the essay PDF under WeasyPrint 70.0 / cffi 2.1.1 and its first page was checked by
+eye (headings, italics, typographic quotes intact). CI on 3.15 not yet run: Verified NOT YET for the
+GitHub runner until the next push (`TODO.md`).
+
+## 8. The curriculum is YAML that generates a committed markdown file
+**Date:** 2026-11-16
+**Context:** Pieter asked for a classical-education curriculum, with materials, as markdown in this
+repo (staged: Greece and Rome as the core, then the canon forward; adult and young-learner paces).
+A reading plan fails in ways a reader only finds at the moment of reading: a link to nothing, an
+ISBN for a different book, a reading with no way to get it, weeks that do not add up.
+**Decision:** `data/curated/curriculum.yaml` is the source; `scripts/build_curriculum.py` validates it
+and writes `docs/curriculum.md`, which is committed so it reads on GitHub without a build. Week
+numbers are computed from per-reading hour estimates at `reading_hours_per_week`, never written.
+The young-learner pace is the four-year history cycle taken three times (ages 6-9, 10-13, 14-17);
+each stage is one year of it. The download list for `make texts` comes from the same file.
+Rejected: hand-written markdown (nothing checks it, and the download list would be a second copy).
+Rejected: a Curriculum tab in the site for now (a view is more work than the content justifies
+until the list has settled; left open in `TODO.md`). Rejected: generating the markdown into a
+gitignored path (Pieter asked for markdown in the repo; a stale copy is caught by a test instead).
+**Verified:** 2026-11-16. `make curriculum` → `docs/curriculum.md 51 KB (4 strands, 6 stages,
+16 units, 75 readings)`; seven `BuildRefuses` cases (duplicate id, ISBN checksum, no materials,
+dangling site reference, download of an in-copyright work, download without `expect`, hours that do
+not fit the weeks) and `test_curriculum_md_is_up_to_date` pass (`make test` → 37 OK). The validator
+caught the first draft's weeks: 568 reading hours had been declared as 178 weeks; corrected to 95.
+
+## 9. Materials: public-domain translations for free, verified modern editions to buy
+**Date:** 2026-11-16
+**Context:** Pieter chose free public-domain texts, recommended editions to buy, and local copies.
+Public-domain English translations are mostly Victorian (the reader uses its own renderings for
+this reason, README "On the translations"); modern translations are better but in copyright.
+**Decision:** Each reading gives the original where Perseus/Scaife has it, the best public-domain
+translation (Project Gutenberg first, then Wikisource, LacusCurtius, MIT Classics), and one or two
+modern editions to buy. Gutenberg numbers were taken from Project Gutenberg's own catalogue
+(`pg_catalog.csv`), not from memory, and each download carries an `expect` string that
+`fetch_texts.py` checks. Every ISBN-13 was confirmed against publisher, library (Open Library,
+WorldCat, HathiTrust) or several bookseller listings on 2026-11-16 by three research passes, and the
+build checks every checksum. A work still in copyright (`modern: true`) is buy-only.
+Rejected: ISBNs from memory (three corrections were needed: the Oresteia is *Aeschylus II* in the
+Chicago 3rd edition, Cress's 4th edition is the combined Discourse and Meditations, and *Roma
+Aeterna* is in a 2nd edition). Rejected: linking pirate or grey-market copies of modern translations.
+**Verified:** 2026-11-16. 68 editions checked, all CONFIRMED or CORRECTED, none left unconfirmed;
+`build_curriculum.py` passes every ISBN checksum. In-print status rests on retailer listings, not
+publisher stock checks; the Aristophanes *Four Plays* (Plume) may be print-on-demand (noted inline).
+
+## 10. Curriculum texts download to data/raw/texts/, checked, not backed up
+**Date:** 2026-11-16
+**Context:** Pieter asked for downloaded copies on disk as well as links. The texts are public
+domain but third-party files (Gutenberg's licence header, Perseus CC BY-SA), and they are large.
+**Decision:** `make texts` (`scripts/fetch_texts.py`) saves every `download` in `curriculum.yaml`
+to `data/raw/texts/<reading-id>-<n>.<ext>` (young-learner texts: `-young-<n>`), the names
+`docs/curriculum.md` prints, one request at a time with a 2 s pause and a plain client name. Each
+file must contain its `expect` text in the first 20 KB or it is not saved. `data/raw/` is already
+gitignored. The folder is rebuildable from the YAML, so it is **not** added to
+`~/docs/.backup/dev-includes.txt`. Rejected: committing the texts (third-party files, 69 MB, and the
+repo's no-large-files rule). Rejected: Gutenberg's rsync mirror (whole-collection tool; 86 files do
+not need it).
+**Verified:** 2026-11-16. First run: 84 of 86 saved; the two failures were real errors the checks
+were built to catch (Gutenberg 21076 has no plain text, so it now downloads HTML; the Perseus Iliad
+XML titles itself Ἰλιάς, so its `expect` is now its CTS id). Second run: 86 of 86, 69 MB;
+`git status --ignored data/raw` → `!! data/raw/`; the Burke volume contains "Revolution in France".
+`fetch_texts.py --check-links` → 182 of 205 URLs answer; all 23 failures are `scaife.perseus.org`,
+where TLS handshakes failed from this machine and from WebFetch alike (www.perseus.tufts.edu too) —
+a Perseus-side outage. The 23 URNs were instead confirmed against the Perseus `canonical-greekLit` /
+`canonical-latinLit` catalogues on GitHub (each `__cts__.xml` names the expected work); Sappho's
+`tlg0009.tlg001` was not there and its Scaife link was dropped. Scaife pages: Verified NOT YET until
+the check is re-run (`TODO.md`).

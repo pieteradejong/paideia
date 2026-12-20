@@ -20,13 +20,15 @@ session gets an entry in `docs/worklog.md` (newest first).
 
 ```zsh
 make init          # .venv + pip install -r requirements.txt
-make data          # rebuild web/data/ and web/essays/
+make data          # rebuild web/data/, web/essays/ and docs/curriculum.md
 make serve         # http://localhost:8000/  (PORT=8080 to change)
 make test          # contract tests
 ./test.sh          # every check: pins, js, links, build, reproducible, unit, gate; --quick, --fetch, --ci
 make pdf           # essays to PDF in out/ (needs WeasyPrint native libs)
 make sources       # list third-party datasets and licenses
 make fetch         # download them into data/raw/ (gitignored)
+make curriculum    # rebuild docs/curriculum.md from data/curated/curriculum.yaml (also in `make data`)
+make texts         # download the curriculum's public-domain texts into data/raw/texts/ (gitignored)
 make clean         # remove generated output
 ```
 
@@ -38,6 +40,8 @@ make clean         # remove generated output
 data/curated/*.yaml  ──►  scripts/build_*.py  ──►  web/data/*.json  ──►  web/js/*.js
 data/curated/language/{latin,greek}/*.yaml ──► build_language.py ──► language-{latin,greek}.json
 essays/*.md          ──►  scripts/build_essays.py ──► web/essays/*.html
+data/curated/curriculum.yaml ──► build_curriculum.py ──► docs/curriculum.md (committed)
+                             └─► fetch_texts.py      ──► data/raw/texts/ (gitignored)
 ```
 
 - `web/data/` and `web/essays/` are **generated and gitignored**. CI rebuilds them
@@ -78,6 +82,13 @@ Current validations, by file:
   only words taught by then (else `glossed`), aligns line for line, and `leads_to` an
   existing passage; each paradigm introduced exactly once. Drills and stress/accent
   questions are generated from the tables and the vocabulary, never hand-written.
+- `build_curriculum.py` — reading ids unique across strands and stages; every reading has a free text, an
+  edition to buy or a page in this site; every ISBN-13 passes its checksum; URLs are https; a `modern` (in
+  copyright) reading has no download; every download names the text it `expect`s, which `fetch_texts.py`
+  checks so a wrong Gutenberg number fails loudly; `paideia:` references resolve; each stage's hours fit
+  its weeks at `reading_hours_per_week` (±15%); the four cycle years are all covered. Week numbers are
+  computed from hours, never written. `docs/curriculum.md` is generated but committed;
+  `test_curriculum_md_is_up_to_date` fails if it is stale.
 
 `tests/test_build.py` has a `BuildRefuses` class that feeds broken YAML to each
 validator and asserts it exits 1. If you add a validation, add its test there.

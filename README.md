@@ -16,6 +16,8 @@ in this repository is trying to be.
 | **Read** (`reader.html`) | Greek and Latin beside a plain modern English rendering, line for line, with the commentary moved from the foot of the page into the margin, plus the English words that descend from each passage. | 7 passages, 41 lines |
 | **Essays** (`essays.html`) | Longer arguments. One markdown source each, rendering to this site and to a print PDF. | 1 essay |
 
+Beside the site, a **curriculum**: [`docs/curriculum.md`](docs/curriculum.md), a staged reading plan for a whole classical education. It runs from Homer to Nietzsche, with Latin and Greek, logic, rhetoric and the quadrivium alongside, at an adult pace and a young-learner pace. Every reading names a free public-domain text, an edition to buy (ISBNs verified), or both, and `make texts` downloads the free ones. It is generated from `data/curated/curriculum.yaml`, and the build refuses a broken link format, a bad ISBN, a reading with no materials or a schedule that does not add up.
+
 Everything is static: Python builds JSON out of hand-curated YAML, the browser
 draws it. No server, no database, no front-end build step, no framework.
 
@@ -25,7 +27,8 @@ draws it. No server, no database, no front-end build step, no framework.
 make init     # .venv + dependencies
 make data     # build web/data/ and web/essays/ from data/curated/ and essays/
 make serve    # http://localhost:8000/
-make test     # 29 contract tests
+make test     # 37 contract tests
+make texts    # download the curriculum's free texts into data/raw/texts/ (network)
 ```
 
 `make help` lists every target.

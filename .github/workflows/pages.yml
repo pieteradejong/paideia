@@ -34,7 +34,7 @@ jobs:
 
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: '3.14'
+          python-version: '3.15'
           cache: pip
 
       # D108: the repo's own ./test.sh is the gate. It builds web/data/ and web/essays/ from the

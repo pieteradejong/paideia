@@ -3,7 +3,7 @@
 # Mirrors .github/workflows/pages.yml (build, then test); `./run.sh test` runs this.
 #   ./test.sh            compile, build web/data/ + web/essays/ from the curated sources, contract tests
 #   ./test.sh --quick    compile and contract tests only (uses the existing build output)
-#   ./test.sh --fetch    also `make fetch` first (network: downloads the third-party datasets)
+#   ./test.sh --fetch    also `make fetch` and check every curriculum link (network)
 #   ./test.sh --ci       skip the local security gate (CI runs it in its own job)
 # Every step runs even after an earlier failure; a summary table lists them all.
 set -euo pipefail
@@ -160,6 +160,8 @@ run_step compile check_compile
 run_step js      check_js
 run_step links   check_links
 if [ "$FETCH" -eq 1 ]; then run_step fetch make fetch; else skip_step fetch "pass --fetch (network)"; fi
+if [ "$FETCH" -eq 1 ]; then run_step text-links "$PY" scripts/fetch_texts.py --check-links
+else skip_step text-links "pass --fetch (network)"; fi
 if [ "$QUICK" -eq 1 ]; then
     skip_step build "--quick"
     skip_step reproducible "--quick"

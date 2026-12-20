@@ -12,17 +12,34 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ### Changed
 
+- Python 3.14 → 3.15, locally (`init.sh` prefers `python3.15`) and in CI (`pages.yml`). Homebrew had
+  removed 3.14, leaving `.venv/` broken; the pinned packages are unchanged and the build output, tests
+  and essay PDF all pass on 3.15.2 (`docs/DECISIONS.md` #7).
+
 - `./test.sh` gains six steps: `pins` (requirements pinned with `==` and installed at that
   version; third-party actions pinned by SHA), `js` (every view module syntax-checked by Node),
   `links` (every local script, stylesheet and module import a page loads exists; relative links
   in the docs resolve), `reproducible` (a second build is byte-identical to the first), and
   `gate` (the workspace security gate; `--ci` skips it). `secrets` also refuses tracked build
-  output or raw data, and `python` now requires the Python version CI uses (3.14), not ≥ 3.11.
+  output or raw data, and `python` now requires the Python version CI uses (3.15 since #7), not ≥ 3.11.
 
 - Dependencies: PyYAML 6.0.3, Jinja2 3.1.6, WeasyPrint 70.0. Markdown 3.7 → 3.10.3, held
   below 3.11 until that line settles (`docs/DECISIONS.md` #6). The build output is unchanged.
 
 ### Added
+
+- **Curriculum** (`docs/curriculum.md`): a staged classical-education reading plan, 75 readings in six
+  stages (Foundations, Greece, Rome, late antiquity and the Middle Ages, Renaissance and early modern,
+  the modern world) and four strands (Latin and Greek, logic, rhetoric, the quadrivium), at an adult pace
+  (6 reading hours a week; week numbers computed from hour estimates) and a young-learner pace (a
+  four-year cycle taken three times, with public-domain retellings for ages 6-9). Every reading names a
+  free text (Project Gutenberg, Perseus/Scaife, Wikisource, LacusCurtius), a modern edition to buy with a
+  verified ISBN-13, or both. Generated from `data/curated/curriculum.yaml` by `scripts/build_curriculum.py`
+  (`make curriculum`, also run by `make data`), which refuses bad ISBNs, readings with no materials,
+  dangling site references and schedules that do not add up (`docs/DECISIONS.md` #8, #9).
+- `make texts` (`scripts/fetch_texts.py`): downloads the curriculum's public-domain texts into
+  `data/raw/texts/` (gitignored), checking each file names the work it should; `--check-links` checks
+  every URL, and `./test.sh --fetch` runs it as the `text-links` step (`docs/DECISIONS.md` #10).
 
 - **Language tab** (`language.html`): Classical Latin and Attic Greek in parallel, units 0–1
   of each. Sounds under two (Latin) or three (Greek) pronunciation systems in IPA; grammar

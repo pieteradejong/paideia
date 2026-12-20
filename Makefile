@@ -1,4 +1,4 @@
-.PHONY: help init data pdf serve test sources clean
+.PHONY: help init data curriculum texts pdf serve test sources clean
 
 PY ?= ./.venv/bin/python
 PORT ?= 8000
@@ -15,6 +15,14 @@ init:
 ## data: rebuild every generated file in web/ from data/curated/ and essays/
 data:
 	$(PY) scripts/build_all.py
+
+## curriculum: rebuild docs/curriculum.md from data/curated/curriculum.yaml (also part of `make data`)
+curriculum:
+	$(PY) scripts/build_curriculum.py
+
+## texts: download the curriculum's public-domain texts into data/raw/texts/ (gitignored)
+texts:
+	$(PY) scripts/fetch_texts.py
 
 ## pdf: rebuild, and also render each essay to a print PDF in out/ (needs WeasyPrint)
 pdf:

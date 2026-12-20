@@ -4,6 +4,52 @@ Newest first. One entry per working session: what changed, what was decided, wha
 and what is still open. Decisions are recorded in full in [`DECISIONS.md`](DECISIONS.md); this
 log indexes them. Behaviour-relevant changes also go in [`../CHANGELOG.md`](../CHANGELOG.md).
 
+## 2026-11-16: Python 3.15; the curriculum
+
+### Requests, in order
+
+1. "Assemble a classical education curriculum including materials" (plan approved: staged, Greece
+   and Rome then the canon forward; adult and young-learner paces; markdown in this repo; free
+   public-domain texts, editions to buy, and downloaded copies).
+2. Fix the broken `.venv/` first: "move to 3.15 and verify that all templates still work".
+
+State at open: `main` clean and level with `origin`. `.venv/` broken: Homebrew had removed Python
+3.14 on 2026-10-27, so `.venv/bin/python` pointed at nothing and nothing could build or test.
+
+### Changes
+
+- Python 3.15 locally (`init.sh`) and in CI (`pages.yml`); `docs/DECISIONS.md` #7.
+- The curriculum: `data/curated/curriculum.yaml` → `scripts/build_curriculum.py` →
+  `docs/curriculum.md` (75 readings, 6 stages, 4 strands); `make curriculum`, also in `make data`
+  (#8). Materials policy and ISBN verification (#9). `make texts` / `scripts/fetch_texts.py`
+  downloads 86 public-domain texts into `data/raw/texts/` and checks each one; `--check-links`,
+  run by `./test.sh --fetch` as `text-links` (#10).
+- Eight new tests: seven `BuildRefuses` cases for the curriculum validator and
+  `test_curriculum_md_is_up_to_date` (37 in all).
+- Outside this repo: `~/dev/templates` checked on 3.15 (all eight `test.sh` green, after a
+  Prettier re-wrap of four Nov 3 markdown files in `ts-web/production-ready` and
+  `node-express/production-ready`); `templates/TODO.md` item 23 closed and item 25 added (port clash
+  with the native Postgres).
+
+### Verified
+
+| What | How | Result |
+|---|---|---|
+| Python 3.15 | `./init.sh`; `./test.sh` | venv on 3.15.2; all steps PASS |
+| Essay PDF on 3.15 | `make pdf`; first page rendered and looked at | correct |
+| Templates on 3.15 | `./test.sh` in all eight; `POSTGRES_PORT=55432 ./test.sh --integration` in py-fastapi/production-ready | all PASS |
+| Curriculum build | `make curriculum`; `make test` | 75 readings; 37 tests OK |
+| ISBNs | three research passes + build checksum | 68 editions, 3 corrected, 0 unconfirmed |
+| Gutenberg numbers | Gutenberg's `pg_catalog.csv`, then `expect` checks on download | 86 of 86 texts saved |
+| Links | `fetch_texts.py --check-links` | 182 of 205; the 23 failures are a Perseus TLS outage, URNs checked on GitHub instead |
+| Whole repo | `./test.sh` | all green (fetch steps skipped) |
+
+### Open
+
+In `../TODO.md`: CI on 3.15 after the next push; Scaife link re-check; a Curriculum tab or not;
+the thin music strand; the Aristophanes edition; a classicist's read of the selections and hours.
+Committed and pushed 2026-12-20, on Pieter's OK.
+
 ## 2026-10-27: test.sh hardened; no merge with forparents
 
 ### Requests, in order
