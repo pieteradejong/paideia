@@ -27,7 +27,7 @@ draws it. No server, no database, no front-end build step, no framework.
 make init     # .venv + dependencies
 make data     # build web/data/ and web/essays/ from data/curated/ and essays/
 make serve    # http://localhost:8000/
-make test     # 39 contract tests
+make test     # 41 contract tests
 make texts    # download the curriculum's free texts into data/raw/texts/ (network)
 ```
 
