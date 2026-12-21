@@ -19,8 +19,12 @@ sha="${VERCEL_GIT_COMMIT_SHA:-$(git rev-parse HEAD 2> /dev/null || echo unknown)
 case "$sha" in *[!0-9a-f]*) [ "$sha" = unknown ] || { echo "unexpected commit sha: $sha"; exit 1; } ;; esac
 
 if [ -n "${VERCEL:-}" ]; then
-    # Vercel's image: its own python3, the build packages at the versions requirements.txt pins.
-    PY=python3
+    # Vercel's image: its python3 is managed by uv and refuses a system-wide pip install
+    # (PEP 668), so the build packages go into a throwaway venv, at the versions
+    # requirements.txt pins.
+    venv="$(mktemp -d)/venv"
+    python3 -m venv "$venv"
+    PY="$venv/bin/python"
     reqs="$(mktemp)"; grep -v -i "^weasyprint" requirements.txt > "$reqs"
     "$PY" -m pip install --quiet --disable-pip-version-check -r "$reqs"
 else

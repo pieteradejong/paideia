@@ -250,3 +250,27 @@ passes; spot check of eight ISBNs against Open Library (`curl https://openlibrar
 (Faulkner, Yeats) answer 200; two new `BuildRefuses` tests (an elective reusing a scheduled id, a
 shelf with no readings) and `CurriculumPage` pass. The electives' links have not been through
 `fetch_texts.py --check-links` yet (`TODO.md`).
+
+## 13. The repo is public
+**Date:** 2026-12-20
+**Context:** Pieter asked for the repo to be made public along with the deploy. It was private
+since #1; the content was always meant for a general reader (README, the editorial position), and
+the code and content licences (`LICENSE`, `LICENSE-CONTENT`) were in the first commit.
+**Decision:** Public, after the go-public checklist (`dotfiles/docs/policy/security-and-privacy.md`
+§5): history, identities and secrets audited; the workspace audit read; the account-wide GitHub
+sweep green. The public baseline is applied to this repo: secret scanning and push protection,
+private vulnerability reporting, CodeQL default setup, ruleset `baseline-main` (no deletion or
+force-push of `main`); Dependabot alerts and a read-only workflow token were already on. The docs
+keep their mentions of the private `forparents` repo and of workspace paths: they name things,
+reveal nothing of their contents, and are in the history in any case.
+Rejected: rewriting history to remove those mentions (pushed history is never rewritten, and there
+is nothing in them to protect). Rejected: staying private and deploying anyway (Pieter asked for
+public; Vercel would serve the site either way).
+**Verified:** 2026-12-20. `git log --all --format='%ae%n%ce' | sort -u` → only the noreply address;
+`gitleaks git --redact .` → 9 commits, no leaks; `git grep` for home paths, emails, phone numbers
+and private IPs → none; `dev-audit.sh --github --history` → no FAIL for paideia (WARNs handled or in
+`TODO.md`); `github-security-sweep.sh --apply --only dep` → 40 repos given Dependabot alerts, then
+`--check` → 0 need changes; `gh repo view --json visibility` → `PUBLIC`; read back: secret scanning
+and push protection enabled, private vulnerability reporting true, CodeQL `configured`, ruleset
+`baseline-main` present. Secret-scanning extras (non-provider patterns, validity checks) stayed
+disabled after the PATCH: not offered here.

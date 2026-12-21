@@ -49,12 +49,14 @@ const panesFor = (unit) => PANES.filter(([, , has]) => has(unit));
 
 function parse() {
   const [lang, unitId, pane] = location.hash.slice(1).split("/");
-  const course = COURSES[lang] ? lang : "latin";
+  // Take the course and pane from the known keys, never from the hash itself: the hash is user
+  // input, and COURSES[lang] alone would accept inherited names like "constructor".
+  const course = Object.keys(COURSES).find((k) => k === lang) ?? "latin";
   if (unitId === "review") return { lang: course, review: true };
   const units = COURSES[course].units;
   const unit = units.find((u) => u.id === unitId) ?? units[0];
   const ids = panesFor(unit).map(([id]) => id);
-  return { lang: course, unit, pane: ids.includes(pane) ? pane : ids[0] };
+  return { lang: course, unit, pane: ids.find((id) => id === pane) ?? ids[0] };
 }
 let route = parse();
 

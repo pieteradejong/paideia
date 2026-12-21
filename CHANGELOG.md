@@ -9,6 +9,8 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 - The GitHub Pages workflow (`pages.yml`): Vercel serves the site instead (`docs/DECISIONS.md` #11).
 
 ### Fixed
+- Vercel build: the build packages go into a throwaway venv; Vercel's uv-managed `python3` refused a system-wide `pip install` (PEP 668), which failed the first preview build.
+- Language tab: the course and pane in the URL hash are matched against the known keys, not trusted; `#constructor` and other inherited names no longer crash the page (CodeQL js/xss alerts 1 and 2).
 
 - Phones: the home page no longer scrolls sideways (the cards grid sized itself to two 250 px
   columns on a 375 px screen); no text is under 12 px (labels, counts and the tagline were 10-11 px);
@@ -20,6 +22,8 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
   still builds and tests, now through `./init.sh` and `./test.sh --ci` on `ubuntu-24.04` (D108).
 
 ### Changed
+
+- `.python-version` pins 3.15 for tools that read it, matching CI and `init.sh` (`docs/DECISIONS.md` #7).
 
 - CI is `.github/workflows/ci.yml`: a `tests` job (`./init.sh`, `./test.sh --ci`) that Vercel's Deployment
   Checks wait for, and a `live` job after each production deploy (`docs/DECISIONS.md` #11).

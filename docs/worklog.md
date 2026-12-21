@@ -4,6 +4,43 @@ Newest first. One entry per working session: what changed, what was decided, wha
 and what is still open. Decisions are recorded in full in [`DECISIONS.md`](DECISIONS.md); this
 log indexes them. Behaviour-relevant changes also go in [`../CHANGELOG.md`](../CHANGELOG.md).
 
+## 2026-12-20: Electives, the Curriculum tab, Vercel, public
+
+### Requests, in order
+
+1. Analyse a photo of a great-books shelf and add it to the classics curriculum (one existed here,
+   so no new repo).
+2. Commit and push the November work.
+3. Build a front end for the curriculum, deploy it to Vercel, make the repo public.
+
+### What changed
+
+- 27 electives on four shelves (science, philosophy, literature, Asia) and 3 quadrivium readings;
+  the 95-week schedule is unchanged (DECISIONS #12).
+- A Curriculum tab built from `curriculum.json`, with a filter, jump links and per-reading
+  materials; a card on the home page.
+- Vercel replaces GitHub Pages: `vercel.json`, `scripts/vercel-build.sh`, `ci.yml` with a live
+  check (DECISIONS #11). Mobile fixes: no sideways scroll, no text under 12 px, 44 px tap targets.
+- The repo is public, with the GitHub baseline applied (DECISIONS #13).
+- CodeQL's first scan flagged `web/js/language.js` (js/xss, 2 alerts); the hash is now matched
+  against known keys, which also stops `#constructor` from crashing the page.
+- The first Vercel preview failed: Vercel's uv-managed Python refuses a system pip install. The
+  build now uses a throwaway venv.
+
+### Verified
+
+- `./test.sh`: all green, 41 tests. Mobile audit: 0 FAIL, 15 WARN (rail links on Timeline, Learn
+  and Language), iOS Simulator pass skipped (no simulator).
+- Five hostile hashes on the Language tab in Chromium: each renders a lesson, no page errors.
+- PR #1: tests, security, CodeQL and the Vercel preview pass; the preview build reports commit
+  15f6665.
+
+### Open
+
+- Production is not deployed: PR #1 holds the commits until `deploy` passes. Items in `TODO.md`
+  (audit FAILs in other repos, Vercel Python version, the first deployment's target), with the
+  edition checks, the electives link check and Jinja2.
+
 ## 2026-11-16: Python 3.15; the curriculum
 
 ### Requests, in order
