@@ -9,6 +9,7 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 - The GitHub Pages workflow (`pages.yml`): Vercel serves the site instead (`docs/DECISIONS.md` #11).
 
 ### Fixed
+- Language tab: the course and pane in the URL hash are matched against the known keys, not trusted; `#constructor` and other inherited names no longer crash the page (CodeQL js/xss alerts 1 and 2).
 
 - Phones: the home page no longer scrolls sideways (the cards grid sized itself to two 250 px
   columns on a 375 px screen); no text is under 12 px (labels, counts and the tagline were 10-11 px);
